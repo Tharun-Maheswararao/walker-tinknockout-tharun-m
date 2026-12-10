@@ -1,0 +1,19 @@
+A9 Step 1 (context): CLAUDE.md update.
+This ran in the interactive Claude Code desktop session on 2026-12-10, not as a claude -p run.
+
+Tharun's request was "Yes, draft it". He was answering Claude's offer to draft:
+  - the "Project context" section with the exact check commands for the game, teach/starter and teach/solution, each with a file reference;
+  - an Ownership line saying that the tutorial's prose and the learning objectives are Tharun's, and that agents do not edit them.
+The offer came from the handout, A9 "Build It", Step 1.
+
+Claude's instructions to itself, carried over from the A7 Step 1 prompt (prompts/a7/prompt-1.txt):
+  - Change only CLAUDE.md.
+  - Give a file reference for every fact, and do not guess.
+  - Keep "Current change" as @CHANGE-BRIEF.md.
+  - Write "Out of scope" consistent with the brief, and list under "Unconfirmed" anything not confirmable.
+
+Found while verifying the draft, and corrected in the working tree:
+  - design/a9/BRIEF-FACTS.md (Claude, 542709b) cited fighter.gd:59 for intent; the correct line is :56.
+  - It cited :47-60 for the readable fields; the correct range is :48-56.
+  - It cited :37-41 for the attack table; the correct range is :41-45.
+  - The old CLAUDE.md cited test_wind_steam_state.gd:172 for the count line; the correct line is now :179.
