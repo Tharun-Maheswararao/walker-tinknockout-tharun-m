@@ -15,12 +15,12 @@ The brief's decisions belong to Tharun: the learner, the learning objectives, th
   - It walks in until the gap is 64 px (`:46-47`).
   - In range, it runs jab, jab, cutlass with a 0.75 s cooldown, turning first if it faces away (`:48-57`).
 - **The seam:** a brain is any object with `me: Fighter` and `think(dt)` that writes `me.intent`.
-  - `intent` is `{move: -1|0|1, jab, cutlass, pop, block, rewind}` (`fighter.gd:59`).
+  - `intent` is `{move: -1|0|1, jab, cutlass, pop, block, rewind}` (`fighter.gd:56`).
   - The fighter reads it in `step` and never knows who wrote it (`fighter.gd:10`, `GDD.md:511`).
   - `main.gd:28` declares `var brain`. `main.gd:82-83` creates it with `brain.me = rivet`. `main.gd:155` calls `brain.think(dt)` once per physics tick in FIGHT, when not paused, after `_read_player()` and before `_simulate(dt)`.
   - In INTRO and KO, main writes a neutral intent itself (`main.gd:147-148`, `:165`), so no brain runs.
-- **What a brain can read without writing:** `me` and `me.opponent`, with their `position`, `state`, `state_t`, `wind`, `hp` and `facing`, plus `arena_min` and `arena_max` (`fighter.gd:47-60`).
-  - The attack table lists costs, startup, active and recovery times, and boxes (`fighter.gd:37-41`).
+- **What a brain can read without writing:** `me` and `me.opponent`, with their `position`, `state`, `state_t`, `wind`, `hp` and `facing`, plus `arena_min` and `arena_max` (`fighter.gd:48-56`).
+  - The attack table lists costs, startup, active and recovery times, and boxes (`fighter.gd:41-45`).
   - Corks in flight live in `main.corks`. The brain has no reference to `main` today.
 
 ## 2. The clock
