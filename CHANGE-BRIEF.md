@@ -1,226 +1,129 @@
-# A7 Change Brief: Wind Key Cycle & Cutout Rig Jab
+# A9 Change Brief: Utility AI for Rivet
 
-- **Version:** 1.0 (committed before the first setup prompt)
-- **Date:** 2026-11-19
+- **Version:** 1.3 (jab damage line reference corrected to `fighter.gd:42`; round carry-over tightened)
+- **Date:** 2026-12-10
 - **Authorship & Drafting Record:**
-  - Design choices, state conditions, frame rates, key poses, easing curves, hierarchy/authority layout, generator recipe, full-wind crank behavior, and interrupt rules decided by Tharun.
-  - Drafted by Tharun after Claude's pre-commit code and test audits against `fighter.gd`, `main.gd`, `steam_mount.gd`, `test_wind_steam_state.gd`, `test_slice.gd`, `SOURCES.md`, and `design/a7/BRIEF-FACTS.md`.
+  - Technique choice (utility AI replacing priority if/else in `rivet_brain.gd`), learner profile, learning objectives, observable rules, boundaries, evidence split, CPU budget, exercise plan, and predicted learner/implementation failures decided by Tharun.
+  - Revised by Tharun after Claude's audits against `design/a9/BRIEF-FACTS.md` (at `ed3c096`, tag `a8`), `godot/fighter/rivet_brain.gd`, `godot/fighter/fighter.gd`, `godot/game/main.gd`, and `godot/game/controls.gd`.
+  - Design choices made for A9:
+    - **Randomness:** Seeded `RandomNumberGenerator` tie-break (`rng.seed` initialized deterministically per brain instance from a fixed base seed + instance index) when top candidate actions tie within `0.02` score delta. This revises `GDD.md`'s "no randomness" opponent rule (`GDD.md:526, 551, 583`) for close tie-breaks while preserving identical replay per fresh `main.tscn` / fixed seed; we record the rule change in this brief and keep `GDD.md` untouched in this change.
+    - **Pre-swap pin & post-swap re-pin:** Before replacing `rivet_brain.gd`, we add a pin test (`test_rivet_legacy_pin.gd`) recording current Rivet behaviour in its own commit; after swapping in Utility AI in a separate commit, we run the pin test and re-pin expected differences (including low-HP finisher trade-offs and close-range block facing/cadence) in a dedicated re-pin commit.
+    - **Agent count & scenarios:** `1` utility AI agent (`Rivet`) in `main.tscn` (cost measured at `1` agent at 60 fps). We use distinct combat situations within `main.tscn` plus named deterministic scenario setups (e.g., `low_wind_retreat`, `close_startup_threat`, `long_range_pop`, `low_hp_finisher`) loadable by tests and the film, alongside standalone greybox scenes in `teach/starter/` and `teach/solution/`.
+    - **Round state & reset:** In `main._reset_fighters()` (`main.gd:116-117`), `brain.pop_cd` is reset to `1.5` on every rematch while combo counters carry over across rounds; we re-seed `rng` deterministically in `_reset_fighters()` as part of the minimal `main.gd` hookup.
 
 ---
 
-## 1. The two clips
+## 1. The technique
 
-### Clip 1: `wind_key_cycle` (Looping Cycle — Clip A)
-- **What it communicates & why the player needs it:** Communicates active wind-cranking energy when the fighter is rewinding (`S.REWIND`) and wind is still charging, giving clear visual confirmation of active cranking that matches the gameplay ratchet.
-- **Target object:** `key_sprite` (`Sprite2D` with `hframes = 8`, `vframes = 1`) inside the fighter hierarchy `Fighter -> FacingPivot -> BodyPivot -> KeyMount -> KeyBob -> key_sprite`.
-- **Route & why:** Sprite-sheet route using a `Sprite2D` (`hframes = 8`) driven by an `AnimationPlayer` discrete `frame` track (`godot/animations/wind_key_cycle.tres`). Keeping `key_sprite` as a `Sprite2D` with an `AnimationPlayer` frame track keeps both clips on `AnimationPlayer` (so read-back inspects `Animation` resources directly) and avoids `AnimatedSprite2D` running independently on the process tick.
-- **Authority & script/state/signal read:**
-  - `KeyAnimPlayer` is the sole authority over `key_sprite:frame`.
-  - `Fighter._apply_pose()` writes `KeyMount.position` (from `anchors.json` without a facing multiplier) and `KeyMount.visible` (`false` on `KO`, `true` otherwise), never touching `key_sprite.frame` or `key_sprite.scale`.
-  - Reads `Fighter.state` (`S.REWIND`), `Fighter.wind` (stops advancing the turn once `wind` reaches full capacity `100` where the ratchet stops), and `state_changed(fighter, old, new)` (`fighter.gd:246-255`): plays `wind_key_cycle` while `state == S.REWIND` and `wind` is below `100`; holds the current frame when `wind` reaches `100` during `REWIND`; stops and resets to `key_sprite.frame = 0` in every other state (`IDLE`, `WALK`, `JAB`, `CUTLASS`, `POP`, `BLOCK`, `HURT`, `EMPTY`, `KO`, `WIN`). The turning sheet replaces the old code-driven `key_sprite.scale` rewind squash.
-- **Role:** The **cycle** (looping clip).
-
-### Clip 2: `jab_action` (Committing Action — Clip B)
-- **What it communicates & why the player needs it:** Communicates startup anticipation (rest-to-coil wind-up), rapid acceleration into active strike extension (forward body lunge and punch held across the active window), and eased recovery follow-through so the player can read attack timing, spacing, and punish windows during combat.
-- **Target object:** Named cutout rig pivots under each `Fighter` (`Bolt` and `Rivet`): `BodyPivot` (`Node2D`, child of `FacingPivot`) and `KeyBob` (`Node2D`, child of `KeyMount`). (`weapon` is hidden during `S.JAB` per `fighter.gd:276-280` and has no track in this clip.)
-- **Route & why:** 2D cutout rig using named `Node2D` pivots (`FacingPivot`, `BodyPivot`, `KeyMount`, `KeyBob`) and an `Animation` resource (`godot/animations/jab_action.tres`) played by `FighterAnimPlayer`. Because `Fighter` is instantiated in code without a `.tscn` and existing `.glb` props have no `Skeleton3D`, named `Node2D` pivots driven by a committed `.tres` animation provide deterministic, frame-exact motion without runtime clip construction.
-- **Authority & script/state/signal read:**
-  - `FacingPivot` (`Node2D`, direct child of `Fighter`): `Fighter._apply_pose()` writes `FacingPivot.scale.x = facing` (`+1.0` or `-1.0`), so `sprite.scale` loses its facing factor (`sprite.scale.x` is positive/unsigned) and `KeyMount.position` and `sprite.offset` are written without the facing factor; all positive `+x` and positive rotation values in `jab_action` automatically mean "forward" for both Bolt and Rivet.
-  - `BodyPivot` (`Node2D`, child of `FacingPivot`): `FighterAnimPlayer` is the sole authority over `BodyPivot:position:x` and `BodyPivot:rotation`. `Fighter._apply_pose()` writes `sprite.texture`, `sprite.scale` (without facing), and `sprite.offset` (without facing), and never writes `BodyPivot`.
-  - `KeyMount` (`Node2D`, child of `BodyPivot`): `Fighter._apply_pose()` writes `KeyMount.position` (from `anchors.json` without facing) and `KeyMount.visible` (hidden on `KO`). Because `KeyMount` is a child of `BodyPivot`, the key rides naturally on the fighter's back as the body coils, lunges, and leans.
-  - `KeyBob` (`Node2D`, child of `KeyMount`): `FighterAnimPlayer` is the sole authority over `KeyBob:position:y`, eliminating any two-writer conflict on `KeyMount.position`.
-  - Reads `Fighter.state` (`S.JAB`), `state_t`, and `state_changed` (`fighter.gd:246-255`).
-- **Role:** The **committing action**.
+- **What it is:** A **Utility AI** decision controller for Rivet (`godot/fighter/rivet_brain.gd`), scoring candidate actions (`Retreat`, `Rewind`, `Block`, `Pop`, `Advance`, `Jab`, `Cutlass`) on `[0.0, 1.0]` from normalized considerations (own wind, own HP, opponent HP, horizontal gap, opponent `state` and `state_t`, facing alignment, arena wall margin, and cooldowns) and selecting the highest-scoring action (using a seeded `RandomNumberGenerator` tie-break when top scores are within `0.02`).
+- **Why it is worth teaching:** Priority `if/else` chains force rigid branch orders—such as always retreating whenever `wind < 25` even when a single `7.0`-damage jab (`fighter.gd:42`) can finish a `<= 7.0` HP opponent, or skipping blocks every second startup regardless of threat. Utility AI makes competing pressures explicit so considerations (like wind conservation vs. finishing a `<= 7.0` HP foe) can weigh against each other cleanly.
+- **Where it does real work & what it replaces:** Replaces the 59-line priority `if/else` controller in `godot/fighter/rivet_brain.gd` (`rivet_brain.gd:2-57`). It plugs into the existing brain seam (`me: Fighter`, `think(dt)` writing `me.intent`, plus `pop_cd` read/set by `main.gd:116-117`) called once per physics tick in `FIGHT` when unpaused (`main.gd:155`), after `_read_player()` and before `_simulate(dt)`.
 
 ---
 
-## 2. The sheet
+## 2. The learner
 
-- **Source:** Generated by committed Godot tool script `godot/tools/generate_key_sheets.gd` from the existing project key sprites `godot/assets/props/key-bolt.png` and `godot/assets/props/key-rivet.png`.
-- **Author:** Generator script written by Claude Code; source prop sprites (`key-bolt.png`, `key-rivet.png`) generated via SDXL-Turbo (`71153311…`) from prompts authored by Tharun (`SOURCES.md:12-16`).
-- **Licence:** Stability AI Non-Commercial Research Community License (same terms as the rest of the project's SDXL-Turbo art in `SOURCES.md:12-16`; recorded in `godot/assets/props/ATTRIBUTION.md` alongside the committed sheets).
-- **Date checked:** 2026-11-19.
-- **Cell size:** `84 × 60` px per frame (matching the native `84 × 60` px dimensions of `key-bolt.png` and `key-rivet.png`).
-- **Grid (`hframes × vframes`):** `8 × 1` (`672 × 60` px horizontal strip; `hframes = 8`, `vframes = 1`).
-- **Generator recipe (turn-squash projection):** Each frame `k` (`0..7`) represents rotation angle `θ = k * 45°` (`0°, 45°, 90°, 135°, 180°, 225°, 270°, 315°`) around the vertical spindle axis:
-  - Horizontal width factor: `w_scale = max(0.15, abs(cos(θ)))` (clamped at minimum `0.15` width at `90°` and `270°` so the key edge stays legible rather than vanishing to zero width).
-  - Back-half horizontal mirror: for angles strictly between `90°` and `270°` (frames `3, 4, 5`), the source image is flipped horizontally (`flip_x`) to show the opposite side of the bow/bit during the back half of the revolution.
-  - Each `84 × 60` cell centers the horizontally scaled (and back-half mirrored) `84 × 60` key image horizontally and vertically on a transparent background.
-- **Frame order per clip:** `wind_key_cycle` plays frames `0 -> 1 -> 2 -> 3 -> 4 -> 5 -> 6 -> 7` (`0° -> 45° -> 90° -> 135° -> 180° -> 225° -> 270° -> 315°`).
-- **Paths of original and committed files:**
-  - Source PNGs (committed): `godot/assets/props/key-bolt.png`, `godot/assets/props/key-rivet.png`
-  - Generator script (committed): `godot/tools/generate_key_sheets.gd`
-  - Generated sheets (committed): `godot/assets/props/key-bolt-sheet.png`, `godot/assets/props/key-rivet-sheet.png`
-  - Attribution file (committed): `godot/assets/props/ATTRIBUTION.md`
+- **Who they are:** A Godot 4 programmer or Northeastern CSYE 7270 student who has completed earlier gameplay/state/animation work (such as A7's fighter state machine and rig/animation setup) and is comfortable with GDScript classes, dictionaries, and fixed-timestep loops.
+- **What they already know:** How `Fighter` advances on physics ticks (`state`, `state_t`, `wind`, `hp`, `position`, `facing`, `arena_min`, `arena_max`), how `intent` (`move`, `jab`, `cutlass`, `pop`, `block`, `rewind`) drives actions, and how to run headless Godot test scripts via `./scripts/run-test.sh`.
+- **What they don't know:** How to turn raw combat numbers into normalized `[0.0, 1.0]` considerations, how competing considerations trade off instead of hardcoding `if/else` order, how to build a read-only toggleable debug overlay, and how to write headless tests that assert observable behaviour through the real simulation loop rather than calling decision helpers directly.
 
 ---
 
-## 3. The cycle spec (`wind_key_cycle`)
+## 3. Learning objectives
 
-- **Frame count:** `8` frames (`0..7`).
-- **Frame rate:** `8` fps (`1` animation frame every `7.5` physics ticks at 60 Hz; `1.0` full `360°` revolution per second while cranking, matching gameplay's `360°/s` crank rate in `fighter.gd:30` with one ratchet click every `2` animation frames / `90°`; clip `length = 8.0 / 8.0 = 1.000000 s`).
-- **`Animation.step` to set:** `0.125` (`1.0 / 8.0` s).
-- **Loop mode (Godot 4 constant):** `Animation.LOOP_LINEAR` (`1`).
-- **Seam rule for track type:** Discrete frame track (`Animation.UPDATE_DISCRETE`, `1`). Keys sit at `t = k / 8.0` for `k = 0..7` (`0.000, 0.125, 0.250, 0.375, 0.500, 0.625, 0.750, 0.875 s`). Frame `0` is **not** duplicated at `t = length` (`1.000 s`); the trailing gap from the last key (`7 / 8.0 = 0.875 s`) to `length` (`1.000 s`) equals one frame interval (`1 / 8.0 = 0.125 s`), so frame `7` holds for one 8 fps step and wraps cleanly into frame `0` on the next cycle with no double-frame stall.
-- **Full-wind behavior (`wind == 100`):** Once wind reaches full (`100`) during `S.REWIND`, the crank clicks stop (`fighter.gd:206-207`) and the clip holds its current position/frame rather than continuing to spin when no wind is being cranked.
+1. **LO1 — Consideration normalization & scoring:** After the tutorial, the learner can convert raw combat state (`wind`, `hp`, `foe_hp`, `gap`, `wall_margin`, and incoming foe attack state) into bounded `[0.0, 1.0]` consideration scores and combine them into action utilities. *(Mapped to **Exercise 1**, checked by `test_ex1_considerations.gd`.)*
+2. **LO2 — Context-sensitive selection, trade-offs & seeded tie-breaking:** After the tutorial, the learner can implement action scoring that weighs competing considerations (such as low-wind retreat vs. finishing a `<= 7.0` HP foe with a jab), tracks cooldowns with `dt`, and uses a seeded `RandomNumberGenerator` for close score tie-breaks. *(Mapped to **Exercise 2**, checked by `test_ex2_selection.gd`.)*
+3. **LO3 — Read-only debug visualization & boundary safety:** After the tutorial, the learner can render live utility scores and the chosen action on a toggleable debug overlay without writing to `Fighter` state or `intent` outside `think(dt)`, keeping player controls and state authority intact. *(Mapped to **Exercise 3**, checked by `test_ex3_debug_boundary.gd`.)*
 
 ---
 
-## 4. The phase table (`jab_action`)
+## 4. Implementation specification
 
-- **Rate:** `60` fps (`1` animation frame = `1` physics tick = `1/60 s` = `0.016667 s`; `length = 21.0 / 60.0 = 0.350000 s`).
-- **`Animation.step` to set:** `0.016667` (`1.0 / 60.0` s) so key snapping and evaluation align directly with the 60 Hz physics tick rather than `Animation.step`'s `1/30 s` (`0.033333`) default.
+### Pre-swap pin and post-swap re-pin workflow
+1. **Pin first (separate commit before brain swap):** Add `godot/tests/test_rivet_legacy_pin.gd` against the existing `rivet_brain.gd` to record current Rivet behaviour across scenarios and commit it before changing `rivet_brain.gd`.
+2. **Swap implementation (separate commit):** Replace `rivet_brain.gd` logic with Utility AI and add the toggleable debug overlay (`F2` / `debug_ai` in `controls.gd`).
+3. **Re-pin differences (separate commit after swap):** Run `test_rivet_legacy_pin.gd` against the new Utility AI and update expected assertions in a dedicated re-pin commit where Utility AI intentionally changes behaviour—specifically:
+   - **Low-HP finisher vs. low-wind retreat:** When `wind < 25.0` (with `wind > 0`, since `fighter.gd:207` checks `wind > 0` rather than a 12-wind gate) and the opponent has `foe_hp <= 7.0` within close strike range (`gap <= 64 px`), a `7.0`-damage jab (`fighter.gd:42`) can outscore `Retreat` instead of always retreating.
+   - **Close-range block cadence & facing:** Because `Fighter` only blocks hits when facing the attacker (`fighter.gd:265`, `blocked := state == S.BLOCK and int(from) == facing`) and only turns when moving (`fighter.gd:215`), Utility AI requires Rivet to already face the opponent (`me.facing == toward_foe`) to block and drops the old alternating block skip, which may reduce free close jabs for the player.
 
-### Phase timing and player/game behavior (whiffed jab)
+### Observable rules (observable event -> observable result)
+Because `main.gd:155` calls `brain.think(dt)` before `_simulate(dt)` (`main.gd:180-182`, stepping Bolt then Rivet), a condition becoming true on tick `N` is first observed by `brain.think(dt)` on tick `N + 1`.
+- **R1 — Low-wind retreat vs. low-HP finisher trade-off:** On the first physics tick after Rivet's `wind` falls below `25.0` while `opponent.hp > 7.0` and Rivet is not at its retreat wall (`abs(me.position.x - retreat_wall_x) > 12.0`), Rivet sets `intent.move` away from the opponent (and once retreated to `gap >= 170 px` or against the back wall with `wind < 90.0` and no incoming close attack, sets `intent.rewind = true`). Conversely, when `wind < 25.0` with `wind > 0`, `opponent.hp <= 7.0`, and `gap <= 64 px`, Rivet sets `intent.jab = true` to finish the low-HP foe rather than retreating.
+- **R2 — Incoming startup block:** On the first physics tick after the opponent enters `JAB` or `CUTLASS` with `state_t < 0.08` within `90 px` horizontal distance while Rivet already faces the opponent (`me.facing == toward_foe`), Rivet sets `intent.block = true` (covering all 5 startup ticks of a jab and the first 5 of 9 startup ticks of a cutlass).
+- **R3 — Long-range pop & cooldown:** On the first physics tick when horizontal `gap > 230 px`, `me.wind > 50.0`, `pop_cd <= 0.0` (after `main.gd:116-117` initializes `brain.pop_cd = 1.5` at round start), and Rivet faces the opponent (`me.facing == toward_foe`), Rivet sets `intent.pop = true` and sets `pop_cd = 2.8`, after which `intent.pop` remains `false` while `pop_cd > 0.0` decrements by `dt`.
+- **R4 — Advance & close-range strike:** On the first physics tick when `me.wind >= 25.0` (or `opponent.hp <= 7.0` in close range), if `gap > 64 px` (outside the `Pop` trigger), Rivet sets `intent.move` toward the opponent; if `gap <= 64 px` and attack cooldown is ready, Rivet sets `intent.jab = true` or `intent.cutlass = true` according to attack cost and combo cadence.
+- **R5 — Deterministic seeded tie-break:** When two candidate actions score within `0.02` of each other, the brain breaks the tie using its seeded `RandomNumberGenerator`; running the same scenario twice with the same seed (e.g., `seed = 4242`) produces identical `intent` outputs on every tick.
 
-| Phase | Frames (at 60 fps) | Frame phase begins on | What the player may do | What the game reads in each phase |
-|---|---|---|---|---|
-| **Startup** | `0..4` (5 frames) | Frame `0` (tick `0`) | Nothing (`_attack` reads no intent; `just_pressed` is not buffered; a jab press in `0..4` is lost) | `Fighter.state == S.JAB`; `state_t = 0.0000 s` on tick `0` and `0.0667 s` on tick `4` (both less than `startup = 0.07 s`), so the attack hitbox remains closed across ticks `0..4` |
-| **Active (box live)** | `5..10` (6 frames) | Frame `5` (tick `5`) | Nothing (new attack/move/block/rewind inputs are ignored and lost) | On tick `5`, `state_t` reaches `0.0833 s` (at or above `0.07 s`), opening the hitbox (`startup` at or below `state_t` and `state_t` less than `startup + active`) and checking for hits on every tick `5..10` (`fighter.gd:117-125, 192-198`) |
-| **Recovery** | `11..20` (10 frames) | Frame `11` (tick `11`) | Nothing until tick `21` (`state_t` at or above `0.35 s`), when state transitions to `IDLE` (or `EMPTY` if `wind` is zero or less); because `_neutral` does not run on tick `21`, a press landing on tick `21` is also lost, and neutral input is first read on tick `22` | `state_t` advancing past `startup + active`; exit check `state_t` at or above `startup + active + recovery` (`fighter.gd:199-200`) |
+### Boundaries (what must NOT change)
+- Player movement, collision/body separation (`main.gd:184-190`), arena bounds (`arena_min` / `arena_max`), and existing keybindings in `godot/game/controls.gd` stay unchanged (we add only one new toggle action, `debug_ai` bound to `F2`, in `controls.gd`).
+- Game-state authority from A7 (`Fighter.step`, `state_t`, `wind`, `hp`, `AnimationPlayer` manual sync, and existing A5/A6/A7 visual effects and tests) stays unchanged.
+- **Allowed files to edit or add in the game change:**
+  - `godot/fighter/rivet_brain.gd` (keeps `me: Fighter`, `think(dt)`, and `pop_cd`)
+  - Any new utility scoring/curve helper scripts under `godot/fighter/` or `godot/ai/`
+  - A toggleable read-only debug overlay scene/script (e.g., `godot/ui/ai_debug_overlay.gd` / `.tscn`) and hookup in `godot/game/main.gd` (for toggling the overlay, re-seeding `rng` in `_reset_fighters()`, and optional named scenario setups)
+  - `godot/game/controls.gd` (one new action: `debug_ai` on `F2`)
+  - New tests under `godot/tests/` (and the pre-swap pin / post-swap re-pin commits).
 
-### Keyed rig pose values and segment easing (`jab_action`)
+### Evidence split
+- **R1–R4 (Decision rules & cooldowns):** Headless real-loop tests stepping `main.tscn` via `Input.parse_input_event` with pinned `dt = 1.0/60.0`, asserting `intent` and `Fighter.state` on the tick after trigger conditions occur, plus visual observation in play.
+- **R5 (Deterministic seeded tie-break & `test_slice.gd`):** Headless real-loop test replaying identical scenarios with `seed = 4242` and running `test_slice.gd` (`scripted_fight` / mute check).
+- **Debug overlay & combat feel (Human check):** Opening `main.tscn` in Godot, toggling `F2` (`debug_ai`) during play across scenarios to verify displayed scores/chosen action match Rivet's behaviour without mutating simulation state, and checking close-jab block feel.
 
-All values are local to `FacingPivot` (`FacingPivot.scale.x` carries facing `+1.0` or `-1.0`, so positive `+x` and positive rotation always mean forward for both Bolt and Rivet):
-
-| Keyframe | Frame | Time (s) | `BodyPivot:position:x` (px) | `BodyPivot:rotation` (rad) | `KeyBob:position:y` (px) | Outgoing segment easing (`transition` curve) | Visual pose |
-|---|---|---|---|---|---|---|---|
-| **Entry / Rest** | `0` | `0.000000` | `0.0` | `0.0` (`0.0°`) | `0.0` | Ease-out (`0.5`) into anticipation coil | Starts smoothly from neutral rest on entry tick `0` (no 1-tick pop) |
-| **Coil peak** | `3` | `0.050000` | `-6.0` | `-0.10` (`-5.7°`) | `+2.0` | Ease-in (`2.0`) accelerating sharply into strike | Peak wind-up coil during startup |
-| **Active onset** | `5` | `0.083333` | `+14.0` | `+0.12` (`+6.9°`) | `-2.0` | Linear (`1.0`) across live hitbox window | Full forward lunge and punch extension as hitbox opens |
-| **Active end** | `10` | `0.166667` | `+14.0` | `+0.12` (`+6.9°`) | `-2.0` | Linear (`1.0`) into follow-through release | Held full extension through the final active tick (`10`) |
-| **Recovery onset** | `11` | `0.183333` | `+8.0` | `+0.05` (`+2.9°`) | `-1.0` | Ease-out (`0.5`) settling smoothly back to neutral | Initial retraction as hitbox closes on tick `11` |
-| **End / Rest** | `21` | `0.350000` | `0.0` | `0.0` (`0.0°`) | `0.0` | End of clip (`LOOP_NONE`) | Exact neutral rest pose at return to `IDLE` on tick `21` |
-
-### Edge-input & interrupt outcomes (before, on, and after every boundary)
-
-| Boundary / Event | Tick | State machine outcome | Clip outcome |
-|---|---|---|---|
-| **Startup -> Active (`4 / 5 / 6`)** | `4` (1 before), `5` (on), `6` (1 after) | Jab press on `4`, `5`, or `6` is ignored and lost (`_attack` does not buffer `just_pressed`) | `jab_action` continues uninterrupted through coil (`4`) into full extension (`5`, `6`) |
-| **Active -> Recovery (`10 / 11 / 12`)** | `10` (1 before), `11` (on), `12` (1 after) | Jab press on `10`, `11`, or `12` is ignored and lost | `jab_action` holds extension at `10`, begins retraction at `11`, and eases back at `12` |
-| **Recovery -> IDLE (`20 / 21 / 22`)** | `20` (1 before), `21` (on), `22` (1 after) | On `20`, still in `JAB` (lost). On `21`, `JAB` transitions to `IDLE` at the end of `_attack`, so `_neutral` does not run on `21` and a press on `21` is lost. On `22`, `_neutral` reads the press and enters the next action | `jab_action` reaches frame `21` (`0.0, 0.0, 0.0` rest pose) at the end of `step()` on `21` and stops cleanly at rest |
-| **Hit landed on tick `5` (active onset)** | `5` (landed), `6..10` (hitstop) | `hitstop` freezes both fighters for `5` ticks (`6..10`); active window resumes for `5` more ticks and returns to `IDLE` on `tick 26` (+5 ticks) | Because clip time is synced to `state_t` at the end of `step()`, `jab_action` holds frame `5` across `ticks 6..10` and resumes advancing on `tick 11` |
-| **Unblocked hit received (`receive_hit`) in any phase (`0..20`)** | Any tick `0..20` | Fighter transitions immediately to `S.HURT` (or `S.KO` if `hp` is zero or less) | `FighterAnimPlayer` stops `jab_action` immediately and snaps `BodyPivot` and `KeyBob` to exact rest pose (`0.0, 0.0, 0.0`) on entry to `HURT` / `KO` |
-| **Game paused (`main.paused = true`) in any phase** | Any tick | `main._simulate` skips `fighter.step(dt)`, freezing `state_t` | Both `AnimationPlayer` nodes use `MANUAL` mode and only sync inside `step()`, so both freeze on the exact paused frame until unpaused |
-
----
-
-## 5. The state machine
-
-- **States (`Fighter.S` in `godot/fighter/fighter.gd:19`):** `IDLE`, `WALK`, `JAB`, `CUTLASS`, `POP`, `BLOCK`, `REWIND`, `HURT`, `EMPTY`, `KO`, `WIN`.
-- **Clip played per state:**
-  - `S.JAB`: `FighterAnimPlayer` plays `jab_action` (`LOOP_NONE`) locked to `state_t`; `KeyAnimPlayer` stops and holds `key_sprite.frame = 0`.
-  - `S.REWIND`: `KeyAnimPlayer` plays `wind_key_cycle` (`LOOP_LINEAR`) while `wind` is below `100` (and holds at full wind `100`); `FighterAnimPlayer` stops and holds rest pose (`0.0, 0.0, 0.0`).
-  - All other states (`IDLE`, `WALK`, `CUTLASS`, `POP`, `BLOCK`, `HURT`, `EMPTY`, `KO`, `WIN`): `FighterAnimPlayer` stops and holds rest pose (`0.0, 0.0, 0.0`); `KeyAnimPlayer` stops and holds `key_sprite.frame = 0` (`KeyMount.visible = false` in `KO`).
-- **Transition conditions (`fighter.gd:128-255`):**
-  - `IDLE` / `WALK` -> `JAB`: `intent.jab` just pressed and `wind` is greater than `0` (enters `JAB`, `state_t = 0.0`, `jab_action` at `0.000 s`).
-  - `JAB` -> `IDLE` (or `EMPTY` if `wind` is zero or less): `state_t` at or above `startup + active + recovery` (`0.35 s`, tick `21` on whiff; snaps/holds `jab_action` at rest).
-  - `IDLE` / `WALK` -> `REWIND`: `intent.rewind` held (enters `REWIND`, starts `wind_key_cycle` at `0.000 s` if `wind` is below `100`).
-  - `REWIND` -> `IDLE`: `intent.rewind` released (stops `wind_key_cycle` and resets `key_sprite.frame = 0`).
-  - Any except `KO`, `WIN` -> `HURT`: `receive_hit` when unblocked (aborts active clip and snaps rig to rest).
-  - Any -> `KO` / `WIN` / `IDLE` (`reset()`): aborts active clip and snaps rig to rest (`frame = 0`, rest transforms).
-- **`AnimationTree` note:** No `AnimationTree` is used in A7; state transitions are driven directly by `Fighter._enter(s)` / `state_changed` and synced in `Fighter.step(dt)` so there is no second state machine alongside `Fighter.S`.
+### Budget
+- **Target frame rate:** `60 fps` (`16.67 ms` total frame budget).
+- **Agent count:** `1` utility AI agent (`Rivet`) in `main.tscn`.
+- **Budget target (predicted prior to measurement):** `< 0.10 ms` per agent per frame at `1` agent at `60 fps`, measured via the A6 cost method (empty-scene baseline, `60` warm-up frames, `300` timed frames, `3` fresh processes at `--fixed-fps 60`, debug overlay off during timing).
 
 ---
 
-## 6. The two clocks
+## 5. Exercise plan
 
-- **`AnimationPlayer.callback_mode_process`:** Both `FighterAnimPlayer` and `KeyAnimPlayer` use `ANIMATION_CALLBACK_MODE_PROCESS_MANUAL` (`2`), **not** `PHYSICS` (`0`) or `IDLE` (`1`).
-- **Exact `state_t` lock invariant:** After every `Fighter.step(dt)` completes, the active clip's playback position equals `state_t` (wrapped modulo `length` for `wind_key_cycle` while `wind` is below `100`, held when `wind == 100`, and clamped to `[0.0, length]` for `jab_action`).
-  - Why this rule matters: Inside `step(dt)`, `state_t` is incremented first, then `_neutral` or `_attack` may call `_enter(JAB)` or `_enter(REWIND)` which resets `state_t = 0.0` on that entry tick. Syncing the clip position to `state_t` at the end of `step()` guarantees that on tick `0` of `JAB`, `state_t == 0.0` and `FighterAnimPlayer.current_animation_position == 0.0`—preventing a 1-tick early shift—while automatically freezing during `INTRO`, `main.paused`, and `hitstop`.
-- **`AnimatedSprite2D` note:** Not used (`key_sprite` remains a `Sprite2D` with `hframes = 8`).
-- **Tick gameplay reads each keyed fact on:** Gameplay reads `state_t`, hitbox active window (`startup` at or below `state_t` and `state_t` less than `startup + active`), hit detection, and state exit on the **60 Hz physics tick** inside `Fighter.step(dt)`.
+Exercises in `teach/starter/` and `teach/solution/` are explicitly ordered (`Exercise 1 -> Exercise 2 -> Exercise 3`) and checked independently so earlier stubs do not cause confusing failures in later exercises. Each check is run via:
+`GODOT_PROJECT=teach/starter ./scripts/run-test.sh <check>.gd 60`
+`GODOT_PROJECT=teach/solution ./scripts/run-test.sh <check>.gd 60`
 
----
+### Exercise 1: Normalize combat considerations (`test_ex1_considerations.gd`) — maps to LO1
+- **Starter provides:** Standalone greybox scene, `ArenaSnapshot` (`wind`, `hp`, `foe_hp`, `gap`, `wall_margin`, `foe_attacking_soon`), and `UtilityScorer` with `TODO` stubs returning `0.0` for `score_retreat_need`, `score_finisher_value`, `score_block_threat`, `score_pop_value`, and `score_advance_value`.
+- **Learner writes:** Normalization and scoring methods returning values in `[0.0, 1.0]`.
+- **Check asserts:** Evaluates scenarios across low/high wind, low/high opponent HP, close/far gap, and incoming threat; asserts `0.0 <= score <= 1.0` (which passes on the `0.0` stub) and ordering assertions such as `retreat_score` at `wind=10` (`foe_hp=80`) exceeding `retreat_score` at `wind=90`, and `finisher_score` rising when `foe_hp <= 7.0` at close range.
+- **Failure message on starter:** `FAIL EX1: expected retreat score at wind=10 (foe_hp=80) to exceed wind=90, got 0.00 vs 0.00 — clamp and normalize wind into [0.0, 1.0] in UtilityScorer.score_retreat_need().`
 
-## 7. Boundaries
+### Exercise 2: Select actions with trade-offs, cooldowns & seeded tie-break (`test_ex2_selection.gd`) — maps to LO2
+- **Starter provides:** A standalone `ScoreProvider` that supplies fixed test score tables for each scenario (so Exercise 2 does not depend on Exercise 1's stubs), a `RandomNumberGenerator` seeded at construction, and a `UtilitySelector` stub returning `"idle"` with `pop_cd` un-decremented.
+- **Learner writes:** `choose_action(scores, dt, rng)` that decrements `pop_cd` using `dt` (clamped at `0.0`), applies the `0.02` near-tie window using `rng.randf()`, and picks the winning action (or `"idle"` if candidates are empty).
+- **Check asserts:** Runs scenarios covering low-HP finisher (`<= 7.0` HP) vs. retreat scores, active `pop_cd` blocking `"pop"`, and identical `rng` seeds producing identical tie-break choices across runs.
+- **Failure message on starter:** `FAIL EX2: expected 'jab' finisher when jab score is 0.85 and retreat score is 0.40, got 'idle' — implement highest-score selection in UtilitySelector.choose_action() (Exercise 2).`
 
-- **Presentation authority rule:** Presentation code may read game state; it never writes it.
-- **Allowed files to edit or add in this change:**
-  - `godot/fighter/fighter.gd` (`_ready`, `_apply_pose`, and clip sync in `step`)
-  - `godot/effects/steam_mount.gd` (updated to track `KeyMount`'s global transform and visibility)
-  - `godot/animations/*.tres` (`wind_key_cycle.tres`, `jab_action.tres`)
-  - `godot/tools/generate_key_sheets.gd`, `godot/assets/props/key-bolt-sheet.png`, `godot/assets/props/key-rivet-sheet.png`, and `godot/assets/props/ATTRIBUTION.md`
-  - `godot/previews/jab_preview.tscn` and `godot/previews/jab_preview.gd`
-  - New A7 tests under `godot/tests/` (read-back tests, pin tests, structure/authority test, and edge-input tests)
-  - The four pinned assertions in `godot/tests/test_wind_steam_state.gd` (lines `149` and `159`) and `godot/tests/test_slice.gd` (lines `182` and `187`), committed together in one dedicated commit after the Step 5 wiring.
-- **What stays unchanged:**
-  - Fighter hurtboxes, body separation (`main.gd:184-190`), jab/cutlass/pop attack hitboxes, damage, knockback, and wind costs (`fighter.gd:35-50, 117-125`).
-  - Fighter horizontal movement speed, arena wall bounds (`x = 132` and `x = 500`), and controls/keybindings (`controls.gd`).
-  - `KeyMount.position` and `sprite.offset` are written without the facing factor (`FacingPivot.scale.x` carries facing `1.0` or `-1.0`).
-  - State machine phase durations (`jab: 0.07 / 0.10 / 0.18 s`, `cutlass: 0.14 / 0.12 / 0.30 s`, `pop: 0.10 / 0 / 0.35 s`, `hitstop: 5 ticks`).
-  - All A5 shaders (`godot/shaders/`) and rewind tint behavior (`rewind_tint_driver.gd`).
-  - All A6 particle effects (Effect A impact bursts and Effect B `SteamMount` wind steam); `SteamMount` in `godot/effects/steam_mount.gd` follows `KeyMount`'s global transform and visibility so wind steam continues tracking the key cleanly.
-- **Planned existing pin updates (one dedicated commit after the Step 5 wiring):**
-  1. `godot/tests/test_wind_steam_state.gd:149` (rewind squash): previously asserted `abs(key_sprite.scale.x)` was less than `0.1` while rewinding; now that the 8-frame turning sprite sheet replaces the code scale squash, update this assertion to verify `key_sprite.hframes == 8` and active `wind_key_cycle` progression during `REWIND`.
-  2. `godot/tests/test_wind_steam_state.gd:159` (KO key visibility): previously asserted `not rivet.key_sprite.visible` on `KO`; now that `KeyMount` is hidden on `KO` (`key_sprite.visible` stays `true`), update this assertion to check `not rivet.key_sprite.is_visible_in_tree()`.
-  3. `godot/tests/test_slice.gd:182` and `:187` (walking left/right facing): previously asserted `sprite.scale.x` became negative when walking left and positive when walking right; now that `FacingPivot.scale.x` holds facing and `sprite.scale.x` is unsigned, update both assertions to check `facing_pivot.scale.x` has the sign of `facing`.
-- **Hard implementation rules:**
-  - **No runtime clip construction:** Never build `Animation` tracks or keys in GDScript at runtime; all clips live as committed `.tres` files under `godot/animations/`.
-  - **Fixed node names:** `FacingPivot`, `BodyPivot`, `sprite`, `KeyMount`, `KeyBob`, `key_sprite`, `weapon`, `FighterAnimPlayer`, and `KeyAnimPlayer` must be assigned explicit `.name` values in `fighter.gd` before binding animation tracks.
-  - **One authority per property:** No property written by `FighterAnimPlayer` or `KeyAnimPlayer` may also be written by `Fighter._apply_pose()`.
-  - **Protected files:** Agents never edit `scripts/run-test.sh` or `godot/shaders/`.
+### Exercise 3: Toggleable read-only debug overlay & boundary check (`test_ex3_debug_boundary.gd`) — maps to LO3
+- **Starter provides:** A `ScriptedBrainSnapshot` (last chosen action, candidate scores, and `pop_cd`), a `DebugOverlay` node bound to a toggle action, and `format_debug_text(snapshot)` stubbed to return `""`; the test harness snapshots `wind`, `hp`, and `position` before and after toggling.
+- **Learner writes:** `format_debug_text(snapshot)` and overlay visibility toggle logic that reads `snapshot` without writing to `Fighter` state or `intent`.
+- **Check asserts:** Toggles the debug action on/off over real-loop ticks, asserts non-empty formatted output containing the active action and scores when toggled on (empty/hidden when off), and asserts `wind`, `hp`, and `position` are unchanged by toggling.
+- **Failure message on starter:** `FAIL EX3: debug text stayed empty after toggling debug view on — implement read-only formatting in DebugOverlay.format_debug_text() (Exercise 3).`
 
 ---
 
-## 8. The evidence split
+## 6. Predictions
 
-Each rule below is paired with its exact verification check:
+### Predicted learner challenges
+1. **Unclamped or inverted consideration curves:** Learners often divide raw values (like `wind / 100.0` or `gap / 230.0`) without clamping to `[0.0, 1.0]` or invert polarity (making high wind boost retreat), producing scores outside `[0.0, 1.0]` or backwards behaviour. *(Compared against tryout and fresh-clone notes in `teach/REPORT.md`.)*
+2. **Competing consideration weights (e.g., low-HP finisher `<= 7.0` HP vs. retreat, or Pop vs. Advance):** Learners may leave finisher or threat weights too low so retreat or advance always wins regardless of opponent HP or incoming startup.
+3. **Accidentally mutating simulation state or using non-dt / unseeded randomness:** Learners may update a timer with wall/frame count or `Time.get_ticks_msec()` instead of `dt`, mutate fighter state inside a debug helper, or forget to seed `RandomNumberGenerator`.
 
-### Clip A (`wind_key_cycle`) rules
-- **A-R1 (Sheet & attribution provenance):** Committed `godot/tools/generate_key_sheets.gd`, `godot/assets/props/key-bolt-sheet.png`, `godot/assets/props/key-rivet-sheet.png` (`672 × 60`, `8 × 1` of `84 × 60` cells with `max(0.15, abs(cos θ))` width and back-half mirror), and `godot/assets/props/ATTRIBUTION.md` -> **Check (Read-back):** Scripted asset/image read-back verifying dimensions (`672 × 60`), `hframes == 8`, `vframes == 1`, minimum alpha width (`at least 0.15 * 84` px) at 90°/270° frames, and file presence.
-- **A-R2 (Resource & seam integrity):** `godot/animations/wind_key_cycle.tres` uses `loop_mode == Animation.LOOP_LINEAR` (`1`), `UPDATE_DISCRETE` (`1`), `step == 1.0 / 8.0` (`0.125`), `length == 1.0`, `8` keys at `k / 8.0` (`k = 0..7`), no duplicated frame `0` at `length`, and zero Godot 3 property names -> **Check (Read-back):** Headless resource read-back script inspecting `Animation` properties and key times/values.
-- **A-R3 (Rewind playback, 5-wrap seam & full-wind hold):** Plays continuously in `S.REWIND` while `wind` is below `100` at 8 fps, wraps `7 -> 0` cleanly across at least 5 full revolutions (tested with `wind` held below `100` in the fixture so `wind` does not hit `100` early, or across rewinding cycles), holds when `wind == 100`, and resets to `frame == 0` outside `REWIND` -> **Check (Pin + Eyes):** Headless pin test holding `S` (rewind) with `wind` kept below `100` in the test fixture across 5+ full turns (`40+` frames) verifying clean `7 -> 0` wraps and full-wind hold; interactive visual check in `godot --path godot` watching at least five full wraps at the seam.
-- **A-R4 (Single authority & planned pin updates):** `KeyMount` holds position (without facing multiplier) and visibility from `_apply_pose`, `key_sprite:frame` is written only by `KeyAnimPlayer`, `SteamMount` follows `KeyMount`'s global transform and visibility, and the four planned pin assertions (`test_wind_steam_state.gd:149, 159` and `test_slice.gd:182, 187`) are updated in one dedicated commit after the Step 5 wiring -> **Check (Pin):** Running `test_wind_steam_config.gd`, updated `test_wind_steam_state.gd`, updated `test_slice.gd`, and A7 structure/authority test.
-
-### Clip B (`jab_action`) rules
-- **B-R1 (Resource, library existence & 60 fps alignment):** `godot/animations/jab_action.tres` uses `loop_mode == Animation.LOOP_NONE` (`0`), `step == 1.0 / 60.0` (`0.016667`), `length == 21.0 / 60.0` (`0.35`), exact key values and segment easing at frames `0`, `3`, `5`, `10`, `11`, and `21`, and every clip name referenced by `fighter.gd` exists in the `AnimationPlayer` library -> **Check (Read-back + Structure Test):** Headless resource read-back script and structure test verifying library clip names, node paths, `step`, `length`, easing curves, and boundary key values.
-- **B-R2 (Exact `state_t` lock, pause freeze & hitstop freeze):** `FighterAnimPlayer.callback_mode_process == ANIMATION_CALLBACK_MODE_PROCESS_MANUAL` (`2`); after every `Fighter.step(dt)`, `current_animation_position == state_t` (including `0.0` on entry tick `0`); freezes during `main.paused` and during the 5-tick hitstop window on a landed jab -> **Check (Pin):** Headless pin test using `Input.parse_input_event` verifying `current_animation_position == state_t` across ticks `0..21`, 5-tick freeze on hit (`ticks 6..10`, ending at `tick 26`), and freeze during `main.paused`.
-- **B-R3 (Edge interrupts & rest snap):** Inputs at `4/5/6`, `10/11/12`, and `20/21` are lost while `tick 22` triggers the next action; unblocked hit (`HURT`) or `KO` immediately stops `jab_action` and snaps `BodyPivot` and `KeyBob` to `(0.0, 0.0, 0.0)` -> **Check (Pin):** Headless edge-input and hit-interrupt pin tests using `Input.parse_input_event`.
-- **B-R4 (Visual registration & boundary strip):** Key stays registered on fighter's back (`KeyMount` under `BodyPivot`), Bolt and Rivet both lunge forward (`FacingPivot.scale.x`), and startup/active/recovery/rest poses read clearly -> **Check (Strip + Eyes):** Frame strip captured from `godot/previews/jab_preview.tscn` at `--fixed-fps 60 --disable-vsync --always-on-top --quit-after 35` over the light castle stretch (`x 192–223`), plus interactive eyes check in `godot --path godot`.
+### Predicted implementation failure cases & catching checks
+1. **Non-deterministic tie-break or unseeded RNG:** Using unseeded `randf()` or failing to seed `RandomNumberGenerator` per brain/scenario breaks deterministic replay -> **Caught by:** `test_slice.gd` (`scripted_fight`) and a seeded replay test running the same scenario twice with `seed = 4242` and asserting identical `intent` sequences.
+2. **Brain directly mutating `hp` or `position` outside `intent`:** If `think(dt)` writes `me.hp` or `me.position` directly instead of `me.intent` -> **Caught by:** A real-loop test using a spy/wrapper brain installed on `main.brain` that snapshots `me.hp` and `me.position` immediately before and after `think(dt)` and fails if either changes inside `think(dt)`.
+3. **Cooldown using wall/real clock (`Time.get_ticks_msec()`) instead of `dt` across a pause:** Because `main.gd` does not call `think(dt)` while paused, reading `pop_cd` during a pause looks unchanged, but a wall-clock timer drifts across a pause or faster-than-realtime headless run -> **Caught by:** A real-loop test triggering a first pop, pausing `main.paused = true` mid-cooldown, resuming, and counting unpaused physics ticks until the second pop, asserting `168 ± 1` unpaused ticks (`2.8 s` at 60 Hz).
+4. **Missing `debug_ai` input action or broken toggle:** Forgetting to register `debug_ai` in `godot/game/controls.gd` or failing to toggle overlay visibility -> **Caught by:** A headless check verifying `InputMap.has_action("debug_ai")` and toggling the action via `Input.parse_input_event`.
 
 ---
 
-## 9. The frame strip
+## 7. Short answers
 
-- **Preview scene & script:** `godot/previews/jab_preview.tscn` and `godot/previews/jab_preview.gd` (loads real arena background with Bolt positioned over the light castle stretch at `x = 207`, inside `x 192–223`, where Bolt's dark outline and limbs have strong contrast).
-- **Capture command flags:** `--fixed-fps 60 --disable-vsync --always-on-top --quit-after 35`. *Reason for 60 fps:* The handout's default strip command uses 30 fps, which only renders every second physics tick and skips odd-tick phase boundaries (`5`, `11`, and `21` ticks after entry). Capturing at `--fixed-fps 60` renders every physics tick so every phase boundary in §4 is directly visible, while `--disable-vsync --always-on-top` prevents duplicate frames during capture.
-- **Trigger timing:** The preview times the press so that the state becomes `JAB` on capture frame `10`; the per-frame log confirms it.
-- **Frames to read & what each shows:**
-  - **Capture frame `10` (jab frame `0`, entry):** State becomes `JAB` at neutral rest pose (`BodyPivot.position.x = 0`, `rotation = 0`, `KeyBob.position.y = 0`), hitbox closed.
-  - **Capture frame `13` (jab frame `3`, coil peak):** Peak startup anticipation coil (`BodyPivot.position.x = -6`, `rotation = -0.10 rad`, `KeyBob.position.y = +2`), key stays anchored on Bolt's back.
-  - **Capture frame `14` (jab frame `4`, final startup):** Last tick before hitbox opens, accelerating forward out of coil.
-  - **Capture frame `15` (jab frame `5`, active onset):** First active frame; full forward lunge (`BodyPivot.position.x = +14`, `rotation = +0.12 rad`, `KeyBob.position.y = -2`), hitbox opens.
-  - **Capture frame `20` (jab frame `10`, active end):** Final active frame; held full extension (`+14 px`, `+0.12 rad`) on the last live hitbox tick.
-  - **Capture frame `21` (jab frame `11`, recovery onset):** First recovery frame; retraction begins (`BodyPivot.position.x = +8`, `rotation = +0.05 rad`, `KeyBob.position.y = -1`), hitbox closed.
-  - **Capture frame `31` (jab frame `21`, end / rest):** Return to `IDLE`; rig settled back at exact neutral rest pose (`0.0, 0.0, 0.0`).
-
----
-
-## 10. At least three predicted failures
-
-1. **Planned existing test changes (`test_wind_steam_state.gd:149, 159` and `test_slice.gd:182, 187`):** Replacing the rewind scale squash with the turning sheet breaks `test_wind_steam_state.gd:149`; hiding `KeyMount` on `KO` breaks `test_wind_steam_state.gd:159` (`key_sprite.visible` stays true while `is_visible_in_tree()` is false); moving facing to `FacingPivot.scale.x` breaks `test_slice.gd:182` and `:187` (`sprite.scale.x` is unsigned) -> **Check:** Update all four assertions in one dedicated commit right after the Step 5 wiring (`FacingPivot.scale.x` sign for facing, `is_visible_in_tree()` for `KO`, and `hframes == 8` / `wind_key_cycle` active for `REWIND`).
-2. **One-tick early clip offset on `JAB` entry:** If `advance(dt)` runs after `_neutral -> _enter(JAB)` resets `state_t = 0.0` on the entry tick, `current_animation_position` jumps to `1/60 s` while `state_t == 0.0`, shifting every boundary one frame early -> **Check:** Headless pin test asserting `current_animation_position == state_t` (`0.0`) on the `JAB` entry tick (`tick 0`) and on every subsequent tick `0..21`.
-3. **Double authority fight or double facing flip:** If `_apply_pose()` writes `KeyMount.position` while a clip keys `KeyMount:position:y`, or still multiplies `KeyMount.position.x` / `sprite.offset` / `sprite.scale.x` by `facing` under `FacingPivot`, transforms fight or double-flip -> **Check:** Structure/authority test and pin test verifying Bolt and Rivet both lunge forward (`+x` in facing space) with `KeyBob` sole authority over `KeyBob:position:y`.
-4. **Clip advancing during `main.paused` or `hitstop`:** If `callback_mode_process` is set to `IDLE` (`1`) or `PHYSICS` (`0`) instead of `MANUAL` (`2`), the player advances during `main.paused` and during the 5-tick hitstop freeze -> **Check:** Headless pin test toggling `main.paused` mid-jab and landing a jab on Rivet, asserting `current_animation_position` and pose transforms stay frozen across pause and hitstop ticks.
-5. **Seam stall on `wind_key_cycle`:** If frame `0` is duplicated at `t = length` (`1.000 s`) or `length` is misconfigured, the key stalls at the wrap boundary -> **Check:** Resource read-back verifying `length == 1.0`, `step == 0.125`, and key count `== 8`, plus pin test logging `key_sprite.frame` across 5+ full turns with zero repeated indices across wraps.
-
----
-
-## 11. The seven short answers
-
-1. **Routes and read-back difference:** `wind_key_cycle` uses the sprite-sheet route (`Sprite2D` with `hframes = 8` driven by an `AnimationPlayer` discrete `frame` track), and `jab_action` uses the cutout-rig route (named `Node2D` pivots `FacingPivot -> BodyPivot -> KeyMount -> KeyBob` driven by an `AnimationPlayer` transform resource). If `AnimatedSprite2D` were used instead, it sits outside `AnimationPlayer` so an `AnimationPlayer` read-back would never see it—its read-back would have to run against `SpriteFrames` (`has_animation`, `get_frame_count`, `get_animation_speed`, `get_animation_loop`, and `autoplay == ""`); on our `Sprite2D` + `AnimationPlayer` route, read-back inspects the `Animation` `.tres` tracks directly alongside the `Sprite2D` grid (`hframes == 8`, `vframes == 1`).
-2. **Continuous updates on a frame track:** `Sprite2D.frame` is an integer property, so leaving a frame track on `UPDATE_CONTINUOUS` does not blend textures; instead, linear interpolation sweeps rapidly through every intermediate cell between the two keyed frames.
-3. **`Animation.step` and default side effects:** `Animation.step` is `1.0 / 60.0` (`0.016667 s`) for `jab_action` (and `1.0 / 8.0 = 0.125 s` for `wind_key_cycle`). Leaving `jab_action` at `Animation.step`'s `1/30 s` (`0.033333 s`) default snaps/quantizes key times to 30 fps intervals, shifting odd-tick boundaries (`frame 3` at `0.050 s`, `frame 5` at `0.083333 s`, `frame 11` at `0.183333 s`, and `frame 21` at `0.350000 s`) off their exact 60 Hz physics ticks.
-4. **One authority and other writers:** `KeyAnimPlayer` is the sole authority over `key_sprite:frame`; `FighterAnimPlayer` is the sole authority over `BodyPivot:position:x`, `BodyPivot:rotation`, and `KeyBob:position:y` during `S.JAB`; and `Fighter._apply_pose()` is the sole authority over `FacingPivot:scale:x` (facing), `sprite` texture/base-scale/offset (without facing), `KeyMount:position` (anchor without facing) and `KeyMount:visible`, and `weapon` properties. Other code touching these nodes includes `rewind_tint_driver.gd` (writes `sprite.material` shader parameter only) and `SteamMount` in `godot/effects/steam_mount.gd` (reads `KeyMount` global transform and visibility only).
-5. **Clip tick vs. gameplay tick and max disagreement:** Gameplay reads `state_t`, hitbox active windows, and state transitions on the **60 Hz physics tick** (`1/60 s = 0.016667 s`). Under `--fixed-fps 60` with `MANUAL` mode synced to `state_t` at the end of `step()`, each drawn frame shows the tick just run and the disagreement between the clip's evaluation time and gameplay's `state_t` is **`0.0 s`** (`0` ticks). In the running game, the drawn frame shows the last completed tick, so it trails by less than one tick (under `1/60 s` / `0.016667 s`).
-6. **Cycle seam rule and duplicated wrap frame:** For our discrete frame-track cycle (`wind_key_cycle`), the seam rule is that frame `0` is not duplicated at `t = length` (`1.000 s`), and the gap from the final key (`frame 7` at `0.875 s`) to `length` equals one frame interval (`1/8 s = 0.125 s`). A duplicated frame `0` at the wrap would hold frame `0` for two intervals (`2/8 s = 0.250 s`) on every loop, causing a visible hitch/stutter once per crank revolution.
-7. **Imported rig loop mode and empty-cache proof:** We are not importing a 3D rig in A7 (we use a 2D cutout rig stored as `.tres` resources). If an imported rig were used, its loop mode would have to live in the `.import` file's per-animation import settings so reimporting preserves it; to prove it survives an empty import cache, you delete `godot/.godot`, run `godot --headless --path godot --import`, and run the read-back check to confirm `loop_mode` is still set with zero `Failed loading resource` errors.
-
----
-
-## A7 revisions
-
-- 2026-11-22: §4 key 4 (frame 11) outgoing transition 0.5 (ease-out) → 1.0 (linear) on all three tracks, after the r0 strip showed the recovery nearly still on frames 27–30 before the idle image snaps back on 31 (TUNING.md, jab_action revision 1). No key time or value changes.
-
-- 2026-11-22: §4 key 4 (frame 11) pose +8 px / 0.05 rad / −1.0 → +12 px / 0.10 rad / −1.75 on the three tracks, after play showed the retraction pop on frame 11 up close (TUNING.md, jab_action revision 2). No key time or transition changes.
+1. **Is your technique built into Godot? If it is, what will your tutorial show of what it does underneath?**
+   Godot `4.7.2` has no built-in Utility AI node (`AStarGrid2D` and `NavigationAgent2D/3D` exist for navigation, and `RandomNumberGenerator` exists for seeded randomness). Because Utility AI is built from scratch in GDScript, the tutorial shows how normalized considerations, response curves, competing-score trade-offs, and seeded tie-breaking work underneath rather than wrapping a built-in AI node.
+2. **On which clock does your AI decide (every physics tick, every rendered frame, or on a timer), and what does that cost at your agent count?**
+   Rivet's brain decides once per **physics tick** (`60` ticks per game second in `main.gd:155` during `FIGHT` when unpaused, regardless of whether `--fixed-fps` is `60` or `30`, where 30 fps steps two physics ticks per frame). For `1` agent at `60 fps`, our budget target is `< 0.10 ms` per agent per frame (a prediction until measured with the A6 cost script).
+3. **What makes your AI's behaviour deterministic enough to test: seeded `RandomNumberGenerator` instances, a pinned frame rate, fixed spawn positions?**
+   All three together: pinned physics step / `--fixed-fps 60`, fixed fighter spawn positions and initial states, `Input.parse_input_event` for player inputs, and a `RandomNumberGenerator` instance initialized with a known seed (`seed = 4242`) rather than unseeded global `randf()`.
+4. **Which of your learning objectives can a headless check verify, and which can only a real learner show?**
+   Headless checks can verify **LO1** (score ranges and monotonic ordering), **LO2** (action selection, `dt` cooldowns, and seeded determinism), and **LO3** (toggleable output formatting and read-only boundary safety). Only a **real learner** (in the tryout and fresh-clone walkthrough) can show whether the tutorial's explanations, progression, and failure messages actually help someone solve the exercises without confusion.
