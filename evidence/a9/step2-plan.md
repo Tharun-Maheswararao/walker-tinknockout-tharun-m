@@ -69,3 +69,63 @@ Each sub-step is approved separately and committed separately.
 - **Open question for Tharun, the cutlass.** The brief covers only the first 5 of the cutlass's 9 startup ticks (`state_t` < 0.08). On the old brain, the cutlass hit on tick 11 landed unblocked.
   - If the new brain stops blocking after those 5 ticks, the cutlass will still land.
   - Holding the block until the attack's active window ends would need a brief revision.
+
+## Tharun's cutlass decision (2026-12-11)
+
+- **Decision:** "Hold the block".
+  - Once Rivet is in BLOCK against a startup he saw, he keeps blocking until that attack's active window ends (`state_t` < startup + active, `fighter.gd:42-43`).
+  - The brief's `state_t` < 0.08 still decides when a block starts.
+- **Still owed by Tharun:** a dated line under the brief's A9 revisions, in his words. CHANGE-BRIEF.md is his, so Claude has not edited it.
+- **Test change (Claude):** `r2_cutlass_and_facing` now asserts what it used to only print:
+  - block on all 9 cutlass startup ticks;
+  - the cutlass hit is blocked.
+
+## 2.3 The swap (2026-12-11, working tree, not committed)
+
+- **Files:**
+  - New `godot/ai/utility_curves.gd`: `linear`, `inverse`, `below`, `above`, `flag`.
+  - Rewritten `godot/fighter/rivet_brain.gd`:
+    - keeps `me`, `think(dt)` and `pop_cd`;
+    - adds `scores`, `choice`, `ties_broken`, and `rng` seeded 4242, with `reseed()` for the 2.5 hookup;
+    - writes only `me.intent` and its own fields.
+- **Scores:** each is a product of 0/1 or 0..1 considerations, with a ceiling per action.
+
+  | Action | Ceiling | Notes |
+  |---|---|---|
+  | retreat | 0.95 | |
+  | rewind | 0.95 | |
+  | block | 0.9 | |
+  | pop | 0.6–0.9 | rises with wind |
+  | advance | 0.5 | |
+  | jab | 0.7, or 0.6 on the cutlass slot | 0.97 as a finisher |
+  | cutlass | 0.3, or 0.3 + 0.5 × affordability on the cutlass slot | affordability is `linear(wind, 22, 60)` |
+
+  - If no score reaches 0.1, the choice is "idle".
+  - Only one near-tie exists by design: jab against cutlass on the cutlass slot, at about 45 wind.
+- **Additions not in the plan:**
+  - **"Free to act" consideration:** jab, cutlass and pop need Rivet in IDLE or WALK. The old brain could pick an attack while in BLOCK or HURT, where `fighter.gd` ignores it, and still restart its cooldown.
+  - **Retreat suppression:** retreat and rewind drop to 0 while a finisher is on. This is how R1's "jab rather than retreating" holds during the 0.6 s start cooldown. Rivet stands his ground until the jab is ready.
+
+### Runs (all `./scripts/run-test.sh ... 60`)
+
+1. **Run 0: rule tests, parse error.** `Cannot infer the type of "still_live"`. A value read from the attack Dictionary has no static type. Fixed with `: bool`. Log head: `step2/swap_run0_parse_error_head.log`; the full log was 7 MB of cascade errors.
+2. **Run 1: rule tests,** 33 checks, 3 failed (`step2/rules_new_brain_run1.log`).
+   - B2 failed twice, which is expected: the overlay arrives in 2.5.
+   - **"R5 ties_broken > 0" failed:** in the mixed fight the tie-break never fired.
+   - A probe (`step2/probe_a9_attack_winds.gd`, output `probe_attack_winds.txt`) shows why. That fight's cutlass slots come at 70.45 and 87.15 wind, far from the tie at about 45.
+   - Claude did not retune the curve to make this test pass. Instead, R5's tie got its own scenario, `r5_tie_break`: Rivet's wind is held at 45 close to Bolt.
+   - The mixed fight now only prints its `ties_broken`.
+3. **Run 2: rule tests,** 35 checks, 2 failed, both B2 (`step2/rules_new_brain_run2.log`).
+   - R1 6/0, R2 10/0, R3 4/0, R4 4/0, R5 5/0, D1 2/0, B1 1/0.
+   - Tie run, seed 4242: ties on ticks 125, 260, 395 and 530, chosen jab, jab, jab, cutlass, with jab 0.600 against cutlass 0.603.
+   - The same seed again gave the same choices.
+   - Seed 1 gave cutlass, jab, cutlass, jab. That is printed, not asserted.
+4. **Run 3: rule tests,** identical to run 2 apart from leak lines and the RNG object id.
+5. **Legacy pin on the new brain:** exit 124, a timeout (`step2/legacy_pin_new_brain.log`).
+   - **P1, P3, P4:** pass, unchanged.
+   - **P1w:** fails as predicted. Rivet rewinds at 488, not 496.
+   - **P2:** 3 checks fail as predicted. The block is steady T T T T T, and the first jab is blocked. "Second jab blocked" still passes.
+   - **P5:** hangs. The new brain jabs and KOs the 5 hp Bolt on tick 35, which is the predicted change. A KO stops the brain, and the pin's `run_ticks(60)` has no frame cap, so it waits until the wrapper's 120 s timeout.
+   - **P6:** never ran. R2's facing-away check covers the same behaviour on the new brain and passes.
+   - The fix belongs in the 2.4 re-pin.
+6. **The 18 baseline runs:** all exit 0, 0 error lines, the same counts as `evidence/a9/baseline/SUMMARY.txt`. This includes `test_slice` 25/0, the muted/unmuted replay through the real brain. Summary: `step2/after_swap/SUMMARY.txt`; runner: `step2/run-after-swap.sh`.

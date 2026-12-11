@@ -23,6 +23,7 @@ func _initialize() -> void:
 	await r3_pop_cadence_across_pause()
 	await r4_advance_and_strike()
 	await r5_d1_b1_b2_mixed_fight()
+	await r5_tie_break()
 	summary()
 	quit(failures)
 
@@ -129,10 +130,12 @@ func r2_block_jab_every_time() -> void:
 	ok(bolt_hits.size() >= 2 and bolt_hits[0][3] and bolt_hits[1][3], "R2 both jabs blocked", "R2")
 	await done(r[0])
 
-## R2: a cutlass startup is also blocked on the tick after it appears; and facing
-## away, no block (fighter.gd:265 would not stop the hit).
+## R2: a cutlass startup is also blocked from the tick after it appears, and the
+## block is HELD until the cutlass's active window ends (Tharun, 2026-12-11: "Hold
+## the block"; the brief's state_t < 0.08 covers only 5 of its 9 startup ticks), so
+## the cutlass hit is blocked. Facing away: no block (fighter.gd:265).
 func r2_cutlass_and_facing() -> void:
-	print("\nR2 cutlass startup, and facing away")
+	print("\nR2 cutlass startup held to the hit, and facing away")
 	var r = await fresh(260, 320)
 	var lg = r[1]
 	var spy = r[3]
@@ -141,7 +144,12 @@ func r2_cutlass_and_facing() -> void:
 	var c := entry_tick(lg.bolt_entries, Fighter.S.CUTLASS)
 	var bolt_hits: Array = lg.hits.filter(func(h): return h[1] == "bolt")
 	ok(c >= 0 and spy.seen[c + 1].intent.block, "R2 cutlass on tick %d: block on tick %d" % [c, c + 1], "R2")
-	print("      OBSERVED (not asserted; the brief covers only the first 5 of 9 startup ticks): cutlass hits %s" % [bolt_hits])
+	var held := []
+	for k in range(1, 10):
+		held.append(spy.seen[c + k].intent.block if c >= 0 else false)
+	ok(c >= 0 and not held.has(false), "R2 cutlass on tick %d: block held on all 9 startup ticks %d..%d; got %s" % [c, c + 1, c + 9, held], "R2")
+	print("      cutlass hits %s" % [bolt_hits])
+	ok(bolt_hits.size() >= 1 and bolt_hits[0][2] == "cutlass" and bolt_hits[0][3], "R2 the cutlass hit is blocked", "R2")
 	await done(r[0])
 	r = await fresh(260, 320, 100.0, 1)
 	lg = r[1]
@@ -273,7 +281,7 @@ func r5_d1_b1_b2_mixed_fight() -> void:
 	print("      run A end %s, %d thinks; run C (overlay on) end %s" % [a.end, a.intents.size(), c.end])
 	ok(a.intents.size() > 100 and a.intents == b.intents and a.end == b.end, "R5 same seed, same fight: identical intent on all %d ticks and the same end state" % a.intents.size(), "R5")
 	ok(a.rng is RandomNumberGenerator and a.rng.seed == 4242, "R5 the brain owns a RandomNumberGenerator seeded 4242 (got %s)" % [a.rng], "R5")
-	ok(a.ties != null and a.ties > 0, "R5 the run reached the tie-break: ties_broken > 0 (got %s) -- otherwise R5 is untested" % [a.ties], "R5")
+	print("      ties_broken in this fight: %s (its cutlass slots come at 70 and 87 wind, far from the ~45 tie; r5_tie_break tests the tie)" % [a.ties])
 	var bad_scores := 0
 	var bad_choice := 0
 	for e in a.seen:
@@ -301,3 +309,38 @@ func choice_matches(e: Dictionary) -> bool:
 		"cutlass": return it.cutlass
 		"idle": return it.move == 0 and not (it.rewind or it.block or attacked(it))
 	return false
+
+## R5 tie: Rivet's wind HELD at 45 (SETUP hold every tick) close to Bolt, so on every
+## cutlass slot (every third attack, plan D5) jab and cutlass score within 0.02 and
+## the brain's RNG decides. Moved here from the mixed fight in Step 2.3 (Claude):
+## that fight never reached the tie (evidence/a9/step2/probe_attack_winds.txt).
+## Two runs, seed 4242: the same choices. A third run re-seeds the brain's RNG during
+## INTRO (SETUP) to show the RNG is what decides; its choices are printed, not asserted.
+func tie_run(seed_override: int) -> Dictionary:
+	var r = await fresh(260, 320, 45.0)
+	var main = r[0]
+	if seed_override >= 0:
+		r[3].inner.rng.seed = seed_override     # SETUP, during INTRO
+	r[2].hold = func():
+		main.rivet.wind = 45.0                  # SETUP hold
+	await run_ticks(r[1], 600)
+	var seen_now: Array = r[3].seen.duplicate()
+	var ties: Array = []
+	for e in seen_now:
+		if e.scores != null and e.scores.cutlass > 0.5 and absf(e.scores.jab - e.scores.cutlass) <= 0.02:
+			ties.append([e.t, snappedf(e.scores.jab, 0.001), snappedf(e.scores.cutlass, 0.001), e.choice])
+	var res := {"ties": ties, "intents": seen_now.map(func(e): return e.intent), "count": r[3].inner.get("ties_broken")}
+	await done(main)
+	return res
+
+func r5_tie_break() -> void:
+	print("\nR5 tie-break (bolt 260, rivet 320, Rivet's wind HELD at 45)")
+	var a := await tie_run(-1)
+	var b := await tie_run(-1)
+	var c := await tie_run(1)
+	print("      seed 4242 ties [tick, jab, cutlass, choice]: %s" % [a.ties])
+	print("      seed 4242 again: %s" % [b.ties])
+	print("      seed 1 (printed, not asserted): %s" % [c.ties])
+	ok(a.ties.size() >= 3 and a.count == a.ties.size(), "R5 jab and cutlass tie within 0.02 on every cutlass slot, and each tie went to the RNG (%d ties, ties_broken %s)" % [a.ties.size(), a.count], "R5")
+	ok(a.ties.all(func(t): return t[3] == "jab" or t[3] == "cutlass"), "R5 each tie is settled as jab or cutlass", "R5")
+	ok(a.ties == b.ties and a.intents == b.intents, "R5 same seed: the same tie choices and identical intent on all %d ticks" % a.intents.size(), "R5")
