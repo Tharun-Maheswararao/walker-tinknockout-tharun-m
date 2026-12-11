@@ -1,0 +1,23 @@
+tick  1  block false  rivet IDLE    bolt IDLE   
+tick  2  block false  rivet IDLE    bolt JAB    
+tick  3  block true   rivet BLOCK   bolt JAB    
+tick  4  block false  rivet IDLE    bolt JAB    
+tick  5  block true   rivet BLOCK   bolt JAB    
+tick  6  block false  rivet IDLE    bolt JAB    
+tick  7  block true   rivet HURT    bolt JAB    
+tick  8  block false  rivet HURT    bolt JAB    
+tick  9  block false  rivet HURT    bolt JAB    
+tick 31  block false  rivet IDLE    bolt IDLE   
+tick 32  block false  rivet IDLE    bolt JAB    
+tick 33  block false  rivet IDLE    bolt JAB    
+tick 34  block true   rivet BLOCK   bolt JAB    
+tick 35  block false  rivet IDLE    bolt JAB    
+tick 36  block true   rivet BLOCK   bolt JAB    
+tick 37  block false  rivet BLOCK   bolt JAB    
+tick 38  block false  rivet BLOCK   bolt JAB    
+tick 39  block false  rivet BLOCK   bolt JAB    
+hits [[7, "bolt", "jab", false], [37, "bolt", "jab", true]]
+WARNING: 16 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 6 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)
