@@ -50,3 +50,22 @@ Each sub-step is approved separately and committed separately.
   - It also records which jab lands. The first jab lands unblocked, because Rivet is out of BLOCK on the tick before the hit. The second jab is blocked, because Rivet is in BLOCK on that tick.
 - **Run 2:** 26 checks, 0 failed (`evidence/a9/step2/legacy_pin_run2_pass.log`).
 - **Run 3:** exit 0, with every check line identical to run 2. Only the engine's leak counts at exit differ.
+
+## 2.2 Rule tests on the old brain (2026-12-10)
+
+- **Run:** `test_a9_utility_rules.gd` at 60 fps gave 31 checks, 12 failed, exit 12, and no SCRIPT ERROR (`evidence/a9/step2/rules_old_brain.log`).
+- **Failures:** every failure is an assertion that was predicted before the run.
+
+  | Group | Result | Failed checks |
+  |---|---|---|
+  | R1 | 3 of 6 failed | wall margin: rewinds at x 497.5, not 488; finisher: retreats on tick 0, Bolt survives at 5 hp |
+  | R2 | 3 of 8 failed | block flickers T F T F T and F T F T F; the first jab lands |
+  | R5 | 2 of 3 failed | no RNG seeded 4242; no `ties_broken` |
+  | D1 | 2 of 2 failed | no scores |
+  | B2 | 2 of 3 failed | no `debug_ai`; no overlay. The overlay arrives in Step 2.5. |
+
+- **Passes:** R1 retreat and rewind; R3 pops on ticks 90 and 259, across a 90-frame pause; R4; R5 replay identical on 600 ticks; B1 0 violations.
+- **Vacuous on the old brain:** "B2 the fight ends identically with the overlay on" passes trivially, because F2 does nothing yet. It only means something once the overlay exists. The check before it guards that.
+- **Open question for Tharun, the cutlass.** The brief covers only the first 5 of the cutlass's 9 startup ticks (`state_t` < 0.08). On the old brain, the cutlass hit on tick 11 landed unblocked.
+  - If the new brain stops blocking after those 5 ticks, the cutlass will still land.
+  - Holding the block until the attack's active window ends would need a brief revision.
