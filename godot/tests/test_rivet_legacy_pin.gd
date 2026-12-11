@@ -26,7 +26,18 @@ extends SceneTree
 ##   P3 pop: 1.5 s first, 2.8 s apart      no
 ##   P4 walk in to 64 px, jab jab cutlass  no (D5: 0.75 s, same combo)
 ##   P5 low wind + foe at 5 hp: retreats   yes: jabs to finish
-##   P6 facing away: no block              no (the old brain already needs facing, rivet_brain.gd:40)
+##   P6 facing away: no block              no (the old brain already needs facing, rivet_brain.gd@ce488bd:40)
+##
+## A9 Step 2.4 RE-PIN (Claude, 2026-12-11, after the swap in 4b084b0; plan approved
+## by Tharun). Only the three "yes" pins changed, to what the utility AI does:
+##   P1w  rewinds at x >= 488 (WALL_MARGIN 12, rivet_brain.gd:25), not 496;
+##   P2   steady block on all 5 startup ticks of both jabs; both jabs blocked;
+##   P5   stands its ground, jabs on tick 35 when the 0.6 s cooldown is ready, KOs Bolt.
+## Also: run_ticks gives up after a frame cap, so a KO (which stops the brain) ends
+## the wait instead of hanging until the wrapper's timeout (it did at P5, run on
+## 4b084b0: evidence/a9/step2/legacy_pin_new_brain.log). Citations of the old brain
+## read rivet_brain.gd@ce488bd:N, i.e. the file as it was before the swap.
+## The pre-swap pin is commit c7fd378; its passing run: evidence/a9/step2/legacy_pin_run2_pass.log.
 ## Exit code = number of failed checks.
 
 var checks := 0
@@ -112,9 +123,14 @@ func fresh(bolt_x: float, rivet_x: float, rivet_wind: float, rivet_facing: int, 
 	main.add_child(hd)
 	return [main, lg, hd]
 
-func run_ticks(lg, n: int) -> void:
-	while lg.rows.size() < n:
+## Waits until n FIGHT ticks are logged, or gives up after max_frames physics frames
+## (INTRO takes 78; a KO stops the brain, so no more rows come).
+func run_ticks(lg, n: int, max_frames := -1) -> void:
+	var cap := max_frames if max_frames > 0 else n + 200
+	var f := 0
+	while lg.rows.size() < n and f < cap:
 		await physics_frame
+		f += 1
 
 func done(main) -> void:
 	main.queue_free()
@@ -174,32 +190,32 @@ func p1_retreat_open_floor() -> void:
 	var k := first_where(rows, tr, func(w): return w.rwind >= 90.0)
 	var back := first_where(rows, tr, func(w): return not w.intent.rewind)
 	print("      wind first >= 90 after tick %d (%.1f); first non-rewind intent on tick %d (move %d)" % [k, rows[k].rwind, back, rows[back].intent.move])
-	ok(k > tr and back == k + 2, "P1 keeps rewinding through the first tick that sees wind >= 90, stops the tick after (rivet_brain.gd:33-34 clears 'retreating' after choosing rewind)")
+	ok(k > tr and back == k + 2, "P1 keeps rewinding through the first tick that sees wind >= 90, stops the tick after (rivet_brain.gd@ce488bd:33-34 clears 'retreating' after choosing rewind)")
 	ok(rows[back].intent.move == -1, "P1 then walks back in (move -1)")
 	await done(r[0])
 
-## P1w: wind 20 near the right wall -> walks until x >= 496 (arena_max - 4), then rewinds although the gap is < 170.
+## P1w: wind 20 near the right wall -> walks until x >= 488 (12 px from arena_max 500), then rewinds although the gap is < 170.
+## RE-PINNED in Step 2.4: the old brain waited for x >= 496 (rivet_brain.gd@ce488bd:29).
 func p1w_retreat_wall() -> void:
-	print("\nP1w retreat stops at the wall (bolt 400, rivet 470, rivet wind 20)  [changes after swap: margin 4 -> 12 px]")
+	print("\nP1w retreat stops at the wall (bolt 400, rivet 470, rivet wind 20)  [re-pinned after swap: margin 12 px]")
 	var r = await fresh(400, 470, 20.0, -1)
 	var lg = r[1]
 	await run_ticks(lg, 60)
 	var rows: Array = lg.rows
 	var tr := first_where(rows, 0, func(w): return w.intent.rewind)
 	print("      first rewind on tick %d; Rivet x seen %.2f (tick before %.2f); gap seen %.1f" % [tr, rows[tr - 1].rx, rows[tr - 2].rx, rows[tr - 1].gap])
-	ok(tr > 0 and rows[tr - 1].rx >= 496.0 and rows[tr - 2].rx < 496.0, "P1w rewinds on the first tick that sees x >= 496 (arena_max 500 - 4, rivet_brain.gd:29)")
+	ok(tr > 0 and rows[tr - 1].rx >= 488.0 and rows[tr - 2].rx < 488.0, "P1w rewinds on the first tick that sees x >= 488 (arena_max 500 - WALL_MARGIN 12, rivet_brain.gd:25)")
 	ok(rows[tr - 1].gap < 170.0, "P1w the wall, not the gap, ended the retreat (gap %.1f < 170)" % rows[tr - 1].gap)
 	await done(r[0])
 
-## P2: two jab startups within 90 px while Rivet faces Bolt. What the old brain
-## ACTUALLY does (pinned 2026-12-10, Tharun's choice after run 1 failed; see
-## evidence/a9/step2-plan.md "Corrections"): block_toggle flips on EVERY tick the
-## brain sees a startup (state_t < 0.08: 5 ticks for a jab, rivet_brain.gd:37-39),
-## so the block flickers on and off. Bolt steps before Rivet (main.gd:181), so a
-## hit on tick h meets Rivet's state from tick h-1. First startup T F T F T: the
-## hit meets IDLE and lands. Second startup F T F T F: the hit meets BLOCK.
+## P2: two jab startups within 90 px while Rivet faces Bolt. RE-PINNED in Step 2.4.
+## Before the swap the block flickered T F T F T / F T F T F and the first jab
+## landed (pinned 2026-12-10, c7fd378). The utility AI blocks on every tick it sees
+## a startup (R2, rivet_brain.gd:91) and holds it while the attack can still hit,
+## so both jabs meet BLOCK. Bolt steps before Rivet (main.gd:181), so a hit on tick
+## h meets Rivet's state from tick h-1.
 func p2_block_every_other() -> void:
-	print("\nP2 block flicker during each startup (bolt 260, rivet 320, facing Bolt)  [changes after swap: steady block when facing]")
+	print("\nP2 block during each startup (bolt 260, rivet 320, facing Bolt)  [re-pinned after swap: steady block]")
 	var r = await fresh(260, 320, 100.0, -1)
 	var lg = r[1]
 	tap(lg, 2, KEY_J)
@@ -217,10 +233,10 @@ func p2_block_every_other() -> void:
 		first.append(rows[j1 + k].intent.block)
 		second.append(rows[j2 + k].intent.block)
 	print("      block intent on the 5 ticks after each JAB entry: %s and %s" % [first, second])
-	ok(first == [true, false, true, false, true], "P2 first startup: block flickers T F T F T on ticks %d..%d" % [j1 + 1, j1 + 5])
-	ok(second == [false, true, false, true, false], "P2 second startup: block flickers F T F T F on ticks %d..%d" % [j2 + 1, j2 + 5])
-	ok(bolt_hits.size() >= 2 and bolt_hits[0][3] == false and rows[bolt_hits[0][0] - 1].rstate != Fighter.S.BLOCK,
-		"P2 the first jab lands unblocked: on the tick before the hit Rivet was not in BLOCK")
+	ok(first == [true, true, true, true, true], "P2 first startup: block on all 5 ticks %d..%d" % [j1 + 1, j1 + 5])
+	ok(second == [true, true, true, true, true], "P2 second startup: block on all 5 ticks %d..%d" % [j2 + 1, j2 + 5])
+	ok(bolt_hits.size() >= 2 and bolt_hits[0][3] == true and rows[bolt_hits[0][0] - 1].rstate == Fighter.S.BLOCK,
+		"P2 the first jab is blocked: on the tick before the hit Rivet was in BLOCK")
 	ok(bolt_hits.size() >= 2 and bolt_hits[1][3] == true and rows[bolt_hits[1][0] - 1].rstate == Fighter.S.BLOCK,
 		"P2 the second jab is blocked: on the tick before the hit Rivet was in BLOCK")
 	await done(r[0])
@@ -244,7 +260,7 @@ func p3_pop_cadence() -> void:
 	ok(pops.size() == 3, "P3 three pops in 440 ticks (got %d)" % pops.size())
 	if pops.size() >= 3:
 		ok(abs(pops[0] - 89) <= 1, "P3 first pop on tick 89 +/- 1 (1.5 s round delay, main.gd:116-117; got %d)" % pops[0])
-		ok(abs(pops[1] - pops[0] - 168) <= 1 and abs(pops[2] - pops[1] - 168) <= 1, "P3 pops 168 +/- 1 ticks apart (2.8 s, rivet_brain.gd:45; got %d, %d)" % [pops[1] - pops[0], pops[2] - pops[1]])
+		ok(abs(pops[1] - pops[0] - 168) <= 1 and abs(pops[2] - pops[1] - 168) <= 1, "P3 pops 168 +/- 1 ticks apart (2.8 s, rivet_brain.gd@ce488bd:45; got %d, %d)" % [pops[1] - pops[0], pops[2] - pops[1]])
 		ok(rows[pops[0]].rstate == Fighter.S.POP, "P3 Rivet in POP on the first pop tick")
 	await done(r[0])
 
@@ -270,22 +286,29 @@ func p4_walk_in_and_combo() -> void:
 		elif w.intent.cutlass:
 			seq.append(["cutlass", w.t])
 	print("      attack intents %s" % [seq])
-	ok(seq.size() >= 3 and seq[0][0] == "jab" and seq[1][0] == "jab" and seq[2][0] == "cutlass", "P4 combo order jab, jab, cutlass (rivet_brain.gd:52-55)")
+	ok(seq.size() >= 3 and seq[0][0] == "jab" and seq[1][0] == "jab" and seq[2][0] == "cutlass", "P4 combo order jab, jab, cutlass (rivet_brain.gd@ce488bd:52-55)")
 	if seq.size() >= 3:
-		ok(seq[1][1] - seq[0][1] >= 44 and seq[2][1] - seq[1][1] >= 44, "P4 attacks at least 45 ticks apart (0.75 s cooldown, rivet_brain.gd:58; got %d, %d)" % [seq[1][1] - seq[0][1], seq[2][1] - seq[1][1]])
+		ok(seq[1][1] - seq[0][1] >= 44 and seq[2][1] - seq[1][1] >= 44, "P4 attacks at least 45 ticks apart (0.75 s cooldown, rivet_brain.gd@ce488bd:58; got %d, %d)" % [seq[1][1] - seq[0][1], seq[2][1] - seq[1][1]])
 	await done(r[0])
 
-## P5: wind 20, Bolt at 5 hp in jab range: the old brain retreats (the finisher it misses).
+## P5: wind 20, Bolt at 5 hp in jab range. RE-PINNED in Step 2.4: the old brain
+## retreated from tick 0 and never jabbed (c7fd378). The utility AI takes the finisher
+## (R1): no retreat or rewind while it waits for its 0.6 s start cooldown, a jab on
+## tick 35, and Bolt is KO'd (which stops the brain: fewer than 60 rows).
 func p5_low_wind_low_hp_foe() -> void:
-	print("\nP5 low wind vs a 5 hp Bolt in range (bolt 260, rivet 320, wind 20)  [changes after swap: jabs]")
+	print("\nP5 low wind vs a 5 hp Bolt in range (bolt 260, rivet 320, wind 20)  [re-pinned after swap: jabs to finish]")
 	var r = await fresh(260, 320, 20.0, -1, 5.0)
+	var main = r[0]
 	var lg = r[1]
 	await run_ticks(lg, 60)
 	var rows: Array = lg.rows
-	ok(rows[0].intent.move == 1 and not rows[0].intent.jab, "P5 tick 0: walks away (move %d), no jab" % rows[0].intent.move)
-	var any_jab := first_where(rows, 0, func(w): return w.intent.jab)
-	ok(any_jab == -1 and is_equal_approx(rows[59].bhp, 5.0), "P5 no jab in 60 ticks; Bolt still at 5 hp (got %.1f)" % rows[59].bhp)
-	await done(r[0])
+	var jab := first_where(rows, 0, func(w): return w.intent.jab)
+	var fled := first_where(rows, 0, func(w): return w.intent.move == 1 or w.intent.rewind)
+	print("      first jab tick %d; first retreat/rewind tick %d; %d rows; Bolt hp %.1f; round %s" % [jab, fled, rows.size(), main.bolt.hp, main.R.keys()[main.round_state]])
+	ok(rows.size() > 0 and rows[0].intent.move == 0 and not rows[0].intent.rewind, "P5 tick 0: stands its ground (move %d), no rewind" % (rows[0].intent.move if rows.size() > 0 else 99))
+	ok(jab == 35 and fled == -1, "P5 jab on tick 35 (0.6 s start cooldown), no retreat or rewind before it (got jab %d, retreat %d)" % [jab, fled])
+	ok(main.bolt.hp <= 0.0 and main.round_state == main.R.KO, "P5 the jab KOs Bolt (hp %.1f)" % main.bolt.hp)
+	await done(main)
 
 ## P6: a jab startup within 90 px while Rivet faces AWAY: no block.
 func p6_facing_away() -> void:
@@ -298,7 +321,7 @@ func p6_facing_away() -> void:
 	var j1 := entry_tick(lg.bolt_entries, Fighter.S.JAB)
 	print("      Bolt JAB entry on tick %d; Rivet facing seen %d; hits %s" % [j1, rows[max(j1, 0)].rfacing, lg.hits])
 	ok(j1 >= 0 and rows[j1].rfacing == 1, "P6 SETUP: Bolt jabbed (tick %d) while Rivet faced away" % j1)
-	ok(not rows[j1 + 1].intent.block, "P6 no block when facing away (rivet_brain.gd:40)")
+	ok(not rows[j1 + 1].intent.block, "P6 no block when facing away (rivet_brain.gd@ce488bd:40)")
 	var bolt_hits: Array = lg.hits.filter(func(h): return h[1] == "bolt")
 	ok(bolt_hits.size() >= 1 and bolt_hits[0][3] == false, "P6 the jab lands unblocked")
 	await done(r[0])

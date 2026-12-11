@@ -129,3 +129,18 @@ Each sub-step is approved separately and committed separately.
    - **P6:** never ran. R2's facing-away check covers the same behaviour on the new brain and passes.
    - The fix belongs in the 2.4 re-pin.
 6. **The 18 baseline runs:** all exit 0, 0 error lines, the same counts as `evidence/a9/baseline/SUMMARY.txt`. This includes `test_slice` 25/0, the muted/unmuted replay through the real brain. Summary: `step2/after_swap/SUMMARY.txt`; runner: `step2/run-after-swap.sh`.
+
+## 2.4 Re-pin (2026-12-11, after the swap in `4b084b0`)
+
+- **Changed:** in `godot/tests/test_rivet_legacy_pin.gd`, only the three pins the brief predicted would change.
+
+  | Pin | Before the swap (`c7fd378`) | Re-pinned |
+  |---|---|---|
+  | P1w | Rewinds on the first tick that sees x ≥ 496 | Rewinds at x ≥ 488 (`WALL_MARGIN` 12, `rivet_brain.gd:25`). The "wall, not the gap" check is unchanged. |
+  | P2 | Flicker T F T F T and F T F T F; the first jab lands | Block on all 5 startup ticks of both jabs; both jabs meet BLOCK and are blocked |
+  | P5 | Retreats from tick 0; never jabs | Stands his ground on tick 0, jabs on tick 35, KOs Bolt. 2 checks became 3. |
+
+- **Harness fix:** `run_ticks` now gives up after n + 200 physics frames. On `4b084b0` the old wait hung at P5 until the 120 s timeout, because a KO stops the brain.
+- **Unchanged pins:** P1, P3, P4 and P6 keep their checks. Only their old-brain line citations now read `rivet_brain.gd@ce488bd:N`, which means the file before the swap.
+- **Runs 1 and 2:** 27 checks, 0 failed, exit 0. The check and value lines are identical (`step2/repin_run1.log`, `repin_run2.log`).
+- **Rule tests,** run again with the brain unchanged: 35 checks, 2 failed, both B2 (Step 2.5).
