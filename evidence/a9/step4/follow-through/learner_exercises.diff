@@ -1,0 +1,85 @@
+diff --git a/teach/starter/debug_overlay.gd b/teach/starter/debug_overlay.gd
+index a881fe0..7e614da 100644
+--- a/teach/starter/debug_overlay.gd
++++ b/teach/starter/debug_overlay.gd
+@@ -25,9 +25,14 @@ func _process(_dt: float) -> void:
+ 
+ ## Show or hide the overlay each time debug_ai is pressed.
+ func _unhandled_input(event: InputEvent) -> void:
+-	pass   # TODO (Exercise 3)
++	if event.is_action_pressed("debug_ai"):
++		visible = not visible
+ 
+ ## The text to show: the chosen action, every score, and the pop cooldown.
+ ## Read snapshot only. Return a String; change nothing.
+ func format_debug_text(snapshot) -> String:
+-	return ""   # TODO (Exercise 3)
++	var t := "action: %s\n" % snapshot.last_action
++	for a in snapshot.scores:
++		t += "%s %.2f\n" % [a, snapshot.scores[a]]
++	t += "pop_cd %.2f" % snapshot.pop_cd
++	return t
+diff --git a/teach/starter/utility_scorer.gd b/teach/starter/utility_scorer.gd
+index 10dd921..6a1d5f4 100644
+--- a/teach/starter/utility_scorer.gd
++++ b/teach/starter/utility_scorer.gd
+@@ -16,24 +16,28 @@ const WALL_MARGIN := 12.0  # this close to the wall behind: nowhere left to back
+ 
+ ## How badly the agent needs to back off and rewind: high when its wind is low.
+ func score_retreat_need(s) -> float:
+-	return 0.0
++	return clampf(1.0 - s.wind / 50.0, 0.0, 1.0)
+ 
+ ## How good a finishing jab is: high when the foe is nearly out (one jab does 7)
+ ## AND close enough to hit, and only if there is wind left to swing.
+ func score_finisher_value(s) -> float:
++	if s.foe_hp <= 7.0 and s.gap <= 64.0 and s.wind > 0.0:
++		return 1.0
+ 	return 0.0
+ 
+ ## How urgent a block is: high when the foe has just started an attack nearby.
+ func score_block_threat(s) -> float:
++	if s.foe_attacking_soon and s.gap <= 64.0:
++		return 1.0
+ 	return 0.0
+ 
+ ## How good a long-range pop-gun shot is: far away and well wound.
+ func score_pop_value(s) -> float:
+-	return 0.0
++	return clampf(s.gap / 300.0, 0.0, 1.0) * clampf(s.wind / 100.0, 0.0, 1.0)
+ 
+ ## How much walking in is worth: more the further away the foe is.
+ func score_advance_value(s) -> float:
+-	return 0.0
++	return clampf(s.gap / 200.0, 0.0, 1.0)
+ 
+ # ---- provided: the agent uses these; you do not need to change them ----------
+ 
+diff --git a/teach/starter/utility_selector.gd b/teach/starter/utility_selector.gd
+index 5050b10..88a6652 100644
+--- a/teach/starter/utility_selector.gd
++++ b/teach/starter/utility_selector.gd
+@@ -18,4 +18,22 @@ var pop_cd := 0.0
+ func choose_action(scores: Dictionary, dt: float, rng: RandomNumberGenerator) -> String:
+ 	# TODO (Exercise 2): count pop_cd down by dt, collect the candidates, take the
+ 	# best, and let rng.randf() pick among those within TIE of it.
+-	return "idle"
++	pop_cd = maxf(pop_cd - dt, 0.0)
++	var best := 0.0
++	for a in scores:
++		if a == "pop" and pop_cd > 0.0:
++			continue
++		if scores[a] > best:
++			best = scores[a]
++	if best <= 0.0:
++		return "idle"
++	var tied: Array = []
++	for a in scores:
++		if a == "pop" and pop_cd > 0.0:
++			continue
++		if scores[a] > 0.0 and scores[a] >= best - TIE:
++			tied.append(a)
++	if tied.size() == 1:
++		return tied[0]
++	var i := int(rng.randf() * tied.size())
++	return tied[mini(i, tied.size() - 1)]

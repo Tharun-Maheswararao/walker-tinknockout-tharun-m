@@ -1,0 +1,13 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+Exercise 1: normalize combat considerations (utility_scorer.gd)
+
+PASS EX1: all five considerations stay inside [0.0, 1.0] in all 7 scenes, out_of_range included (wind 150, gap 999)
+PASS EX1: retreat score at wind=10 (foe_hp=80) 0.80 exceeds wind=90 0.00
+PASS EX1: finisher score with the foe at 5 hp 1.00 exceeds the foe at 80 hp 0.00 (both 60 px away)
+PASS EX1: finisher score at 60 px 1.00 exceeds 200 px 0.00 (foe at 5 hp)
+PASS EX1: block threat after the foe's jab starts (J on tick 2) 1.00 exceeds before it 0.00
+PASS EX1: pop value at 368 px 1.00 exceeds 60 px 0.20 (wind 100)
+PASS EX1: advance value at 200 px 1.00 exceeds 60 px 0.30
+
+test_ex1_considerations: 7 checks, 0 failed
