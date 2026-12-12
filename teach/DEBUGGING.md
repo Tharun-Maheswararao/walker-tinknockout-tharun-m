@@ -149,4 +149,4 @@ game_frozen  frame wall 0.0237 ms ... phys 0.0000 ± 0.0000
 
 ## From the tryout
 
-(To be added after the tryout.)
+No learner tryout took place, so there are no tryout entries here; teach/REPORT.md states that no tryout took place and labels every effectiveness claim as predicted.
