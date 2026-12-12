@@ -1,0 +1,13 @@
+diff --git a/teach/starter/agent.gd b/teach/starter/agent.gd
+index 107b9ff..132ecb2 100644
+--- a/teach/starter/agent.gd
++++ b/teach/starter/agent.gd
+@@ -47,6 +47,8 @@ func think(tick: int, dt: float) -> void:
+ 		else:
+ 			considerations = scorer.considerations(s)
+ 			scores = scorer.action_scores(considerations, s)
++			if scores.has(last_action) and scores[last_action] > 0.0:
++				scores[last_action] += 0.08
+ 		last_action = selector.choose_action(scores, dt, rng)
+ 		if last_action == "pop":
+ 			selector.pop_cd = POP_COOLDOWN

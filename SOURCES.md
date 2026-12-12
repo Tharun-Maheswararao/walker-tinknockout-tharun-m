@@ -215,3 +215,12 @@ Seeds use a CPU `torch.Generator`, so the latent noise is reproducible. On anoth
   - **Stray periods:** removed the lone `.` after four code blocks.
   - **The tryout:** added a "From the tryout" section to fill in after the tryout.
   - **The intro:** it now says some entries come from building the game itself.
+
+**`teach/TUTORIAL.md`, challenge section, rewritten by Tharun (2026-12-12).** The rewrite follows Claude's follow-through of the tutorial (`evidence/a9/step4/follow-through.md`, F1–F3) and Claude's check of a first revision (`evidence/a9/step4/follow-through/challenge_v2_check.md`).
+
+- **Facts taken from Claude's measurements:**
+  - **The bonus's place:** inside the scorer branch of `agent.gd`; elsewhere it breaks the Ex2 tie checks.
+  - **The numbers:** 398, 88 and 37 changes, and the target of under 40.
+  - **Commitment:** a bonus alone does not bring wind past 50.
+  - **The test:** how to write and run it.
+- **Formatting by Claude:** restored the `##` heading and tagged the command fence `bash`. No words changed.

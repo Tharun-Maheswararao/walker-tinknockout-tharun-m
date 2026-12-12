@@ -116,7 +116,12 @@ GODOT_PROJECT=teach/solution ./scripts/run-test.sh test_ex3_debug_boundary.gd 60
 
 ## Challenge Beyond the Exercises: Prevent Score-Edge Jitter
 
-Once your own starter implementation passes all three checks, try adding hysteresis (a small bonus, such as `+0.04`, for the action chosen on the previous tick) when candidate scores sit near a boundary where the agent might otherwise switch back and forth—such as near `gap = 170.0` px (where backing off transitions into rewinding) or around `wind = 36` near `gap = 170.0` px.
+Once your own starter implementation passes all three checks, try adding hysteresis (a persistence bonus for the action chosen on the previous tick) when candidate scores sit near a boundary where the agent switches back and forth rapidly—such as near `gap = 170.0` px or around `wind = 36` near `gap = 170.0` px.
 
-* Why try it: When two actions sit close together right on a boundary, small changes from tick to tick can cause the AI to switch back and forth rapidly.
-* How to verify it: Add a scenario and test in `teach/starter/tests/` that holds inputs near a boundary across multiple physics ticks and checks that action switches stay controlled instead of oscillating on every tick.
+* Where to put the bonus: Put it in `agent.gd` inside the `mode == "scorer"` branch where scores come from the scorer. Do not put it in `choose_action()` or after the `mode` branch—both of those break the Exercise 2 tie checks (and a `+0.04` bonus exceeds the `0.02` tie window).
+* Measurable target: On a `900`-tick `low_wind_retreat` run, no bonus produces around `398` action changes, `+0.04` drops it to `88`, and `+0.08` reaches `37`. Aim for fewer than 40 action changes over `900` ticks. (A bonus alone does not guarantee recovering wind past `50`—if you want wind past `50`, add explicit commitment such as staying on rewind until wind reaches a chosen threshold.)
+* How to write and run the test: Reuse `teach/starter/scenes/low_wind_retreat.tscn`, open it using `open()` from `tests/check.gd` like the existing tests, inspect the per-tick choices (`action`) from `agent.history`, and run it from the repository root with:
+
+```bash
+GODOT_PROJECT=teach/starter ./scripts/run-test.sh <your_test>.gd 60
+```
