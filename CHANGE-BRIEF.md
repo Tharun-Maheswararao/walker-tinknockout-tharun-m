@@ -127,3 +127,7 @@ Exercises in `teach/starter/` and `teach/solution/` are explicitly ordered (`Exe
    All three together: pinned physics step / `--fixed-fps 60`, fixed fighter spawn positions and initial states, `Input.parse_input_event` for player inputs, and a `RandomNumberGenerator` instance initialized with a known seed (`seed = 4242`) rather than unseeded global `randf()`.
 4. **Which of your learning objectives can a headless check verify, and which can only a real learner show?**
    Headless checks can verify **LO1** (score ranges and monotonic ordering), **LO2** (action selection, `dt` cooldowns, and seeded determinism), and **LO3** (toggleable output formatting and read-only boundary safety). Only a **real learner** (in the tryout and fresh-clone walkthrough) can show whether the tutorial's explanations, progression, and failure messages actually help someone solve the exercises without confusion.
+
+## A9 revisions
+
+- 2026-12-11: Updated R2 so entering Block still starts during incoming startup within close range while facing the foe, and once Rivet is blocking, it keeps holding Block through the opponent's active strike window instead of dropping out after the initial startup cutoff.
