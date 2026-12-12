@@ -334,3 +334,91 @@ The Claude app was closed overnight for longer than either of us realised. Work 
   - **My checks:** seam, registration, backgrounds, the jab in play.
   - **Two clocks:** clip vs `state_t` 0 s; display 129 fps against 60 ticks/s.
 - **In my words:** Using the preview actually caught a real seam bug (`7 → 1 → 0` on wraps from a backward seek in `_sync_clips`) that our existing test suite had missed, so adding a six-turn regression test locked the fix in. Checking the two clocks also gave concrete proof that clip timing matches gameplay `state_t` with 0 s drift at 60 ticks/s even while the Mac display renders at 129 fps.
+
+# Assignment 9 — utility AI for Rivet (2026-12-10 to 12-12)
+
+*Written at the end, not as the work happened. Claude organised the facts below from the commit log, the plans and the logs, citing each commit. The "In my words" lines are Tharun's; Claude left them blank.*
+
+## 12-10 — facts, wrapper, baseline, brief, CLAUDE.md
+
+- **What happened:**
+  - **Facts:** Claude's facts sheet, from `ed3c096` only (`542709b`). Three of its `fighter.gd` line references were wrong, found while verifying the CLAUDE.md draft and fixed in `9482d37`.
+  - **Wrapper and baseline:** I swapped in the A9 wrapper with `GODOT_PROJECT` (`e6c7750`). The baseline was 18 runs, all green (`f6ee31b`).
+  - **Brief:** v1.3 after Claude's audits (`76d21f6`). One audit caught jab damage cited as `fighter.gd:39`; it is `:42`.
+  - **CLAUDE.md:** drafted by Claude (`87d8d3f`); my review made no changes (`feaa742`).
+- **In my words:** Locking in a clean 18-run baseline up front gave us a solid ground truth before touching the brain, and catching line-number slips early kept the brief and `CLAUDE.md` anchored to the actual code.
+
+## 12-10 to 12-11 — the pin, the rule tests, the swap
+
+- **What happened:**
+  - **The pin, before any brain change** (`c7fd378`, 26/0):
+    - Run 0 died on a SCRIPT ERROR: Claude named an inner class `Logger`, which is a native class in Godot 4.7.
+    - The pin found that the old brain's block flickered on every tick of a startup, so the first jab landed. I chose to pin the flicker as it was.
+  - **Rule tests, written before the swap** (`ce488bd`): 31 checks, 12 failed on the old brain. Every failure was predicted.
+  - **The open question:** the brief covered only the first 5 of the cutlass's 9 startup ticks, and the old brain let the cutlass land on tick 11. I chose "Hold the block"; my revision line is in `240e604`.
+  - **The swap** (`4b084b0`):
+    - The first run died on a `:=` type-inference parse error, which buried the real error under about 7 MB of follow-on errors.
+    - The R5 tie never happened in the mixed fight. Claude did not retune the curves; it built a tie scenario with wind held at 45.
+    - The old pin hung at P5 after the new brain's KO.
+  - **The re-pin:** only P1w, P2 and P5 changed, and `run_ticks` got a frame cap (`cb184e5`, 27/0).
+- **In my words:** Pinning the old brain first—including its startup block flicker—and writing the rule tests before the swap made every change after `4b084b0` clear to read, even when parse errors, missing natural ties, or KO timeouts got in the way.
+
+## 12-11 — the debug view, the price, the human check
+
+- **What happened:**
+  - **The overlay:** F2, named scenarios and the `main.gd` hookup (`6b5d76b`). The first run failed B2 because the test read the node after freeing its scene.
+  - **The price:** 0.0054 ms per agent per frame against a budget under 0.10 (`289e007`). The first cost script used `TIME_PHYSICS_PROCESS`, which reads 0.0000 headless, as in A6.
+  - **My human check:** the overlay in `close_startup_threat` (`7752384`). My first notes had a leftover placeholder and said F2 "changed" the fight. Claude asked, and I corrected them.
+- **In my words:** Seeing `0.0054 ms` per frame against a `0.10 ms` budget confirmed the utility brain is light enough for real-time play, and checking the `F2` overlay in play reminded me to stick strictly to what I actually saw rather than over-interpreting state.
+
+## 12-11 — the teaching projects and the licence
+
+- **What happened:**
+  - **The projects:** starter and solution, three checks (`d9aba57`). All pass on the solution, and all fail on the starter on assertions, with no SCRIPT ERROR.
+  - **Weak checks:** run 1 showed two weak checks on the starter. One passed only because the overlay never showed, and one blamed the RNG when no tie had happened. Both were made conditional.
+  - **Mutations:** five planted mutations, each caught by exactly one assertion.
+  - **Licence:** I chose MIT for the code and CC BY 4.0 for the text (`b013bd1`).
+- **In my words:** Keeping the starter and solution isolated across standalone scenes—and guarding against weak checks that pass without exercising the right path—made the exercises much cleaner to verify, while MIT and CC BY 4.0 fit the code and docs cleanly.
+
+## 12-11 to 12-12 — the tutorial and the debugging guide
+
+- **What happened:**
+  - **The tutorial** (`bc1b850`):
+    - Four drafts. The pastes lost their Markdown, which Claude restored without changing a word.
+    - Claude's wording, "the version before the swap (`ce488bd`)", led me to write "prior to `ce488bd`". I fixed it to "Up to `ce488bd`".
+    - Claude measured the challenge's "wind = 36" in the solution: 434 action changes in 900 ticks.
+  - **DEBUGGING.md** (`d4794c7`):
+    - I wrote it from Claude's list of real failures (`evidence/a9/step4/real-failures.md`).
+    - Claude checked every quoted output against its log. One heading wrongly said `class_name Logger`; it was an inner class.
+- **In my words:** Turning real failure logs and concrete `[0.0, 1.0]` / cooldown / tie-break mechanics into a structured walkthrough and debugging guide made the teaching material practical, and catching small wording slips kept the history accurate.
+
+## 12-12 — the follow-through, my editor check, the fixes
+
+- **What happened:**
+  - **The follow-through:** Claude followed the tutorial from a fresh clone (`a75439f`). The commands and exercises worked as written. The challenge broke in three places, F1–F3:
+    - the `+0.04` bonus failed the Ex2 tie check;
+    - it had no measurable target;
+    - it didn't say how to write the test.
+  - **My rewrite:**
+    - The first revised section placed the bonus "in `agent.gd`" without saying which branch, and targeted wind past 50.
+    - Claude measured both. After the mode branch, the bonus still broke Ex2. No bonus up to +0.30 got wind past 50.
+    - I rewrote it again: the bonus goes in the scorer path, with a target under 40 changes. The recheck gave FAIL at 399 and PASS at 37 (`26690ec`).
+  - **My F6 check in the editor:**
+    - The scene ran.
+    - The Debugger showed 11 warnings that headless logs never print: 10 stub parameters and an integer division. Claude had reported "0 warnings" at Step 3.
+    - The labels overlapped, and opening the project left `.uid` files and a rewritten `project.godot`.
+  - **The fixes:** all in `1561260`; everything reran green.
+- **In my words:** Walking through the challenge revealed why a score bonus belongs in the scorer branch with a concrete change-count target rather than breaking Ex2 or promising wind recovery alone, and opening the project in the editor caught warnings, label overlap, and file diffs that headless runs missed.
+
+## 12-12 — the report, the scenarios, the test report
+
+- **What happened:**
+  - **No tryout:** I chose the handout's fallback. `teach/REPORT.md` and `teach/DEBUGGING.md` say so, and every effectiveness claim is labelled predicted (`9cd2e2a`, `b81b16f`).
+  - **REPORT.md** (`9cd2e2a`): written from Claude's facts sheet (`e7f5c39`). After Claude's check I corrected four sentences:
+    - IDLE_FLOOR;
+    - where the original challenge put the bonus;
+    - the fighters' labels, not the overlay's;
+    - Bolt's cutlass on tick 11, not "the old brain's".
+  - **The other three scenarios in play** (`bf0ed05`): Claude asked about two of my notes; I had moved Bolt.
+  - **TEST-REPORT:** drafted by Claude, with my notes quoted (`e5a59e9`).
+- **In my words:** Being upfront about skipping the live tryout and marking effectiveness claims as predicted kept the report honest, while checking the three scenarios in play confirmed that movement, cooldowns, and the `F2` overlay matched up without altering the fight.
