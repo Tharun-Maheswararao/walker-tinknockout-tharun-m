@@ -83,7 +83,7 @@ class TickLog extends Node:
 			press(ev[0], ev[1])
 	static func press(code: int, down: bool) -> void:
 		var k := InputEventKey.new()
-		k.physical_keycode = code
+		k.physical_keycode = code as Key
 		k.pressed = down
 		Input.parse_input_event(k)
 

@@ -1,0 +1,13 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+Exercise 2: select actions with trade-offs, cooldowns and a seeded tie-break (utility_selector.gd)
+
+PASS EX2: with jab 0.85 and retreat 0.40 the agent chose 'jab' and the jab landed (foe hp 86)
+PASS EX2: the first pop came on tick 0, with pop_cd at 0.0
+PASS EX2: the second pop came 169 ticks after the first (2.8 s at 60 ticks per second = 168 +/- 1)
+PASS EX2: with jab 0.60 and cutlass 0.61 (within 0.02) the agent picked both over 300 ticks (jab 149, cutlass 152)
+FAIL EX2: expected the same choices from the same seed (4242) on two runs, but they differed — use the rng you are given (rng.randf()), never the global randf()
+PASS EX2: a different seed (7) gave different tie choices, so the rng decides
+PASS EX2: an empty score table gave 'idle' on all 31 ticks
+
+test_ex2_selection: 7 checks, 1 failed

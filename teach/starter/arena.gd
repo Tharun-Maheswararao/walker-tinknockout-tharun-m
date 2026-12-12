@@ -38,6 +38,7 @@ func _ready() -> void:
 	agent_fighter.foe = foe
 	foe.facing = foe.toward_foe()
 	agent_fighter.facing = agent_fighter.toward_foe()
+	agent_fighter.label_y = -126.0
 	agent = AGENT.new()
 	agent.me = agent_fighter
 	agent.foe = foe

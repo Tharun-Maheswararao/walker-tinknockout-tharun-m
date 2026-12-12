@@ -13,6 +13,9 @@ const WALL_MARGIN := 12.0  # this close to the wall behind: nowhere left to back
 
 # ---- Exercise 1: the five considerations --------------------------------------
 # TODO (Exercise 1): replace each `return 0.0` with a score in [0.0, 1.0].
+# Until a method uses `s`, Godot's Debugger warns: The parameter "s" is never
+# used. Each warning goes away as you finish that method. One left over when you
+# think you are done means a method still ignores its snapshot.
 
 ## How badly the agent needs to back off and rewind: high when its wind is low.
 func score_retreat_need(s) -> float:

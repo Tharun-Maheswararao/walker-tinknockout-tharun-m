@@ -18,4 +18,7 @@ var pop_cd := 0.0
 func choose_action(scores: Dictionary, dt: float, rng: RandomNumberGenerator) -> String:
 	# TODO (Exercise 2): count pop_cd down by dt, collect the candidates, take the
 	# best, and let rng.randf() pick among those within TIE of it.
+	# Until you use them, Godot's Debugger warns that scores, dt and rng are never
+	# used. A warning about dt left when you are done means the cooldown never
+	# counts down.
 	return "idle"

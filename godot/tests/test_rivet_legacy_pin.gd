@@ -178,19 +178,19 @@ func p1_retreat_open_floor() -> void:
 	await run_ticks(lg, 260)
 	var rows: Array = lg.rows
 	ok(rows[0].intent.move == 1 and not attacked(rows[0].intent), "P1 tick 0: walks away (move +1), no attack (got move %d)" % rows[0].intent.move)
-	var tr := first_where(rows, 0, func(w): return w.intent.rewind)
-	print("      first rewind intent on tick %d; gap seen %.1f (tick before: %.1f)" % [tr, rows[tr - 1].gap, rows[tr - 2].gap])
+	var t_rw := first_where(rows, 0, func(w): return w.intent.rewind)
+	print("      first rewind intent on tick %d; gap seen %.1f (tick before: %.1f)" % [t_rw, rows[t_rw - 1].gap, rows[t_rw - 2].gap])
 	var walked := true
-	for i in range(0, tr):
+	for i in range(0, t_rw):
 		if rows[i].intent.move != 1 or attacked(rows[i].intent) or rows[i].intent.block:
 			walked = false
-	ok(tr > 0 and walked, "P1 ticks 0..%d: walks away every tick, never attacks or blocks" % (tr - 1))
-	ok(rows[tr - 1].gap >= 170.0 and rows[tr - 2].gap < 170.0, "P1 rewinds on the first tick that sees gap >= 170")
-	ok(rows[tr].rstate == Fighter.S.REWIND, "P1 Rivet in REWIND on tick %d" % tr)
-	var k := first_where(rows, tr, func(w): return w.rwind >= 90.0)
-	var back := first_where(rows, tr, func(w): return not w.intent.rewind)
+	ok(t_rw > 0 and walked, "P1 ticks 0..%d: walks away every tick, never attacks or blocks" % (t_rw - 1))
+	ok(rows[t_rw - 1].gap >= 170.0 and rows[t_rw - 2].gap < 170.0, "P1 rewinds on the first tick that sees gap >= 170")
+	ok(rows[t_rw].rstate == Fighter.S.REWIND, "P1 Rivet in REWIND on tick %d" % t_rw)
+	var k := first_where(rows, t_rw, func(w): return w.rwind >= 90.0)
+	var back := first_where(rows, t_rw, func(w): return not w.intent.rewind)
 	print("      wind first >= 90 after tick %d (%.1f); first non-rewind intent on tick %d (move %d)" % [k, rows[k].rwind, back, rows[back].intent.move])
-	ok(k > tr and back == k + 2, "P1 keeps rewinding through the first tick that sees wind >= 90, stops the tick after (rivet_brain.gd@ce488bd:33-34 clears 'retreating' after choosing rewind)")
+	ok(k > t_rw and back == k + 2, "P1 keeps rewinding through the first tick that sees wind >= 90, stops the tick after (rivet_brain.gd@ce488bd:33-34 clears 'retreating' after choosing rewind)")
 	ok(rows[back].intent.move == -1, "P1 then walks back in (move -1)")
 	await done(r[0])
 
@@ -202,10 +202,10 @@ func p1w_retreat_wall() -> void:
 	var lg = r[1]
 	await run_ticks(lg, 60)
 	var rows: Array = lg.rows
-	var tr := first_where(rows, 0, func(w): return w.intent.rewind)
-	print("      first rewind on tick %d; Rivet x seen %.2f (tick before %.2f); gap seen %.1f" % [tr, rows[tr - 1].rx, rows[tr - 2].rx, rows[tr - 1].gap])
-	ok(tr > 0 and rows[tr - 1].rx >= 488.0 and rows[tr - 2].rx < 488.0, "P1w rewinds on the first tick that sees x >= 488 (arena_max 500 - WALL_MARGIN 12, rivet_brain.gd:25)")
-	ok(rows[tr - 1].gap < 170.0, "P1w the wall, not the gap, ended the retreat (gap %.1f < 170)" % rows[tr - 1].gap)
+	var t_rw := first_where(rows, 0, func(w): return w.intent.rewind)
+	print("      first rewind on tick %d; Rivet x seen %.2f (tick before %.2f); gap seen %.1f" % [t_rw, rows[t_rw - 1].rx, rows[t_rw - 2].rx, rows[t_rw - 1].gap])
+	ok(t_rw > 0 and rows[t_rw - 1].rx >= 488.0 and rows[t_rw - 2].rx < 488.0, "P1w rewinds on the first tick that sees x >= 488 (arena_max 500 - WALL_MARGIN 12, rivet_brain.gd:25)")
+	ok(rows[t_rw - 1].gap < 170.0, "P1w the wall, not the gap, ended the retreat (gap %.1f < 170)" % rows[t_rw - 1].gap)
 	await done(r[0])
 
 ## P2: two jab startups within 90 px while Rivet faces Bolt. RE-PINNED in Step 2.4.

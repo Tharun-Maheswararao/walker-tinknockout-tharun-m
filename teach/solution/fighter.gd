@@ -101,6 +101,9 @@ func _enter(s: int) -> void:
 	state_t = 0.0
 	_has_hit = false
 
+## Height of the hp/wind label; arena.gd sets the agent's higher so close labels do not overlap.
+var label_y := -112.0
+
 func _draw() -> void:
 	var c := color
 	match state:
@@ -111,4 +114,4 @@ func _draw() -> void:
 	draw_rect(Rect2(-20, -100, 40, 100), c)
 	draw_rect(Rect2(10 * facing - 4, -80, 8, 8), Color.BLACK)   # the eye shows facing
 	var font := ThemeDB.fallback_font
-	draw_string(font, Vector2(-30, -112), "hp %d  wind %d" % [hp, wind], HORIZONTAL_ALIGNMENT_LEFT, -1, 10)
+	draw_string(font, Vector2(-30, label_y), "%s  hp %d  wind %d" % [String(name).to_lower(), hp, wind], HORIZONTAL_ALIGNMENT_LEFT, -1, 10)

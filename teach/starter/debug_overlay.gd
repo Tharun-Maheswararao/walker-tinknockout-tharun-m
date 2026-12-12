@@ -22,6 +22,8 @@ func _process(_dt: float) -> void:
 	label.text = format_debug_text(source) if visible and source != null else ""
 
 # ---- Exercise 3: write these two ----------------------------------------------
+# Until you write them, Godot's Debugger warns that `event` and `snapshot` are
+# never used. The warnings go away once each function uses its parameter.
 
 ## Show or hide the overlay each time debug_ai is pressed.
 func _unhandled_input(event: InputEvent) -> void:

@@ -56,7 +56,25 @@
 - **How this run did it:** by reading `tests/check.gd` and the existing tests, and by reusing `evidence/a9/step4/probe_jitter.gd`.
 
 ### F4. The by-hand step needs the editor (line 32)
-- **Status:** not a failure, but not covered here. It needs someone at the Godot editor: import the project, open a scene, press F6, and confirm it runs.
+- **First result (Claude):** not a failure, but not covered by a headless run.
+- **Result (Tharun, in the editor, 2026-12-12 ~11:57–12:00):**
+  - **Steps:** imported `teach/starter/project.godot`, opened `scenes/low_wind_retreat.tscn`, pressed F6.
+  - **The run:** the scene runs. The arena (floor, two walls) and both fighters show, standing still. That is correct for the starter: every stub scores 0.0, so the agent picks "idle".
+  - **Before running:** the editor shows an empty 3D grid with only the root `LowWindRetreat`, because the arena builds everything in code when it starts. The tutorial does not say what to expect here.
+  - **Labels overlap:** the two "hp … wind …" labels run into each other ("wind1h0p000"), because the fighters start 60 px apart.
+  - **Warnings:** the Debugger shows **Errors (11)**. Ten are "The parameter … is never used" in the stubs: `s` in the five `score_*`, `scores`/`dt`/`rng` in `choose_action()`, `event` in `_unhandled_input()`, `snapshot` in `format_debug_text()`. The eleventh is "Integer division. Decimal part will be discarded.", from provided code (`scripted_brain_snapshot.gd:20`, `tick / 20`). The Output panel showed 0 errors, 0 warnings.
+- **Why the headless checks missed it:** a headless run prints none of the GDScript analyzer's warnings. Step 3's "0 warnings" covered only what the logs print.
+- **Headless check that does show them:** a scratch copy with every default-on warning raised to an error, then `--check-only --script` on each file:
+  - **Solution:** exactly 1 warning (`scripted_brain_snapshot.gd:20`).
+  - **Starter:** that one plus the 10 stub parameters.
+  - **`tests/`:** none.
+- **Fixed (Claude, 2026-12-12):**
+  - the integer division;
+  - the overlapping labels;
+  - stub comments that explain the "never used" warnings;
+  - `.uid` files and the editor's `project.godot` header, so opening a project leaves no changes.
+  
+  Everything was rerun green; see `evidence/a9/step4/warnings-fix/SUMMARY.md`. The tutorial's line 32 could mention the empty editor view and the stub warnings; that is Tharun's text.
 
 ## Vague, but did not break
 

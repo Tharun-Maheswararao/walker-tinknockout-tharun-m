@@ -48,23 +48,23 @@ func r1_retreat_then_rewind() -> void:
 	var away := -toward(s[w].saw)
 	ok(s[w].intent.move == away and not attacked(s[w].intent),
 		"R1 tick %d: intent.move = %d (away from Bolt), no attack; got move %d -- the tick after wind falls below 25 must choose Retreat" % [w, away, s[w].intent.move], "R1")
-	var tr := first_where(s, w, func(e): return e.intent.rewind)
-	if tr < 0:
+	var t_rw := first_where(s, w, func(e): return e.intent.rewind)
+	if t_rw < 0:
 		ok(false, "R1 Rivet never chose Rewind after retreating (%d ticks)" % s.size(), "R1")
 		await done(r[0])
 		return
-	var wall := 500.0 if s[tr].saw.rx > s[tr].saw.bx else 132.0
+	var wall := 500.0 if s[t_rw].saw.rx > s[t_rw].saw.bx else 132.0
 	var why := func(e): return gap(e.saw) >= 170.0 or absf(e.saw.rx - wall) <= 12.0
-	print("      first Rewind on tick %d: gap seen %.1f, x seen %.1f (retreat wall %.0f)" % [tr, gap(s[tr].saw), s[tr].saw.rx, wall])
-	ok(why.call(s[tr]) and not why.call(s[tr - 1]),
-		"R1 Rewind starts on the first tick that sees gap >= 170 or the wall within 12 px (tick %d)" % tr, "R1")
+	print("      first Rewind on tick %d: gap seen %.1f, x seen %.1f (retreat wall %.0f)" % [t_rw, gap(s[t_rw].saw), s[t_rw].saw.rx, wall])
+	ok(why.call(s[t_rw]) and not why.call(s[t_rw - 1]),
+		"R1 Rewind starts on the first tick that sees gap >= 170 or the wall within 12 px (tick %d)" % t_rw, "R1")
 	var bad := -1
 	for i in range(w, s.size()):
 		var e = s[i]
 		if e.saw.rwind >= 90.0:
 			break
 		var walking_in: bool = e.intent.move == toward(e.saw)
-		if attacked(e.intent) or walking_in or (i >= tr and not e.intent.rewind):
+		if attacked(e.intent) or walking_in or (i >= t_rw and not e.intent.rewind):
 			bad = i
 			break
 	ok(bad == -1, "R1 from tick %d until it sees wind >= 90: no attack, no advance, and Rewind every tick once started (first break: tick %d)" % [w, bad], "R1")
@@ -78,9 +78,9 @@ func r1_wall_margin() -> void:
 	var spy = r[3]
 	await run_ticks(lg, 60)
 	var s: Array = spy.seen
-	var tr := first_where(s, 0, func(e): return e.intent.rewind)
-	print("      first Rewind on tick %d, x seen %.2f (tick before %.2f), gap %.1f" % [tr, s[tr].saw.rx if tr >= 0 else -1.0, s[tr - 1].saw.rx if tr > 0 else -1.0, gap(s[tr].saw) if tr >= 0 else -1.0])
-	ok(tr > 0 and s[tr].saw.rx >= 488.0 and s[tr - 1].saw.rx < 488.0,
+	var t_rw := first_where(s, 0, func(e): return e.intent.rewind)
+	print("      first Rewind on tick %d, x seen %.2f (tick before %.2f), gap %.1f" % [t_rw, s[t_rw].saw.rx if t_rw >= 0 else -1.0, s[t_rw - 1].saw.rx if t_rw > 0 else -1.0, gap(s[t_rw].saw) if t_rw >= 0 else -1.0])
+	ok(t_rw > 0 and s[t_rw].saw.rx >= 488.0 and s[t_rw - 1].saw.rx < 488.0,
 		"R1 Rewind on the first tick that sees x >= 488 (12 px from the 500 wall, plan D4); the old brain waits for 496", "R1")
 	await done(r[0])
 

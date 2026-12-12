@@ -17,7 +17,7 @@ var pop_cd := 0.0
 
 ## Moves to the script entry for this tick.
 func play(tick: int) -> void:
-	var e: Dictionary = SCRIPT[(tick / 20) % SCRIPT.size()]
+	var e: Dictionary = SCRIPT[floori(tick / 20.0) % SCRIPT.size()]
 	last_action = e.action
 	scores = e.scores.duplicate()
 	pop_cd = maxf(0.0, 2.8 - tick / 60.0)

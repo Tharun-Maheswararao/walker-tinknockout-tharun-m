@@ -73,7 +73,7 @@ func stats(xs: Array) -> Dictionary:
 		v += (x - mean) * (x - mean)
 	var sorted := xs.duplicate()
 	sorted.sort()
-	return {"mean": mean, "sd": sqrt(v / maxi(1, n - 1)), "median": sorted[n / 2], "p95": sorted[int(n * 0.95)], "max": sorted[n - 1]}
+	return {"mean": mean, "sd": sqrt(v / maxi(1, n - 1)), "median": sorted[floori(n / 2.0)], "p95": sorted[int(n * 0.95)], "max": sorted[n - 1]}
 
 ## Times FRAMES frames, after WARMUP discarded frames when warm is true.
 func measure_frames(name: String, warm := true) -> Dictionary:

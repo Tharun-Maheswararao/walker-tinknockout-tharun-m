@@ -1,0 +1,51 @@
+starter/agent.gd: SCRIPT ERROR: Compile Error: Failed to compile depended scripts.
+The parameter "dt" is never used in the function "choose_action()". If this is intended, prefix it with an underscore: "_dt". (Warning treated as error.)
+The parameter "rng" is never used in the function "choose_action()". If this is intended, prefix it with an underscore: "_rng". (Warning treated as error.)
+The parameter "s" is never used in the function "score_advance_value()". If this is intended, prefix it with an underscore: "_s". (Warning treated as error.)
+The parameter "s" is never used in the function "score_block_threat()". If this is intended, prefix it with an underscore: "_s". (Warning treated as error.)
+The parameter "s" is never used in the function "score_finisher_value()". If this is intended, prefix it with an underscore: "_s". (Warning treated as error.)
+The parameter "s" is never used in the function "score_pop_value()". If this is intended, prefix it with an underscore: "_s". (Warning treated as error.)
+The parameter "s" is never used in the function "score_retreat_need()". If this is intended, prefix it with an underscore: "_s". (Warning treated as error.)
+The parameter "scores" is never used in the function "choose_action()". If this is intended, prefix it with an underscore: "_scores". (Warning treated as error.)
+starter/arena.gd: SCRIPT ERROR: Compile Error: Failed to compile depended scripts.
+The parameter "dt" is never used in the function "choose_action()". If this is intended, prefix it with an underscore: "_dt". (Warning treated as error.)
+The parameter "event" is never used in the function "_unhandled_input()". If this is intended, prefix it with an underscore: "_event". (Warning treated as error.)
+The parameter "rng" is never used in the function "choose_action()". If this is intended, prefix it with an underscore: "_rng". (Warning treated as error.)
+The parameter "s" is never used in the function "score_advance_value()". If this is intended, prefix it with an underscore: "_s". (Warning treated as error.)
+The parameter "s" is never used in the function "score_block_threat()". If this is intended, prefix it with an underscore: "_s". (Warning treated as error.)
+The parameter "s" is never used in the function "score_finisher_value()". If this is intended, prefix it with an underscore: "_s". (Warning treated as error.)
+The parameter "s" is never used in the function "score_pop_value()". If this is intended, prefix it with an underscore: "_s". (Warning treated as error.)
+The parameter "s" is never used in the function "score_retreat_need()". If this is intended, prefix it with an underscore: "_s". (Warning treated as error.)
+The parameter "scores" is never used in the function "choose_action()". If this is intended, prefix it with an underscore: "_scores". (Warning treated as error.)
+The parameter "snapshot" is never used in the function "format_debug_text()". If this is intended, prefix it with an underscore: "_snapshot". (Warning treated as error.)
+starter/arena_snapshot.gd: clean
+starter/debug_overlay.gd: The parameter "event" is never used in the function "_unhandled_input()". If this is intended, prefix it with an underscore: "_event". (Warning treated as error.)
+The parameter "snapshot" is never used in the function "format_debug_text()". If this is intended, prefix it with an underscore: "_snapshot". (Warning treated as error.)
+starter/fighter.gd: clean
+starter/score_provider.gd: clean
+starter/scripted_brain_snapshot.gd: clean
+starter/tests/check.gd: clean
+starter/tests/test_ex1_considerations.gd: clean
+starter/tests/test_ex2_selection.gd: clean
+starter/tests/test_ex3_debug_boundary.gd: clean
+starter/utility_scorer.gd: The parameter "s" is never used in the function "score_advance_value()". If this is intended, prefix it with an underscore: "_s". (Warning treated as error.)
+The parameter "s" is never used in the function "score_block_threat()". If this is intended, prefix it with an underscore: "_s". (Warning treated as error.)
+The parameter "s" is never used in the function "score_finisher_value()". If this is intended, prefix it with an underscore: "_s". (Warning treated as error.)
+The parameter "s" is never used in the function "score_pop_value()". If this is intended, prefix it with an underscore: "_s". (Warning treated as error.)
+The parameter "s" is never used in the function "score_retreat_need()". If this is intended, prefix it with an underscore: "_s". (Warning treated as error.)
+starter/utility_selector.gd: The parameter "dt" is never used in the function "choose_action()". If this is intended, prefix it with an underscore: "_dt". (Warning treated as error.)
+The parameter "rng" is never used in the function "choose_action()". If this is intended, prefix it with an underscore: "_rng". (Warning treated as error.)
+The parameter "scores" is never used in the function "choose_action()". If this is intended, prefix it with an underscore: "_scores". (Warning treated as error.)
+solution/agent.gd: clean
+solution/arena.gd: clean
+solution/arena_snapshot.gd: clean
+solution/debug_overlay.gd: clean
+solution/fighter.gd: clean
+solution/score_provider.gd: clean
+solution/scripted_brain_snapshot.gd: clean
+solution/tests/check.gd: clean
+solution/tests/test_ex1_considerations.gd: clean
+solution/tests/test_ex2_selection.gd: clean
+solution/tests/test_ex3_debug_boundary.gd: clean
+solution/utility_scorer.gd: clean
+solution/utility_selector.gd: clean
