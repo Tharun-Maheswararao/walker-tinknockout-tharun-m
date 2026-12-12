@@ -206,3 +206,12 @@ Seeds use a CPU `torch.Generator`, so the latent noise is reproducible. On anoth
   - **Opening a scene by hand:** importing `teach/starter/project.godot` in the Project Manager.
   - **Where to add a test:** the challenge's test goes in `teach/starter/tests/`.
   - **The challenge's "wind = 36":** this was Claude's estimate from the formulas. Claude then measured it in the solution: the agent flips between advance, retreat and rewind at wind 35–37 and gap 160–170, with 434 action changes in 900 ticks (`evidence/a9/step4/probe_jitter.log`).
+
+**`teach/DEBUGGING.md`** is Tharun's text. He wrote it from Claude's facts list, `evidence/a9/step4/real-failures.md`. Claude gathered that list from the committed logs. Every quoted output comes from it, and Claude checked each one against its log.
+
+- **Formatting by Claude (2026-12-12):** restored the `#`, `##` and `###` heading marks, which the paste had lost. No words changed.
+- **Suggestions from Claude's review that Tharun took into his second version:**
+  - **`Logger`:** it was an inner class, `class Logger extends Node`, not a `class_name`.
+  - **Stray periods:** removed the lone `.` after four code blocks.
+  - **The tryout:** added a "From the tryout" section to fill in after the tryout.
+  - **The intro:** it now says some entries come from building the game itself.
