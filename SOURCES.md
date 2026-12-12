@@ -224,3 +224,7 @@ Seeds use a CPU `torch.Generator`, so the latent noise is reproducible. On anoth
   - **Commitment:** a bonus alone does not bring wind past 50.
   - **The test:** how to write and run it.
 - **Formatting by Claude:** restored the `##` heading and tagged the command fence `bash`. No words changed.
+
+**`teach/REPORT.md`** is Tharun's text, written from Claude's facts sheet (`evidence/a9/report-facts.md`, `e7f5c39`).
+
+- **Formatting by Claude (2026-12-12):** restored the heading marks, bullet and numbered lists, the four tables (the paste had turned them into tab-separated lines) and the paragraph breaks. No words changed, and no code formatting was added.
