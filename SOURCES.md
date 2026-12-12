@@ -184,7 +184,62 @@ Seeds use a CPU `torch.Generator`, so the latent noise is reproducible. On anoth
   - **Tuning:** read the strips, wrote the predictions and comparisons, and measured the frames.
   - **Docs:** drafted the TEST-REPORT, README, SOURCES and FRICTIONAL sections.
 
-## Assignment 9 — utility AI (in progress)
+## Assignment 9 — utility AI
+
+**No new model, asset or third-party content** was used in A9:
+- **The game's new overlay** (`godot/ui/ai_debug_overlay.gd`) draws rectangles and text in code.
+- **The teaching projects** (`teach/starter/`, `teach/solution/`) are greybox only: rectangles drawn in code, no images and no sounds.
+- **Text** is drawn with Godot's built-in fallback font (`ThemeDB.fallback_font`), which ships with the engine.
+- **The technique** is built from scratch in GDScript. Godot 4.7.2 has no utility-AI node; the code uses only the engine's own classes, such as `RandomNumberGenerator`, `Input.parse_input_event` and `CanvasLayer`.
+- **Commercial games:** neither `teach/TUTORIAL.md` nor `teach/REPORT.md` claims how any commercial game uses utility AI. If the film makes such a claim, its source will be cited here.
+
+**Licence for `teach/`:** MIT for the starter and solution code, CC BY 4.0 for the tutorial, debugging guide and report (`teach/LICENSE`, `b013bd1`). Tharun chose it; Claude wrote the file.
+
+**Tools (A9):**
+- **Godot:** 4.7.2.stable.official.ed1daf0bf. The game uses Forward+ on Vulkan (MoltenVK); the teaching projects use the Compatibility renderer; headless runs through `scripts/run-test.sh` (A9 wrapper, `e6c7750`). macOS 15.6.1, Apple M4.
+- **Claude Code** (Claude Opus 5.5), in the interactive desktop session. The CLAUDE.md prompt is in `prompts/a9/step1-claude-md.txt`; every other step ran in the same session, with its plan and results in `evidence/a9/`.
+- **Python 3 and the shell,** for mechanical edits, scratch copies (mutations, warning scans, the fresh clone) and log checks. These scratch scripts are not committed; their results are.
+
+**Who did what (A9):**
+- **Me (Tharun):**
+  - **Brief:** chose the technique (utility AI for Rivet), the learner, the learning objectives, the observable rules R1–R5, the boundaries, the budget, the exercise plan and the predictions (`CHANGE-BRIEF.md` v1.3, `76d21f6`). Wrote the dated R2 revision, "Hold the block" (`240e604`).
+  - **Wrapper:** added the handout's A9 wrapper (`e6c7750`).
+  - **Decisions:**
+    - approved the Step 2 plan (D1–D6) and the Step 3 plan;
+    - chose to pin the old brain's block flicker as it was;
+    - chose the `teach/` licence;
+    - chose to run no tryout and to label the claims as predicted;
+    - approved every commit.
+  - **Writing,** in my own words:
+    - `teach/TUTORIAL.md`, including the rewritten challenge;
+    - `teach/DEBUGGING.md`;
+    - `teach/REPORT.md`;
+    - the "In my words" lines in FRICTIONAL.md.
+  - **Human checks:**
+    - the F2 overlay in `close_startup_threat` (`7752384`);
+    - F6 on the starter in the editor, which found the hidden warnings and overlapping labels;
+    - the other three scenarios in play (`bf0ed05`).
+  - **Reviews:** read the CLAUDE.md draft (no changes, `feaa742`), and reviewed and corrected each draft Claude flagged.
+- **Claude Code:**
+  - **Facts and audits:**
+    - wrote `design/a9/BRIEF-FACTS.md` and its correction (`542709b`, `9482d37`);
+    - audited the brief drafts;
+    - drafted CLAUDE.md (`87d8d3f`);
+    - ran the baseline (`f6ee31b`).
+  - **Build:**
+    - the legacy pin and the rule tests, before the swap;
+    - the utility brain, the curves, the overlay, the scenarios and the `main.gd` hookup;
+    - the re-pin and the cost script;
+    - the starter and solution projects with their three checks.
+  - **Verification:**
+    - the probes (block flicker, attack winds, dithering);
+    - the five mutations;
+    - the fresh-clone follow-through of the tutorial;
+    - the measurements behind the challenge;
+    - the warning scan and the fixes after Tharun's F6 check (`1561260`).
+  - **Facts for Tharun's writing:** `evidence/a9/step4/real-failures.md`, `evidence/a9/report-facts.md`, and the facts in FRICTIONAL.md's A9 section.
+  - **Docs:** drafted the TEST-REPORT and README A9 sections and this SOURCES section, and checked every number in Tharun's documents against its source.
+  - **Formatting:** restored the Markdown lost when Tharun pasted his text, recorded below.
 
 **Claude's edits and suggestions adopted in `teach/TUTORIAL.md`** (the handout asks for every adopted Claude edit to be recorded here). The tutorial's explanations are Tharun's.
 
