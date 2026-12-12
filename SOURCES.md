@@ -183,3 +183,26 @@ Seeds use a CPU `torch.Generator`, so the latent noise is reproducible. On anoth
   - **Verification:** ran the mutations in worktrees; found and fixed (with approval) the seam bug.
   - **Tuning:** read the strips, wrote the predictions and comparisons, and measured the frames.
   - **Docs:** drafted the TEST-REPORT, README, SOURCES and FRICTIONAL sections.
+
+## Assignment 9 — utility AI (in progress)
+
+**Claude's edits and suggestions adopted in `teach/TUTORIAL.md`** (the handout asks for every adopted Claude edit to be recorded here). The tutorial's explanations are Tharun's.
+
+- **Formatting by Claude (2026-12-11), at Tharun's request ("Yes, restore and save"):**
+  - What changed:
+    - the `#`, `##` and `###` heading marks;
+    - blank lines between paragraphs;
+    - the `mermaid` tag on the diagram fence;
+    - the `bash` tag on the command fences.
+  - The paste had lost them in copying.
+  - No words changed: the saved file and the paste have the same 1,294 words, compared after removing the added Markdown.
+- **Suggestions from Claude's two reviews that Tharun took into his own text:**
+  - **Commit references:** the old brain is "up to `ce488bd`", and the swap is `4b084b0`. Claude's first wording caused an error here.
+  - **Running the commands:** from the repository root, with `godot` on the `PATH`.
+  - **Response curves:** that the theory should cover response curves, and that multiplying means "all must hold" and `1 - x` means "unless x".
+  - **The diagram's chain of files:** `ArenaSnapshot` → considerations (Ex1) → `action_scores()` (provided) → selector (Ex2) → intent, and the overlay (Ex3).
+  - **The cooldown:** the agent sets `pop_cd = 2.8`.
+  - **The overlay:** `_ready()` already hides it.
+  - **Opening a scene by hand:** importing `teach/starter/project.godot` in the Project Manager.
+  - **Where to add a test:** the challenge's test goes in `teach/starter/tests/`.
+  - **The challenge's "wind = 36":** this was Claude's estimate from the formulas. Claude then measured it in the solution: the agent flips between advance, retreat and rewind at wind 35–37 and gap 160–170, with 434 action changes in 900 ticks (`evidence/a9/step4/probe_jitter.log`).
