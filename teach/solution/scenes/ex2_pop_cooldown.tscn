@@ -1,0 +1,9 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="PackedScene" path="res://arena.tscn" id="1"]
+
+[node name="Ex2PopCooldown" instance=ExtResource("1")]
+agent_x = 500.0
+foe_x = 132.0
+brain_mode = "table"
+table_name = "pop_cooldown"

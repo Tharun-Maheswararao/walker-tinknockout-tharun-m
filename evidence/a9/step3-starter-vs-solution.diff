@@ -1,0 +1,76 @@
+diff -r --exclude=.godot teach/solution/debug_overlay.gd teach/starter/debug_overlay.gd
+28,29c28
+< 	if event.is_action_pressed("debug_ai"):
+< 		visible = not visible
+---
+> 	pass   # TODO (Exercise 3)
+34,38c33
+< 	var lines: Array[String] = ["AI chose: %s" % snapshot.last_action]
+< 	for action in snapshot.scores:
+< 		lines.append("  %-8s %.2f" % [action, snapshot.scores[action]])
+< 	lines.append("pop_cd %.1f s" % snapshot.pop_cd)
+< 	return "\n".join(lines)
+---
+> 	return ""   # TODO (Exercise 3)
+diff -r --exclude=.godot teach/solution/project.godot teach/starter/project.godot
+8c8
+< config/name="Utility AI - solution"
+---
+> config/name="Utility AI - starter"
+diff -r --exclude=.godot teach/solution/utility_scorer.gd teach/starter/utility_scorer.gd
+14a15
+> # TODO (Exercise 1): replace each `return 0.0` with a score in [0.0, 1.0].
+18c19
+< 	return inverse(s.wind, 0.0, 50.0)
+---
+> 	return 0.0
+23,25c24
+< 	if s.wind <= 0.0:
+< 		return 0.0
+< 	return inverse(s.foe_hp, 7.0, 30.0) * inverse(s.gap, STRIKE_GAP, 120.0)
+---
+> 	return 0.0
+29,31c28
+< 	if not s.foe_attacking_soon:
+< 		return 0.0
+< 	return inverse(s.gap, 60.0, 120.0)
+---
+> 	return 0.0
+35c32
+< 	return linear(s.gap, 200.0, 300.0) * linear(s.wind, 50.0, 100.0)
+---
+> 	return 0.0
+39,46c36
+< 	return linear(s.gap, STRIKE_GAP, 200.0)
+< 
+< ## Response curves. linear: 0 at lo, 1 at hi, clamped. inverse: 1 at lo, 0 at hi.
+< static func linear(x: float, lo: float, hi: float) -> float:
+< 	return clampf((x - lo) / (hi - lo), 0.0, 1.0)
+< 
+< static func inverse(x: float, lo: float, hi: float) -> float:
+< 	return 1.0 - linear(x, lo, hi)
+---
+> 	return 0.0
+diff -r --exclude=.godot teach/solution/utility_selector.gd teach/starter/utility_selector.gd
+19,35c19,21
+< 	pop_cd = maxf(0.0, pop_cd - dt)
+< 	var best := 0.0
+< 	for a in scores:
+< 		if _allowed(a, scores[a]):
+< 			best = maxf(best, scores[a])
+< 	if best <= 0.0:
+< 		return "idle"
+< 	var tied: Array = []
+< 	for a in scores:
+< 		if _allowed(a, scores[a]) and scores[a] >= best - TIE:
+< 			tied.append(a)
+< 	if tied.size() == 1:
+< 		return tied[0]
+< 	return tied[mini(int(rng.randf() * tied.size()), tied.size() - 1)]
+< 
+< func _allowed(action: String, score: float) -> bool:
+< 	return score > 0.0 and not (action == "pop" and pop_cd > 0.0)
+---
+> 	# TODO (Exercise 2): count pop_cd down by dt, collect the candidates, take the
+> 	# best, and let rng.randf() pick among those within TIE of it.
+> 	return "idle"

@@ -1,0 +1,8 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="PackedScene" path="res://arena.tscn" id="1"]
+
+[node name="CloseStartupThreat" instance=ExtResource("1")]
+agent_x = 320.0
+agent_wind = 100.0
+foe_x = 260.0

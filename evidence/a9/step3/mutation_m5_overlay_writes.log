@@ -1,0 +1,11 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+Exercise 3: toggleable read-only debug overlay (debug_overlay.gd)
+
+PASS EX3: before F2 the overlay is hidden and its text is empty
+PASS EX3: after F2 (debug_ai) the overlay is visible
+PASS EX3: the debug text shows the action 'block' and all 3 scores
+PASS EX3: a second F2 hides the overlay again
+FAIL EX3: toggling the overlay changed the fight: with [357.833, 100.0, 65.15, 200.0, 100.0, 100.0] vs without [357.833, 100.0, 85.15, 200.0, 100.0, 100.0] (x, hp, wind per fighter) — the overlay must only read the snapshot, never write a fighter or the brain
+
+test_ex3_debug_boundary: 5 checks, 1 failed

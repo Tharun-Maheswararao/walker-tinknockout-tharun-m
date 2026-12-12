@@ -1,0 +1,11 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+Exercise 3: toggleable read-only debug overlay (debug_overlay.gd)
+
+PASS EX3: before F2 the overlay is hidden and its text is empty
+FAIL EX3: expected the overlay to be visible after pressing F2 (debug_ai), got hidden — in DebugOverlay._unhandled_input(), flip visible when event.is_action_pressed("debug_ai") (Exercise 3).
+FAIL EX3: debug text stayed empty after toggling debug view on — implement read-only formatting in DebugOverlay.format_debug_text() (Exercise 3).
+PASS EX3: a second F2 hides the overlay again
+PASS EX3: the same 120 ticks end identically with and without the overlay (positions, hp, wind of both fighters)
+
+test_ex3_debug_boundary: 5 checks, 2 failed
