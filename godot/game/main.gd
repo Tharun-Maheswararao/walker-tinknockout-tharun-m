@@ -26,6 +26,8 @@ var winner: Fighter
 var bolt: Fighter
 var rivet: Fighter
 var brain
+var ai_overlay           # A9: F2 view of the brain's scores (ui/ai_debug_overlay.gd), read-only
+var scenario := ""       # A9: -- --scenario=<name> (ai/scenarios.gd), applied after every reset
 var corks: Array = []
 var sfx
 var music
@@ -81,6 +83,13 @@ func _ready() -> void:
 	rivet.opponent = bolt
 	brain = preload("res://fighter/rivet_brain.gd").new()
 	brain.me = rivet
+	ai_overlay = preload("res://ui/ai_debug_overlay.gd").new()
+	ai_overlay.name = "AIDebugOverlay"
+	ai_overlay.brain = brain
+	add_child(ai_overlay)
+	for a in OS.get_cmdline_user_args():
+		if a.begins_with("--scenario="):
+			scenario = a.get_slice("=", 1)
 
 	sfx = preload("res://audio/sfx.gd").new()
 	add_child(sfx)
@@ -115,6 +124,10 @@ func _reset_fighters() -> void:
 	rivet.reset(440, -1)
 	if brain and brain.get("pop_cd") != null:
 		brain.pop_cd = 1.5
+	if brain and brain.has_method("reseed"):
+		brain.reseed()   # A9 (plan D3): every round replays the same tie-breaks
+	if scenario != "" and not preload("res://ai/scenarios.gd").apply(self, scenario, brain):
+		push_warning("unknown --scenario=%s" % scenario)
 	winner = null
 
 func _set_round(s: int) -> void:
@@ -131,6 +144,8 @@ func _unhandled_input(event: InputEvent) -> void:
 		AudioServer.set_bus_mute(b, not AudioServer.is_bus_mute(b))
 	elif event.is_action_pressed("debug_boxes"):
 		show_boxes = not show_boxes
+	elif event.is_action_pressed("debug_ai"):
+		ai_overlay.visible = not ai_overlay.visible
 	elif event.is_action_pressed("pause") and round_state == R.FIGHT:
 		paused = not paused
 		music.set_paused(paused)

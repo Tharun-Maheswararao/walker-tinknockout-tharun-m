@@ -1,0 +1,92 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+test_a9_utility_rules: Rivet's rules R1-R5 through the real loop
+
+R1 retreat, then rewind (bolt 260, rivet 320, rivet wind 26, Bolt 100 hp)
+      first tick that sees wind < 25: 36 (wind 14.0, gap 60.0)
+  PASS  R1 tick 36: intent.move = 1 (away from Bolt), no attack; got move 1 -- the tick after wind falls below 25 must choose Retreat
+      first Rewind on tick 121: gap seen 170.5, x seen 428.2 (retreat wall 500)
+  PASS  R1 Rewind starts on the first tick that sees gap >= 170 or the wall within 12 px (tick 121)
+  PASS  R1 from tick 36 until it sees wind >= 90: no attack, no advance, and Rewind every tick once started (first break: tick -1)
+
+R1 wall margin (bolt 400, rivet 470, rivet wind 20)
+      first Rewind on tick 10, x seen 488.33 (tick before 486.50), gap 88.3
+  PASS  R1 Rewind on the first tick that sees x >= 488 (12 px from the 500 wall, plan D4); the old brain waits for 496
+
+R1 finisher (bolt 260 at 5 hp, rivet 320, rivet wind 20, facing Bolt)
+      first Jab tick 35; first retreat/rewind tick -1; Bolt hp 0.0; round KO
+  PASS  R1 finisher: Jab by tick 36 (the 0.6 s start cooldown) and no Retreat/Rewind before it; got jab 35, retreat -1 -- a 7-damage jab should beat Retreat when Bolt has <= 7 hp
+  PASS  R1 finisher: the jab KOs Bolt (hp 0.0)
+
+R2 block every jab startup (bolt 260, rivet 320, facing Bolt)
+  PASS  R2 SETUP: Bolt jabbed twice (JAB entries on ticks 2, 32)
+  PASS  R2 SETUP: Rivet free to block when Bolt's jab on tick 2 appears (state seen IDLE)
+  PASS  R2 jab on tick 2: block on ticks 3..7 and BLOCK from tick 3; got [true, true, true, true, true] -- Block must win on every tick the startup is visible, not flicker
+  PASS  R2 SETUP: Rivet free to block when Bolt's jab on tick 32 appears (state seen IDLE)
+  PASS  R2 jab on tick 32: block on ticks 33..37 and BLOCK from tick 33; got [true, true, true, true, true] -- Block must win on every tick the startup is visible, not flicker
+      Bolt's hits [[7, "bolt", "jab", true], [37, "bolt", "jab", true]]
+  PASS  R2 both jabs blocked
+
+R2 cutlass startup held to the hit, and facing away
+  PASS  R2 cutlass on tick 2: block on tick 3
+  PASS  R2 cutlass on tick 2: block held on all 9 startup ticks 3..11; got [true, true, true, true, true, true, true, true, true]
+      cutlass hits [[11, "bolt", "cutlass", true]]
+  PASS  R2 the cutlass hit is blocked
+  PASS  R2 facing away from Bolt's jab (tick 2): no block
+
+R3 pop cadence across a pause (bolt 150, rivet HELD at 480, wind HELD at 100)
+  PASS  R3 SETUP: P paused the game (after tick 150)
+  PASS  R3 SETUP: no think during 90 paused frames
+      pop intents on ticks [90, 259] (ticks count only unpaused thinks; paused after tick 150)
+  PASS  R3 first pop on tick 89 +/- 1 (1.5 s, main.gd:116-117)
+  PASS  R3 second pop 168 +/- 1 unpaused ticks after the first, with the pause in between -- pop_cd must count dt, not wall time
+
+R4 advance, then strike (bolt 200, rivet 400, wind 100)
+      first attack tick 75, gap seen 62.5 (tick before 64.3)
+  PASS  R4 Advance (move toward Bolt) on every tick before the first attack, all with gap > 64
+  PASS  R4 first attack on the first tick that sees gap <= 64
+      attack intents [["jab", 75], ["jab", 120], ["cutlass", 165], ["jab", 210], ["jab", 255]]
+  PASS  R4 combo jab, jab, cutlass
+  PASS  R4 attacks at least 45 ticks apart (0.75 s)
+
+R5 / D1 / B1 / B2: Bolt's scripted fight (600 ticks), three runs
+      run A end [62.5, 88.6, 7.7, 65.15, 132.0, 195.44, 2], 600 thinks; run C (overlay on) end [62.5, 88.6, 7.7, 65.15, 132.0, 195.44, 2]
+  PASS  R5 same seed, same fight: identical intent on all 600 ticks and the same end state
+  PASS  R5 the brain owns a RandomNumberGenerator seeded 4242 (got <RandomNumberGenerator#-9223371880558229890>)
+      ties_broken in this fight: 0 (its cutlass slots come at 70 and 87 wind, far from the ~45 tie; r5_tie_break tests the tie)
+  PASS  D1 every think leaves scores for all 7 actions, each in [0, 1] (0 ticks without)
+  PASS  D1 the brain's choice matches the intent it wrote on every tick (0 mismatches)
+  PASS  B1 no fighter hp/wind/position/state/facing changed during think (0 ticks did)
+  PASS  B2 the debug_ai input action exists
+  FAIL  B2 an AIDebugOverlay exists, hidden by default, shown after F2 (got false / true)
+  PASS  B2 the fight ends identically with the overlay on
+
+R5 tie-break (bolt 260, rivet 320, Rivet's wind HELD at 45)
+      seed 4242 ties [tick, jab, cutlass, choice]: [[125, 0.6, 0.603, "jab"], [260, 0.6, 0.603, "jab"], [395, 0.6, 0.603, "jab"], [530, 0.6, 0.603, "cutlass"]]
+      seed 4242 again: [[125, 0.6, 0.603, "jab"], [260, 0.6, 0.603, "jab"], [395, 0.6, 0.603, "jab"], [530, 0.6, 0.603, "cutlass"]]
+      seed 1 (printed, not asserted): [[125, 0.6, 0.603, "cutlass"], [260, 0.6, 0.603, "jab"], [395, 0.6, 0.603, "cutlass"], [530, 0.6, 0.603, "jab"]]
+  PASS  R5 jab and cutlass tie within 0.02 on every cutlass slot, and each tie went to the RNG (4 ties, ties_broken 4)
+  PASS  R5 each tie is settled as jab or cutlass
+  PASS  R5 same seed: the same tie choices and identical intent on all 600 ticks
+
+S1 named scenarios (godot/ai/scenarios.gd)
+  PASS  S1 an unknown name is refused
+  PASS  S1 low_wind_retreat: Retreat on tick 0 (got retreat)
+  PASS  S1 close_startup_threat: Bolt's jab on tick 2, Block on the next tick
+  PASS  S1 long_range_pop: Pop on tick 0 (got pop)
+  PASS  S1 low_hp_finisher: the finishing jab KOs Bolt (hp 0.0)
+  group R1   6 passed, 0 failed
+  group R2   10 passed, 0 failed
+  group R3   4 passed, 0 failed
+  group R4   4 passed, 0 failed
+  group R5   5 passed, 0 failed
+  group D1   2 passed, 0 failed
+  group B1   1 passed, 0 failed
+  group B2   2 passed, 1 failed
+  group S1   5 passed, 0 failed
+
+40 checks, 1 failed
+WARNING: 28 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 8 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)

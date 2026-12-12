@@ -16,6 +16,7 @@ const KEYS := {
 	"mute_music": [KEY_M],
 	"mute_sfx": [KEY_N],
 	"debug_boxes": [KEY_F1],
+	"debug_ai": [KEY_F2],     # A9: Rivet's utility scores (ui/ai_debug_overlay.gd)
 }
 const PADS := {
 	"jab": [JOY_BUTTON_X], "cutlass": [JOY_BUTTON_Y], "pop": [JOY_BUTTON_B],

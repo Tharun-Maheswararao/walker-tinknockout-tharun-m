@@ -7,7 +7,8 @@ extends "res://tests/a9_harness.gd"
 ##   ./scripts/run-test.sh test_a9_utility_rules.gd 60
 ## How it drives the game: see a9_harness.gd. It never calls think: main does.
 ## Groups: R1 R2 R3 R4 R5 (rules), D1 (scores the overlay will draw), B1 (the brain
-## writes only intent), B2 (debug_ai on F2, read-only overlay; built in Step 2.5).
+## writes only intent), B2 (debug_ai on F2, read-only overlay; built in Step 2.5),
+## S1 (the named scenarios of godot/ai/scenarios.gd each show their rule; Step 2.5).
 ## Exit code = number of failed checks.
 
 const ACTIONS := ["retreat", "rewind", "block", "pop", "advance", "jab", "cutlass"]
@@ -24,6 +25,7 @@ func _initialize() -> void:
 	await r4_advance_and_strike()
 	await r5_d1_b1_b2_mixed_fight()
 	await r5_tie_break()
+	await s1_scenarios()
 	summary()
 	quit(failures)
 
@@ -263,7 +265,7 @@ func mixed_run(overlay_on: bool) -> Dictionary:
 		"ties": spy.inner.get("ties_broken"), "rng": spy.inner.get("rng"),
 		"has_action": InputMap.has_action("debug_ai")}
 	var ov = main.find_child("AIDebugOverlay", true, false)
-	res["overlay"] = ov
+	res["overlay"] = ov != null     # a bool: the node itself is freed by done() below, and a freed node reads as null
 	res["overlay_visible"] = ov.visible if ov != null else null
 	await done(main)
 	return res
@@ -293,7 +295,7 @@ func r5_d1_b1_b2_mixed_fight() -> void:
 	ok(bad_scores == 0 and bad_choice == 0, ("D1 the brain's choice matches the intent it wrote on every tick (%d mismatches)" % bad_choice) if bad_scores == 0 else "D1 choice vs intent: nothing to compare, the brain leaves no scores/choice", "D1")
 	ok(a.violations.is_empty() and c.violations.is_empty(), "B1 no fighter hp/wind/position/state/facing changed during think (%d ticks did)" % (a.violations.size() + c.violations.size()), "B1")
 	ok(a.has_action, "B2 the debug_ai input action exists", "B2")
-	ok(a.overlay != null and a.overlay_visible == false and c.overlay_visible == true, "B2 an AIDebugOverlay exists, hidden by default, shown after F2 (got %s / %s)" % [a.overlay_visible, c.overlay_visible], "B2")
+	ok(a.overlay and a.overlay_visible == false and c.overlay_visible == true, "B2 an AIDebugOverlay exists, hidden by default, shown after F2 (got %s / %s)" % [a.overlay_visible, c.overlay_visible], "B2")
 	ok(a.intents == c.intents and a.end == c.end, "B2 the fight ends identically with the overlay on", "B2")
 
 func choice_matches(e: Dictionary) -> bool:
@@ -344,3 +346,33 @@ func r5_tie_break() -> void:
 	ok(a.ties.size() >= 3 and a.count == a.ties.size(), "R5 jab and cutlass tie within 0.02 on every cutlass slot, and each tie went to the RNG (%d ties, ties_broken %s)" % [a.ties.size(), a.count], "R5")
 	ok(a.ties.all(func(t): return t[3] == "jab" or t[3] == "cutlass"), "R5 each tie is settled as jab or cutlass", "R5")
 	ok(a.ties == b.ties and a.intents == b.intents, "R5 same seed: the same tie choices and identical intent on all %d ticks" % a.intents.size(), "R5")
+
+## S1 (Step 2.5): each named scenario, applied during INTRO as main.gd applies it,
+## shows its rule on the real loop (plan D2). The film and the tryout load these.
+func s1_scenarios() -> void:
+	print("\nS1 named scenarios (godot/ai/scenarios.gd)")
+	var S := preload("res://ai/scenarios.gd")
+	ok(not S.apply(null, "no_such_scenario"), "S1 an unknown name is refused", "S1")
+	for name in S.ALL:
+		var r = await fresh(200, 440)
+		var main = r[0]
+		var lg = r[1]
+		var spy = r[3]
+		S.apply(main, name, spy.inner)     # SETUP, during INTRO
+		if name == "close_startup_threat":
+			tap(lg, 2, KEY_J)
+		await run_ticks(lg, 60)
+		var s: Array = spy.seen
+		var j := entry_tick(lg.bolt_entries, Fighter.S.JAB)
+		match name:
+			"low_wind_retreat":
+				ok(s[0].choice == "retreat", "S1 %s: Retreat on tick 0 (got %s)" % [name, s[0].choice], "S1")
+			"close_startup_threat":
+				ok(j >= 0 and s[j + 1].choice == "block", "S1 %s: Bolt's jab on tick %d, Block on the next tick" % [name, j], "S1")
+			"long_range_pop":
+				ok(s[0].choice == "pop", "S1 %s: Pop on tick 0 (got %s)" % [name, s[0].choice], "S1")
+			"low_hp_finisher":
+				ok(main.round_state == main.R.KO and main.bolt.hp <= 0.0, "S1 %s: the finishing jab KOs Bolt (hp %.1f)" % [name, main.bolt.hp], "S1")
+			_:
+				ok(false, "S1 %s has no check here" % name, "S1")
+		await done(main)

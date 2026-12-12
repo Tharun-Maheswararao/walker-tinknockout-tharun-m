@@ -144,3 +144,39 @@ Each sub-step is approved separately and committed separately.
 - **Unchanged pins:** P1, P3, P4 and P6 keep their checks. Only their old-brain line citations now read `rivet_brain.gd@ce488bd:N`, which means the file before the swap.
 - **Runs 1 and 2:** 27 checks, 0 failed, exit 0. The check and value lines are identical (`step2/repin_run1.log`, `repin_run2.log`).
 - **Rule tests,** run again with the brain unchanged: 35 checks, 2 failed, both B2 (Step 2.5).
+
+## 2.5 Debug view, hookup and scenarios (2026-12-11, working tree, not committed)
+
+- **Files:**
+  - `godot/game/controls.gd`: one new action, `debug_ai` on F2. Nothing else changed.
+  - New `godot/ui/ai_debug_overlay.gd`: a CanvasLayer named `AIDebugOverlay`, layer 11 (above the HUD's 10), hidden by default.
+    - It reads the real brain's `scores`, `choice`, `ties_broken`, `pop_cd`, `cooldown` and `retreating`, and only draws.
+    - Each row shows the action, a bar and the score. The chosen action is gold, and actions within TIE of the best are marked "~".
+  - New `godot/ai/scenarios.gd` (plan D2): `low_wind_retreat`, `close_startup_threat`, `long_range_pop`, `low_hp_finisher`. Each is a set of starting values; `apply(main, name, brain)` returns false for an unknown name.
+  - `godot/game/main.gd`, +15 lines:
+    - the overlay is created once, next to the brain;
+    - F2 toggles it, next to F1's hitboxes;
+    - `_reset_fighters()` calls `brain.reseed()`, then applies `-- --scenario=<name>` when one was given.
+- **Change from the first scenario draft:** `long_range_pop` starts with `pop_cd` 0 and the fighters at the walls, 368 px apart. With the normal 1.5 s delay, Rivet walks in under 230 px before he could pop. Of the scenario values, `pop_cd` is the only one set on the brain rather than on a fighter.
+- **Test changes (Claude):**
+  - New group S1: one real-loop check per scenario, plus an unknown name being refused.
+  - One fix to B2, described under run 1 below.
+
+### Runs (all at 60)
+
+1. **Rule tests:** 40 checks, 1 failed, B2 "an AIDebugOverlay exists ... (got false / true)" (`step2/overlay_run1_freed_node.log`).
+   - This was a bug in the test, not the overlay. `mixed_run` kept the node and freed the scene before the check, and a freed node reads as null.
+   - The visibility values show the overlay worked: hidden without F2, shown after F2.
+   - Fixed by recording "found" as a bool before the scene is freed.
+2. **Rule tests, runs 2 and 3:** 40 checks, 0 failed, exit 0, identical (`step2/overlay_run2.log`, `overlay_run3.log`).
+   - R1 6/0, R2 10/0, R3 4/0, R4 4/0, R5 5/0, D1 2/0, B1 1/0, B2 3/0, S1 5/0.
+   - No ERROR or WARNING lines apart from the leak counts at exit.
+   - With F2 pressed on tick 1, the scripted fight ends exactly as without it.
+3. **Legacy pin:** 27 checks, 0 failed (`step2/overlay_pin.log`).
+4. **The 18 baseline runs:** all exit 0, 0 error lines, the baseline counts (`step2/after_overlay/SUMMARY.txt`).
+
+### Not checked headless
+
+- A headless run draws nothing (CLAUDE.md, Headless facts). Whether the overlay is placed well and readable has to be checked by opening the game.
+- That is the brief's human check: F2 during play, e.g. `godot --path godot -- --scenario=close_startup_threat`.
+- The title screen's key list (ui/hud.gd) does not mention F2. `hud.gd` is not among the brief's allowed files.

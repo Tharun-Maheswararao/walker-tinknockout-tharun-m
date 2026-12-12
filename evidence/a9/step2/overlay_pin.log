@@ -1,0 +1,60 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+test_rivet_legacy_pin: Rivet's decisions before the utility-AI swap
+
+P1 retreat & rewind, open floor (bolt 200, rivet 300, rivet wind 20)
+  PASS  P1 tick 0: walks away (move +1), no attack (got move 1)
+      first rewind intent on tick 39; gap seen 171.5 (tick before: 169.7)
+  PASS  P1 ticks 0..38: walks away every tick, never attacks or blocks
+  PASS  P1 rewinds on the first tick that sees gap >= 170
+  PASS  P1 Rivet in REWIND on tick 39
+      wind first >= 90 after tick 159 (98.0); first non-rewind intent on tick 161 (move -1)
+  PASS  P1 keeps rewinding through the first tick that sees wind >= 90, stops the tick after (rivet_brain.gd@ce488bd:33-34 clears 'retreating' after choosing rewind)
+  PASS  P1 then walks back in (move -1)
+
+P1w retreat stops at the wall (bolt 400, rivet 470, rivet wind 20)  [re-pinned after swap: margin 12 px]
+      first rewind on tick 10; Rivet x seen 488.33 (tick before 486.50); gap seen 88.3
+  PASS  P1w rewinds on the first tick that sees x >= 488 (arena_max 500 - WALL_MARGIN 12, rivet_brain.gd:25)
+  PASS  P1w the wall, not the gap, ended the retreat (gap 88.3 < 170)
+
+P2 block during each startup (bolt 260, rivet 320, facing Bolt)  [re-pinned after swap: steady block]
+      Bolt JAB entries on ticks 2 and 32; hits [[7, "bolt", "jab", true], [37, "bolt", "jab", true], [55, "rivet", "jab", false]]
+  PASS  P2 SETUP: Bolt jabbed twice (ticks 2, 32)
+      block intent on the 5 ticks after each JAB entry: [true, true, true, true, true] and [true, true, true, true, true]
+  PASS  P2 first startup: block on all 5 ticks 3..7
+  PASS  P2 second startup: block on all 5 ticks 33..37
+  PASS  P2 the first jab is blocked: on the tick before the hit Rivet was in BLOCK
+  PASS  P2 the second jab is blocked: on the tick before the hit Rivet was in BLOCK
+
+P3 pop cadence (bolt 150, rivet HELD at 480 with wind HELD at 100)
+      pop intents on ticks [90, 259, 428]
+  PASS  P3 three pops in 440 ticks (got 3)
+  PASS  P3 first pop on tick 89 +/- 1 (1.5 s round delay, main.gd:116-117; got 90)
+  PASS  P3 pops 168 +/- 1 ticks apart (2.8 s, rivet_brain.gd@ce488bd:45; got 169, 169)
+  PASS  P3 Rivet in POP on the first pop tick
+
+P4 walk in, then jab jab cutlass (bolt 200, rivet 400, wind 100)
+      first attack intent on tick 75; gap seen 62.5 (tick before 64.3)
+  PASS  P4 walks toward Bolt every tick before the first attack
+  PASS  P4 first attack on the first tick that sees gap <= 64
+      attack intents [["jab", 75], ["jab", 120], ["cutlass", 165], ["jab", 210], ["jab", 255]]
+  PASS  P4 combo order jab, jab, cutlass (rivet_brain.gd@ce488bd:52-55)
+  PASS  P4 attacks at least 45 ticks apart (0.75 s cooldown, rivet_brain.gd@ce488bd:58; got 45, 45)
+
+P5 low wind vs a 5 hp Bolt in range (bolt 260, rivet 320, wind 20)  [re-pinned after swap: jabs to finish]
+      first jab tick 35; first retreat/rewind tick -1; 41 rows; Bolt hp 0.0; round KO
+  PASS  P5 tick 0: stands its ground (move 0), no rewind
+  PASS  P5 jab on tick 35 (0.6 s start cooldown), no retreat or rewind before it (got jab 35, retreat -1)
+  PASS  P5 the jab KOs Bolt (hp 0.0)
+
+P6 jab startup while Rivet faces away (bolt 260, rivet 320, rivet facing +1)
+      Bolt JAB entry on tick 2; Rivet facing seen 1; hits [[7, "bolt", "jab", false]]
+  PASS  P6 SETUP: Bolt jabbed (tick 2) while Rivet faced away
+  PASS  P6 no block when facing away (rivet_brain.gd@ce488bd:40)
+  PASS  P6 the jab lands unblocked
+
+27 checks, 0 failed
+WARNING: 24 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 6 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)
