@@ -31,6 +31,7 @@ godot --path godot          # or open godot/project.godot in the Godot editor an
 | **N** | **mute / unmute effects** | |
 | R | rematch after K.O. | Back |
 | F1 | show hurtboxes (green) and hitboxes (red) | |
+| **F2** | **show / hide Rivet's AI debug overlay (A9): every action's utility score, the choice in gold** | |
 | F9 | (debug builds) A5 in-engine tint captures | |
 | **F10** | **(debug builds) toggle vsync, for the A6 GPU-price FPS comparison** | |
 
@@ -68,7 +69,7 @@ python tools/edit/check_seam.py                                     # music loop
 
 1. The sound effects and music were picked by Claude's signal analysis, not by ear (see SOURCES / TEST-REPORT).
 2. The background shows the bowl from outside.
-3. Rivet follows a fixed pattern, not AI.
+3. Rivet followed a fixed priority pattern up to Assignment 8. Since Assignment 9 he runs a utility AI (see below).
 4. Bolt's eyes are hand-painted on every pose.
 5. Bolt's yellow helmet has low luminance contrast against the pink castle at his start position.
 6. Only one round; there are no weapon pickups yet.
@@ -322,3 +323,99 @@ The A5 and A6 commands above still give their counts.
 - `claude -p` was spend-limited until 2026-12-01, so all agent prompts ran in the interactive Claude Code session.
 
 **A7 film:** [claude-liam-walker-tinknockout-tharun-m-a7-animation.mp4](https://drive.google.com/file/d/1gdxG-RNG4bh9KgMArhkk_oH-PP5GQH_9/view?usp=sharing) (Google Drive) · SHA-256 `0318373f1799c3629c910038feb023871aa5eefdf6fdf4ee6d88a873776046bd` · 4K 3840×2160, 11:57 · shows game source `a5978c0`. Watched in full by Tharun on 2026-11-22. Beat sheet, script, evidence ledger and QC records: `youtube/claude-liam-walker-tinknockout-tharun-m-a7-animation/` (the MP4 itself is not in GitHub).
+
+## Assignment 9 — utility AI for Rivet, and teaching it (tag `a9`)
+
+**Started from:** tag `a8` (`ed3c096`).
+- **The game:** Godot 4.7.2.stable, Forward+ on Vulkan (MoltenVK), Apple M4, macOS 15.6.1; physics 60 ticks/s.
+- **The teaching projects:** Compatibility renderer.
+
+**Added to the game:**
+- **Rivet's brain is now a utility AI** (`godot/fighter/rivet_brain.gd`, swap `4b084b0`). It replaces the 59-line priority if/else.
+  - **Every physics tick** it scores seven actions in [0, 1] from response curves (`godot/ai/utility_curves.gd`): retreat, rewind, block, pop, advance, jab, cutlass.
+  - **It picks the best.** Scores within 0.02 count as tied, and a `RandomNumberGenerator` seeded 4242 breaks the tie, so a fight replays the same.
+  - **A commitment flag** holds retreat and rewind until wind 90.
+  - **It writes only Rivet's intent.**
+- **The F2 debug overlay** (`godot/ui/ai_debug_overlay.gd`): it shows every action's score and the choice in gold, reads only, and is hidden by default.
+- **Named scenarios** (`godot/ai/scenarios.gd`): `low_wind_retreat`, `close_startup_threat`, `long_range_pop`, `low_hp_finisher`.
+- **Tests:** `test_rivet_legacy_pin.gd` (the old brain pinned, then re-pinned), `test_a9_utility_rules.gd` (rules R1–R5 through the real loop) and `cost_ai.gd` (the price).
+
+**Added for teaching (`teach/`):**
+- **Two standalone Godot projects,** `teach/starter/` (stubs) and `teach/solution/`, with 12 greybox scenes and three exercises:
+  - Ex1: considerations in [0, 1];
+  - Ex2: selection, the `dt` cooldown and the seeded tie-break;
+  - Ex3: a read-only F2 overlay.
+- **Documents:** `teach/TUTORIAL.md`, `teach/DEBUGGING.md`, `teach/REPORT.md`.
+- **Licence:** MIT for code, CC BY 4.0 for text (`teach/LICENSE`).
+
+**See it in the game:**
+- **A scenario:** run it, press Enter, then F2.
+  ```bash
+  godot --path godot -- --scenario=close_startup_threat
+  ```
+  Then press J or K close to Rivet to watch him hold Block. The other scenario names work the same way.
+- **The normal game:** `godot --path godot` works as before, and F2 toggles the overlay in any fight.
+
+**Run the tests** from the repo root, through the wrapper. Run `godot --headless --path godot --import` once after cloning:
+```bash
+./scripts/run-test.sh test_a9_utility_rules.gd 60
+```
+```bash
+./scripts/run-test.sh test_rivet_legacy_pin.gd 60
+```
+```bash
+./scripts/run-test.sh cost_ai.gd 60 300
+```
+
+Expected results:
+- `test_a9_utility_rules`: 40 checks, 0 failed;
+- `test_rivet_legacy_pin`: 27 checks, 0 failed;
+- `cost_ai`: `cost_ai done, 0 setup problems`, with about 0.005 ms per agent per frame (budget under 0.10).
+
+The A5–A7 commands above still give their counts.
+
+**The exercise checks.** Each check runs against both projects. Against the solution it must PASS; against the starter it must FAIL on an assertion until you do the exercise:
+```bash
+GODOT_PROJECT=teach/solution ./scripts/run-test.sh test_ex1_considerations.gd 60
+```
+```bash
+GODOT_PROJECT=teach/starter ./scripts/run-test.sh test_ex1_considerations.gd 60
+```
+
+Expected results:
+
+| Check | Solution | Starter |
+|---|---|---|
+| `test_ex1_considerations.gd` | 7/0 | 6 failed |
+| `test_ex2_selection.gd` | 7/0 | 5 failed |
+| `test_ex3_debug_boundary.gd` | 5/0 | 3 failed |
+
+Start with `teach/TUTORIAL.md`.
+
+**Docs for A9:**
+- CLAUDE.md;
+- CHANGE-BRIEF.md (v1.3 plus one dated revision);
+- TEST-REPORT.md ("Assignment 9");
+- FRICTIONAL.md;
+- SOURCES.md;
+- `design/a9/BRIEF-FACTS.md`;
+- `evidence/a9/`:
+  - the baseline;
+  - the Step 2 plan and logs;
+  - cost;
+  - the Step 3 plan and logs;
+  - the follow-through;
+  - the warning fixes;
+  - the human checks;
+  - the report facts;
+- `prompts/a9/`.
+
+**Known limitations (A9):**
+- **One agent,** measured at one agent.
+- **No learner tryout took place,** so every claim about how well the teaching works is predicted (`teach/REPORT.md`).
+- **The teaching solution dithers** between advance, retreat and rewind around wind 36 in `low_wind_retreat`. The game's Rivet does not, because of his commitment flag. In the tutorial this is the challenge.
+- **Exercise 1's check** tests range and ordering, not magnitudes.
+- **Headless runs** show no GDScript analyzer warnings, and the cost was measured headless with the editor binary (TEST-REPORT A9-9).
+- **The seeded tie-break** revises the GDD's "no randomness" rule. The brief records this, and `GDD.md` itself is unchanged.
+
+**A9 film:** *to be added* (Explain → Show → Try, at most 15 minutes; the MP4 is not kept in GitHub).
