@@ -1,0 +1,4 @@
+{"revision": "1561260", "frame": 31, "key": "Enter", "pressed": true, "via": "Input.parse_input_event"}
+{"revision": "1561260", "frame": 32, "key": "Enter", "pressed": false, "via": "Input.parse_input_event"}
+{"revision": "1561260", "frame": 53, "key": "F2", "pressed": true, "via": "Input.parse_input_event"}
+{"revision": "1561260", "frame": 54, "key": "F2", "pressed": false, "via": "Input.parse_input_event"}

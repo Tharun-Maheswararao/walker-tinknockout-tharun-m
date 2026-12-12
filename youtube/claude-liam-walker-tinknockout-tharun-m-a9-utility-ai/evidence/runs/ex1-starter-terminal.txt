@@ -1,0 +1,15 @@
+$ GODOT_PROJECT=teach/starter ./scripts/run-test.sh test_ex1_considerations.gd 60
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+Exercise 1: normalize combat considerations (utility_scorer.gd)
+
+PASS EX1: all five considerations stay inside [0.0, 1.0] in all 7 scenes, out_of_range included (wind 150, gap 999)
+FAIL EX1: expected retreat score at wind=10 (foe_hp=80) to exceed wind=90, got 0.00 vs 0.00 — clamp and normalize wind into [0.0, 1.0] in UtilityScorer.score_retreat_need().
+FAIL EX1: expected the finisher score to rise when foe_hp <= 7.0 at close range: foe at 5 hp 0.00 vs foe at 80 hp 0.00 (both 60 px away) — make score_finisher_value() high when one 7-damage jab would finish the foe
+FAIL EX1: expected the finisher score to fall when the foe is out of reach: 60 px 0.00 vs 200 px 0.00 (foe at 5 hp) — a jab only lands within about 64 px, so use the gap in score_finisher_value() too
+FAIL EX1: expected the block threat to rise when the foe starts a jab 60 px away: 0.00 after vs 0.00 before — use foe_attacking_soon and the gap in score_block_threat()
+FAIL EX1: expected the pop value to be higher far away: 368 px 0.00 vs 60 px 0.00 (wind 100) — the pop-gun is for range, so rise with the gap in score_pop_value()
+FAIL EX1: expected the advance value to be higher far away: 200 px 0.00 vs 60 px 0.00 — walking in is worth more the further the foe is, in score_advance_value()
+
+test_ex1_considerations: 7 checks, 6 failed
+[exit 1]

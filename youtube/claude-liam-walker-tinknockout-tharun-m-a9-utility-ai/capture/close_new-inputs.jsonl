@@ -1,0 +1,8 @@
+{"revision": "1561260", "frame": 31, "key": "Enter", "pressed": true, "via": "Input.parse_input_event"}
+{"revision": "1561260", "frame": 32, "key": "Enter", "pressed": false, "via": "Input.parse_input_event"}
+{"revision": "1561260", "frame": 53, "key": "F2", "pressed": true, "via": "Input.parse_input_event"}
+{"revision": "1561260", "frame": 54, "key": "F2", "pressed": false, "via": "Input.parse_input_event"}
+{"revision": "1561260", "fight_tick": 2, "frame": 112, "key": "J", "pressed": true, "via": "Input.parse_input_event", "note": "parsed at the end of tick 1, reaches the game on tick 2"}
+{"revision": "1561260", "fight_tick": 3, "frame": 113, "key": "J", "pressed": false, "via": "Input.parse_input_event"}
+{"revision": "1561260", "fight_tick": 32, "frame": 142, "key": "J", "pressed": true, "via": "Input.parse_input_event", "note": "parsed at the end of tick 31, reaches the game on tick 32"}
+{"revision": "1561260", "fight_tick": 33, "frame": 143, "key": "J", "pressed": false, "via": "Input.parse_input_event"}

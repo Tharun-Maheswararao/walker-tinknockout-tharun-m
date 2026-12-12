@@ -1,0 +1,52 @@
+diff --git a/teach/starter/utility_scorer.gd b/teach/solution/utility_scorer.gd
+index f9d8501..73d7f4f 100644
+--- a/teach/starter/utility_scorer.gd
++++ b/teach/solution/utility_scorer.gd
+@@ -12,31 +12,38 @@ const SAFE_GAP := 170.0    # far enough to rewind safely
+ const WALL_MARGIN := 12.0  # this close to the wall behind: nowhere left to back off
+ 
+ # ---- Exercise 1: the five considerations --------------------------------------
+-# TODO (Exercise 1): replace each `return 0.0` with a score in [0.0, 1.0].
+-# Until a method uses `s`, Godot's Debugger warns: The parameter "s" is never
+-# used. Each warning goes away as you finish that method. One left over when you
+-# think you are done means a method still ignores its snapshot.
+ 
+ ## How badly the agent needs to back off and rewind: high when its wind is low.
+ func score_retreat_need(s) -> float:
+-	return 0.0
++	return inverse(s.wind, 0.0, 50.0)
+ 
+ ## How good a finishing jab is: high when the foe is nearly out (one jab does 7)
+ ## AND close enough to hit, and only if there is wind left to swing.
+ func score_finisher_value(s) -> float:
+-	return 0.0
++	if s.wind <= 0.0:
++		return 0.0
++	return inverse(s.foe_hp, 7.0, 30.0) * inverse(s.gap, STRIKE_GAP, 120.0)
+ 
+ ## How urgent a block is: high when the foe has just started an attack nearby.
+ func score_block_threat(s) -> float:
+-	return 0.0
++	if not s.foe_attacking_soon:
++		return 0.0
++	return inverse(s.gap, 60.0, 120.0)
+ 
+ ## How good a long-range pop-gun shot is: far away and well wound.
+ func score_pop_value(s) -> float:
+-	return 0.0
++	return linear(s.gap, 200.0, 300.0) * linear(s.wind, 50.0, 100.0)
+ 
+ ## How much walking in is worth: more the further away the foe is.
+ func score_advance_value(s) -> float:
+-	return 0.0
++	return linear(s.gap, STRIKE_GAP, 200.0)
++
++## Response curves. linear: 0 at lo, 1 at hi, clamped. inverse: 1 at lo, 0 at hi.
++static func linear(x: float, lo: float, hi: float) -> float:
++	return clampf((x - lo) / (hi - lo), 0.0, 1.0)
++
++static func inverse(x: float, lo: float, hi: float) -> float:
++	return 1.0 - linear(x, lo, hi)
+ 
+ # ---- provided: the agent uses these; you do not need to change them ----------
+ 
