@@ -180,3 +180,12 @@ Each sub-step is approved separately and committed separately.
 - A headless run draws nothing (CLAUDE.md, Headless facts). Whether the overlay is placed well and readable has to be checked by opening the game.
 - That is the brief's human check: F2 during play, e.g. `godot --path godot -- --scenario=close_startup_threat`.
 - The title screen's key list (ui/hud.gd) does not mention F2. `hud.gd` is not among the brief's allowed files.
+
+## 2.6 Price (2026-12-11, working tree, not committed)
+
+- New `godot/tests/cost_ai.gd`. It uses the A6 method plus a Timed wrapper around `think` alone, with a do-nothing brain as the instrument's control.
+- **Result:** 0.0054 ms per agent per frame, the mean of 3 fresh processes (0.0054, 0.0053, 0.0055). The highest single think was 0.011 ms.
+  - That is within the brief's prediction of under 0.10 ms.
+  - The frame-level difference against a frozen Rivet is within the spread.
+- The first version also read `TIME_PHYSICS_PROCESS`, which is 0.0000 headless, as in A6. It was dropped, and the three runs were repeated.
+- Details: `evidence/a9/cost/SUMMARY.md`.
