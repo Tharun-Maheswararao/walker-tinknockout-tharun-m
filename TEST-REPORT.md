@@ -871,3 +871,247 @@ Measured windowed by Tharun, `jab_preview -- --loop --clocks` (600 ticks, no `--
 - **Rivet is drawn facing right on the title and intro** until the first FIGHT tick (`reset()` does not redraw the pose). This was there before A7, checked at `840a849`.
 - **In the game a single rewind reaches full wind** after at most ten clicks (2.5 turns) and the key then holds, as the brief says. So five wraps were watched in the fixture, plus repeated low-wind rewinds in the game.
 - **`claude -p` was spend-limited until 2026-12-01.** Every agent prompt ran in the interactive Claude Code session; the prompts are in `prompts/a7/`.
+
+# Assignment 9 — utility AI for Rivet
+
+*Drafted by Claude from the logs and commits named in each section. Tharun's own observations are marked "(Tharun)" and quoted as he wrote them.*
+
+**Environment for every A9 result:**
+- **Engine:** Godot 4.7.2.stable.official.ed1daf0bf.
+- **The game:** Forward+ on Vulkan 1.2.334; Apple M4; macOS 15.6.1; physics 60 ticks/s.
+- **The teaching projects:** Compatibility renderer (`teach/*/project.godot`).
+- **Tests:** always through `scripts/run-test.sh` (A9 wrapper, `e6c7750`), headless with `--fixed-fps`.
+- **Revision:** the full rerun was at `1561260`. No code under `godot/` or `teach/` has changed since (`git diff 1561260..bf0ed05`, non-Markdown files), so those results stand for `bf0ed05`.
+
+**The change** (`CHANGE-BRIEF.md` v1.3):
+- **The brain:** Rivet's 59-line priority chain (up to `ce488bd`) became a utility AI, `godot/fighter/rivet_brain.gd` (swap `4b084b0`). It scores 7 actions in [0, 1], breaks ties within 0.02 with an RNG seeded 4242, and has a commitment flag that holds retreat or rewind until wind 90.
+- **The debug view:** F2 (`debug_ai`) toggles a read-only overlay.
+- **Scenarios:** four named ones (`godot/ai/scenarios.gd`).
+- **Teaching:** standalone starter and solution projects with three checks.
+
+## A9-1. Baseline, before and after
+
+| Suite | Before A9 (`e6c7750`) | After A9 (`1561260`) |
+|---|---|---|
+| `test_slice` 60 | 25/0 | 25/0 |
+| `check_props3d` 60 | PASS (0 failing) | PASS (0 failing) |
+| `test_rewind_tint` 30 / 60 / 144 | 50/0 each | 50/0 each |
+| `test_materials` 60 | 55/0 | 55/0 |
+| `test_impact_effect_config` 60 | 136/0 | 136/0 |
+| `test_impact_effect_state` 60 | 44/0 | 44/0 |
+| `test_wind_steam_config` 60 | 33/0 | 33/0 |
+| `test_wind_steam_state` 60 | 37/0 | 37/0 |
+| `test_a7_pins` 60 / 30 | 49/0 each | 49/0 each |
+| `test_a7_structure` 60 / 30 | 57/0 each | 57/0 each |
+| `test_a7_edges` 60 | 70/0 | 70/0 |
+| `test_jab_action_readback` 60 | 58/0 | 58/0 |
+| `test_wind_key_cycle_readback` 60 | 26/0 | 26/0 |
+| `cost_effects` 60 | exit 0, 0 setup problems | exit 0, 0 setup problems |
+
+- **All 18 runs:** exit 0 and 0 error lines, before and after. No expectation in an earlier suite changed.
+- **Logs:**
+  - before: `evidence/a9/baseline/SUMMARY.txt`;
+  - after the swap and after the overlay: `evidence/a9/step2/after_swap/`, `after_overlay/`;
+  - after the warning fixes: `evidence/a9/step4/warnings-fix/game_runs.txt`.
+- **`test_slice`'s muted/unmuted replay** is the one earlier test that runs the real brain. It stays 25/0, so the new brain replays identically from a fresh `main.tscn`.
+
+## A9-2. The legacy pin: before and after the swap
+
+`godot/tests/test_rivet_legacy_pin.gd`, written by Claude, was committed before the brain changed (`c7fd378`). It drives the real loop, with a spy around the brain and Bolt through `Input.parse_input_event`.
+
+| | Result | Log |
+|---|---|---|
+| The old brain | 26/0 | `evidence/a9/step2/legacy_pin_run2_pass.log` |
+| The new brain, pin unchanged | P1w and P2 fail as predicted; the run hangs at P5 (exit 124) | `evidence/a9/step2/legacy_pin_new_brain.log` |
+| The new brain, re-pinned (`cb184e5`) | 27/0 | `evidence/a9/step2/repin_run2.log` |
+
+**What the re-pin changed:**
+- **P1w:** the rewind now starts at x ≥ 488 (12 px from the wall); the old brain waited for 496.
+- **P2:** a steady block, with both jabs blocked. The old brain's block flickered on every tick of a startup, so the first jab landed.
+- **P5:** a finishing jab on tick 35 that KOs a 5 hp Bolt, instead of a retreat.
+
+**The hang:** the new brain KOs Bolt, a KO stops the brain, and `run_ticks` had no frame cap. The re-pin caps it at n + 200 frames.
+
+## A9-3. Technique behaviour: the observable rules
+
+`godot/tests/test_a9_utility_rules.gd`:
+- **How it runs:** headless at `--fixed-fps 60`, through `main.tscn`'s real loop, with a spy around the brain and Bolt's keys through `Input.parse_input_event`. It never calls the decision function directly.
+- **The old brain** gave 31 checks, 12 failed, every failure predicted before the run (`evidence/a9/step2/rules_old_brain.log`).
+- **The new brain** gives **40/0** (`logs/godot_test_a9_utility_rules_60fps.log`, rerun at `1561260`).
+
+| Rule | Checks | Key assertions (quoted from the log) |
+|---|---|---|
+| R1 retreat, rewind, finisher | 6/0 | "tick 36: intent.move = 1 (away from Bolt)"; "Rewind starts on the first tick that sees gap >= 170 or the wall within 12 px"; "Rewind on the first tick that sees x >= 488"; "finisher: Jab by tick 36 ... got jab 35, retreat -1"; "the jab KOs Bolt" |
+| R2 block | 10/0 | "jab on tick 2: block on ticks 3..7 ... [true, true, true, true, true]"; "both jabs blocked"; "cutlass on tick 2: block held on all 9 startup ticks 3..11"; "the cutlass hit is blocked"; "facing away from Bolt's jab (tick 2): no block" |
+| R3 pop across a pause | 4/0 | "no think during 90 paused frames"; "first pop on tick 89 +/- 1"; "second pop 168 +/- 1 unpaused ticks after the first, with the pause in between" |
+| R4 advance, strike | 4/0 | "Advance ... on every tick before the first attack, all with gap > 64"; "combo jab, jab, cutlass"; "attacks at least 45 ticks apart (0.75 s)" |
+| R5 determinism, tie-break | 5/0 | "same seed, same fight: identical intent on all 600 ticks"; with wind held at 45, "4 ties, ties_broken 4"; "same seed: the same tie choices" |
+| D1 scores | 2/0 | "every think leaves scores for all 7 actions, each in [0, 1]"; "choice matches the intent it wrote on every tick (0 mismatches)" |
+| B1 boundary | 1/0 | "no fighter hp/wind/position/state/facing changed during think (0 ticks did)" |
+| B2 debug view | 3/0 | "the debug_ai input action exists"; "hidden by default, shown after F2"; "the fight ends identically with the overlay on" |
+| S1 scenarios | 5/0 | each of the four scenarios does its first thing, and an unknown name is refused |
+
+## A9-4. Price
+
+`./scripts/run-test.sh cost_ai.gd 60 300`, 3 fresh processes. The method is the brief's: an empty-scene control, 60 warm-up frames, 300 timed frames, overlay off. 1 agent (`evidence/a9/cost/SUMMARY.md`).
+
+| | |
+|---|---|
+| Budget (`CHANGE-BRIEF.md` §4, predicted) | under 0.10 ms per agent per frame at 60 fps |
+| `think`, mean of 3 runs | **0.0054 ms** (runs 0.0054, 0.0053, 0.0055); about 18 times under budget |
+| Highest single think (900) | 0.011 ms |
+| The instrument (a do-nothing brain) | 0.0001 ms |
+| Rerun at `1561260` | 0.0055 ms (`warnings-fix/game_runs.txt`) |
+| Frame wall, game with AI minus frozen | +0.0115 to +0.0145 ms, inside the spread |
+
+`Performance.TIME_PHYSICS_PROCESS` read 0.0000 headless in every case (`evidence/a9/cost/cost_ai_v1_run*.log`), so the final script times `think` directly.
+
+## A9-5. Exercise checks
+
+Each project runs its checks with `GODOT_PROJECT=teach/<project> ./scripts/run-test.sh <check>.gd 60`. Logs at `1561260` are in `evidence/a9/step4/warnings-fix/`; the first runs (Step 3, `d9aba57`) are in `evidence/a9/step3/`.
+
+| Check | Starter | Solution |
+|---|---|---|
+| `test_ex1_considerations` | **FAIL**, 7 checks, 6 failed, exit 1 | **PASS**, 7/0, exit 0 |
+| `test_ex2_selection` | **FAIL**, 7 checks, 5 failed, exit 1 | **PASS**, 7/0, exit 0 |
+| `test_ex3_debug_boundary` | **FAIL**, 5 checks, 3 failed, exit 1 | **PASS**, 5/0, exit 0 |
+
+- **No SCRIPT ERROR in any of the six:** every starter failure is an assertion.
+- **The starter's PASS/FAIL lines are identical** at Step 3 and at `1561260`.
+- **`tests/*.gd` are identical** in both projects.
+- **The brief's three failure messages print word for word** on the starter, for example `FAIL EX1: expected retreat score at wind=10 (foe_hp=80) to exceed wind=90, got 0.00 vs 0.00 — clamp and normalize wind into [0.0, 1.0] in UtilityScorer.score_retreat_need().`
+
+**Mutations:** the brief's predicted mistakes, planted in scratch copies of the solution. Each is caught by exactly one assertion, with exit 1 and no SCRIPT ERROR (`evidence/a9/step3/mutation_*.log`, replanted at `1561260` in `warnings-fix/mutation_*.log`).
+
+| Mutation | Caught by |
+|---|---|
+| m1 unclamped `1 - wind/50` | EX1 range: `retreat_need=-2.00 in out_of_range` |
+| m2 inverted `linear(wind)` | EX1 ordering: `got 0.20 vs 1.00` |
+| m3 global `randf()` | EX2: `the same choices from the same seed (4242) ... differed` |
+| m4 `Time.get_ticks_msec()` cooldown | EX2: `got pops on ticks [0]` |
+| m5 overlay writes a fighter's wind | EX3: `toggling the overlay changed the fight` |
+
+**GDScript warnings:** headless runs print no analyzer warnings, so they were checked by raising every default-on warning to an error in a scratch copy (`warnings-fix/SUMMARY.md`):
+- the solution: 13 of 13 scripts clean;
+- the starter: only the 10 intended stub parameters, which the stubs' comments now explain;
+- the game's A9 scripts: all clean.
+
+## A9-6. Use It: checklist
+
+| Check | Status | Where |
+|---|---|---|
+| Baseline | **done**: all 18 runs at their counts, before and after | A9-1 |
+| Technique behaviour | **done**: rules 40/0 at 60 fps headless; pin 26/0 before, 27/0 re-pinned | A9-2, A9-3 |
+| Price | **done**: 0.0054 ms per agent per frame, budget under 0.10 | A9-4 |
+| Exercise checks | **done**: starter FAIL on assertions, solution PASS, both logs | A9-5 |
+| Debug visualization (HUMAN CHECK) | **done** (Tharun) | A9-6a |
+| In play (HUMAN CHECK) | **done** (Tharun): all four scenarios | A9-6b |
+| Fresh-clone walkthrough (HUMAN CHECK) | **done**: four breaks found, each changed and rechecked | A9-6c |
+| Tryout (HUMAN CHECK) | **not done**: no learner tryout took place; stated in `teach/REPORT.md` and `teach/DEBUGGING.md` | A9-6d |
+| Inspect-and-revise cycle | **done**: three, each driven by an observation | A9-6e |
+
+### A9-6a. Debug visualization (Tharun, 2026-12-11)
+
+- **Setup:** `godot --path godot -- --scenario=close_startup_threat` at `240e604`. He pressed Enter, then F2, then J/K in close range (`evidence/a9/human-check-overlay.md`).
+- **Tharun's notes, verbatim:**
+  > * Panel readability & placement: The F2 AI debug panel was readable and sat clear of the HP bars and round text.
+  > * Gold choice vs. Rivet's action: When I pressed J/K in close range while Rivet faced me, the gold selection matched  Rivet entering and holding Block through the strike window.
+  > * Effect of F2: Toggling F2  does not changed the fight state, timers, wind, HP, or movement.
+- **Matching tests:** "B2 the fight ends identically with the overlay on", and "R2 cutlass ... block held on all 9 startup ticks".
+
+### A9-6b. In play, every scenario (Tharun, 2026-12-11 and 12-12)
+
+- **`close_startup_threat`:** as A9-6a.
+- **The other three:** run at `b81b16f` with F2 on (`evidence/a9/human-check-scenarios.md`). Tharun's notes, verbatim:
+  > `low_wind_retreat`
+  > * Rivet backed away from Bolt and then rewound—holding position while winding up—until his wind recovered.
+  > * The gold highlight in the `F2` overlay matched his behavior, showing `RETREAT` while backing off and `REWIND` while winding up.
+  > * Toggling `F2` on and off did not alter the fight at all—position, wind, HP, and timing stayed unaffected.
+  >
+  > `long_range_pop`
+  > * Rivet fired the pop-gun at Bolt from range and waited through a roughly `2.8 s` cooldown pause before firing again.
+  > * The gold overlay selection showed `POP` when he took the shot.
+  > * Toggling `F2` did not change anything in the fight.
+  >
+  > `low_hp_finisher`
+  > * With his own wind low and Bolt's HP low, Rivet moved in with a jab to finish Bolt rather than backing away.
+  > * The gold overlay choice showed `JAB` at that moment.
+  > * Toggling `F2` did not change anything in the fight.
+- **Bolt was moved:** asked about two of these notes, Tharun confirmed he moved Bolt in `long_range_pop` and `low_hp_finisher`. That accounts for the second pop and for Rivet stepping in. The headless tests cover the idle-Bolt case only.
+
+### A9-6c. Fresh-clone walkthrough
+
+Claude followed `teach/TUTORIAL.md` exactly as written from a fresh clone of `d4794c7` (`evidence/a9/step4/follow-through.md`). Claude built the solution, so this was not a naive learner.
+
+**Worked as written:**
+- the six check commands, on a cold first run with no import cache;
+- the cited starter logs, which match line for line;
+- a learner version written from the tutorial's text alone, which passed 7/0, 7/0, 5/0.
+
+**Where it broke, and what changed:**
+
+| # | Break | Change | Rechecked |
+|---|---|---|---|
+| F1 | The challenge's `+0.04` bonus, put in `choose_action()`, failed the Ex2 tie check (`got jab 301, cutlass 0`) | Tharun rewrote the challenge: the bonus goes in `agent.gd`'s scorer path (`26690ec`) | The learner test passes with Ex1–Ex3 still green (`follow-through/challenge_v2_check.md`) |
+| F2 | No measurable target; `+0.04` left the stall at about wind 36 | The rewrite targets under 40 changes in 900 ticks | 399 changes with no bonus (FAIL), 37 with +0.08 (PASS) |
+| F3 | No instructions for writing or running the challenge's test | The rewrite names the scene, `open()`, `agent.history` and the command | Followed as written |
+| F4 | F6 by hand needed the editor | Tharun ran it: the scene works, but 11 Debugger warnings, overlapping labels and leftover `.uid`/`project.godot` changes | Fixed in `1561260`; everything rerun green |
+
+### A9-6d. Tryout
+
+None. Tharun chose the handout's fallback on 2026-12-12. `teach/REPORT.md` states it and labels every effectiveness claim as predicted.
+
+### A9-6e. Inspect-and-revise cycles
+
+Each is set out in `teach/REPORT.md` §4.
+1. **The challenge (F1–F3):**
+   - **Seen:** the walkthrough's failing Ex2 tie check.
+   - **Revised:** Tharun rewrote the challenge.
+   - **Rechecked:** the learner test fails at 399 and passes at 37 changes.
+2. **The editor check (F4):**
+   - **Seen:** Tharun's F6 run.
+   - **Revised:** the warning, label and `.uid` fixes.
+   - **Rechecked:** all suites rerun; warning scan clean apart from the stubs.
+3. **Holding the block:**
+   - **Seen:** on the old brain, Bolt's cutlass landed unblocked on tick 11 (`rules_old_brain.log:32`).
+   - **Revised:** Tharun's R2 revision, "Hold the block" (`CHANGE-BRIEF.md`, A9 revisions).
+   - **Rechecked:** "block held on all 9 startup ticks"; "the cutlass hit is blocked"; and Tharun's in-play note.
+
+## A9-7. Predicted implementation failures (`CHANGE-BRIEF.md` §6): outcomes
+
+| # | Prediction | Outcome |
+|---|---|---|
+| 1 | Non-deterministic tie-break | Did not happen. The first R5 run found the mixed fight never ties (`FAIL R5 ... ties_broken > 0 (got 0)`), so R5 gained a held-wind-45 tie scenario: 4 ties, same seed, same choices. |
+| 2 | The brain writes hp or position | Did not happen. B1: 0 ticks changed any fighter during `think`. |
+| 3 | A wall-clock cooldown across a pause | Did not happen. R3's second pop is 168 ± 1 unpaused ticks after the first, across a 90-frame pause. Planted m4 shows the teaching check catches it. |
+| 4 | A missing `debug_ai` or a broken toggle | Did not happen. B2 passes 3/0, and Tharun checked F2 in play. |
+
+## A9-8. Agent mistakes caught
+
+- **Inner class `Logger`** clashed with a Godot 4.7 native class: `SCRIPT ERROR: Parse Error: Class "Logger" hides a native class.` Renamed `TickLog` before the pin's commit.
+- **`:=` on a Dictionary value** (`still_live`) could not infer a type. Typed explicitly (`4b084b0`).
+- **R5 assumed the mixed fight would tie;** it never did (0 ties). A dedicated scenario was added instead of retuning the curves.
+- **The overlay test read a node after freeing its scene** (B2 `got false / true`). It now records a bool first.
+- **The pin's `run_ticks` had no frame cap,** so it hung after a KO (exit 124). Capped in `cb184e5`.
+- **The first cost script used `TIME_PHYSICS_PROCESS`,** which reads 0.0000 headless. Dropped.
+- **Two Step 3 checks were weak on the starter:** one passed only because the overlay never showed, and one blamed the RNG when no tie had happened. Both now say "cannot test ... yet".
+- **Claude's Step 3 report of "0 warnings" covered only what headless logs print.** Tharun's F6 run showed 11, which led to the warning scan and the fixes (`1561260`).
+- **Document mistakes:**
+  - three wrong `fighter.gd` line references in `design/a9/BRIEF-FACTS.md` (fixed in `9482d37`);
+  - jab damage cited as `:39`, not `:42`;
+  - a plan claim that the old brain blocks facing away;
+  - wording that led to "prior to `ce488bd`" in the tutorial draft.
+
+  All are listed in `evidence/a9/step4/real-failures.md`.
+
+## A9-9. Findings and limitations
+
+- **One agent:** only one exists and was measured, as the brief specifies.
+- **The teaching solution dithers** in `low_wind_retreat` around wind 36 and gap 160–170: 434 action changes in 900 ticks (`evidence/a9/step4/probe_jitter.log`). The game's Rivet does not, because of its commitment flag. In the tutorial this is the challenge.
+- **Exercise 1 checks range and ordering, not magnitudes,** so a consideration that is too weak but points the right way passes.
+- **Headless runs draw nothing and print no GDScript analyzer warnings.** The overlay's look, F6 in the editor and the warnings needed a person at the editor.
+- **The cost** was measured headless with the editor binary, not an exported build.
+- **Leak messages at exit:** many game test logs end with "ObjectDB instances were leaked at exit" and "resources still in use at exit". This was already so before A9 (for example, the baseline `test_slice` log reports 30 leaked and 10 in use, and now 28 and 10). The wrapper does not count these lines, and no result depends on them.
+- **`godot/audio/sfx.gd:16`** (pre-A9) names a variable `log`, which shadows a built-in. It is outside this change.
+- **No tryout**, so nothing here shows whether the teaching works for a learner (A9-6d).
+- **Agent prompts:** the CLAUDE.md prompt is in `prompts/a9/step1-claude-md.txt`. The rest of A9's agent work ran in the interactive Claude Code session, with each step's plan and results in `evidence/a9/`.
