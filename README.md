@@ -418,4 +418,4 @@ Start with `teach/TUTORIAL.md`.
 - **Headless runs** show no GDScript analyzer warnings, and the cost was measured headless with the editor binary (TEST-REPORT A9-9).
 - **The seeded tie-break** revises the GDD's "no randomness" rule. The brief records this, and `GDD.md` itself is unchanged.
 
-**A9 film:** *to be added* (Explain → Show → Try, at most 15 minutes; the MP4 is not kept in GitHub).
+**A9 film:** [claude-liam-walker-tinknockout-tharun-m-a9-utility-ai.mp4](https://drive.google.com/file/d/1zKt3MHHYHnl4sw77Bwm5HMnM0AUCEHto/view?usp=sharing) (Google Drive) · SHA-256 `2a5b7554ff29800bf8b3b643091537e1b5c71f03f9a5a2a3ff1e2c8ced51196d` · 4K 3840×2160, 9:33 · Explain → Show → Try · shows game and teaching source `1561260`. Narration written by Claude and approved by Tharun as is; voice is Kokoro text-to-speech. Beat sheet, script, evidence ledger and QC records: `youtube/claude-liam-walker-tinknockout-tharun-m-a9-utility-ai/` (the MP4 itself is not in GitHub).
