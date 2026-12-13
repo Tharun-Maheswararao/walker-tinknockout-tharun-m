@@ -191,7 +191,7 @@ Seeds use a CPU `torch.Generator`, so the latent noise is reproducible. On anoth
 - **The teaching projects** (`teach/starter/`, `teach/solution/`) are greybox only: rectangles drawn in code, no images and no sounds.
 - **Text** is drawn with Godot's built-in fallback font (`ThemeDB.fallback_font`), which ships with the engine.
 - **The technique** is built from scratch in GDScript. Godot 4.7.2 has no utility-AI node; the code uses only the engine's own classes, such as `RandomNumberGenerator`, `Input.parse_input_event` and `CanvasLayer`.
-- **Commercial games:** neither `teach/TUTORIAL.md` nor `teach/REPORT.md` claims how any commercial game uses utility AI. If the film makes such a claim, its source will be cited here.
+- **Commercial games:** neither `teach/TUTORIAL.md` nor `teach/REPORT.md` claims how any commercial game uses utility AI. The film does, in its Explain part; its sources are under **A9 film** below.
 
 **Licence for `teach/`:** MIT for the starter and solution code, CC BY 4.0 for the tutorial, debugging guide and report (`teach/LICENSE`, `b013bd1`). Tharun chose it; Claude wrote the file.
 
@@ -240,6 +240,28 @@ Seeds use a CPU `torch.Generator`, so the latent noise is reproducible. On anoth
   - **Facts for Tharun's writing:** `evidence/a9/step4/real-failures.md`, `evidence/a9/report-facts.md`, and the facts in FRICTIONAL.md's A9 section.
   - **Docs:** drafted the TEST-REPORT and README A9 sections and this SOURCES section, and checked every number in Tharun's documents against its source.
   - **Formatting:** restored the Markdown lost when Tharun pasted his text, recorded below.
+
+**A9 film** ([README](README.md), SHA-256 `2a5b7554…1196d`, 9:33, 4K). Reel: `youtube/claude-liam-walker-tinknockout-tharun-m-a9-utility-ai/`.
+
+- **Narration:** written by Claude (`SCRIPT.md` v1, AI-written). Tharun approved it as is on 2026-12-12, so the four choices Claude drafted for him (marked ⟨TH⟩) stand unchanged.
+- **Voice:** Kokoro-82M, voice `am_onyx`, run locally through `kokoro-onnx` 0.6.1 (Apache-2.0 per the model card; the toolkit folder holds no licence file). No human voice, and no paid or cloud service.
+- **Picture:**
+  - Gameplay: six Movie Maker captures of this game at 4K60 with scripted input, five at `1561260` and one at `ce488bd` (the old brain). Hashes are in the reel's `CAPTURE.md`.
+  - Code and terminal panels: read from Git at the revision each one names, or from committed logs. Nothing was retyped.
+  - Composites built by Claude with Pillow (`_tools/make_media.py`). The opening, writer, verdict, "your turn" and outro beats come from Brutalist's Remotion patterns.
+- **Fonts:** EB Garamond, Inter and PT Mono (SIL OFL 1.1, licence files in `_brutalist/runtime/fonts/`). Lato is also SIL OFL 1.1, but the toolkit's Lato folder holds no licence file.
+- **Workflow:** Brutalist `godot-waikthrough` in walker mode (course-provided). The handout's `show-tell` skill was missing from this checkout, so Explain uses the ai-explainer chassis instead (Tharun's decision, `evidence/a9/film-plan.md`).
+- **Sources shown in the film:** checked by Claude in `evidence/a9/film-sources-check.md`; Tharun chose them.
+  - **S1, The Sims:** Kenneth D. Forbus and Will Wright, *Some notes on programming objects in The Sims*, 2001 class notes, p. 3. Paraphrased.
+  - **S2, Guild Wars 2: Heart of Thorns:** Mike Lewis, "Choosing Effective Utility-Based Considerations", *Game AI Pro 3*, ch. 13, §13.1. One short quote.
+  - **T1:** David "Rez" Graham, "An Introduction to Utility Theory", *Game AI Pro*, ch. 9, §9.5–9.6. Concept credit on the curves beat.
+  - **T2:** Kevin Dill and Dave Mark, "Improving AI Decision Modeling Through Utility Theory", GDC 2010 AI Summit. Overview page only; the talk was not watched.
+  - **T3:** Dave Mark, "Architecture Tricks: Managing Behaviors in Time, Space, and Depth" (with Luke Dicken and Dino Dini), GDC 2013 AI Summit. Overview page only.
+  - **T4:** Mike Lewis and Dave Mark, "Building a Better Centaur: AI at Massive Scale", GDC 2015 AI Summit. Tharun chose it, but it is not shown in the film; it stays in the sources check.
+- **Tools:** Remotion 4.0.486, ffmpeg 9.0.2 (Homebrew), Pillow, Python 3.
+- **Who did what (film):**
+  - **Tharun:** made the film plan's four decisions (the ai-explainer chassis, how sources are found and picked, AI-drafted narration reviewed before audio, built in this session; `evidence/a9/film-plan.md`); chose the sources; chose to look for a natural tie rather than stage one; approved the narration; uploaded the film.
+  - **Claude Code:** wrote the film plan and the sources check; wrote the capture driver and ran the captures; found the natural tie by a headless sweep; wrote the narration, the beat sheet and the composites; ran the render and every check (`_qc/`); `_qc/HUMAN-REVIEW.md` is Claude's review, not a human's.
 
 **Claude's edits and suggestions adopted in `teach/TUTORIAL.md`** (the handout asks for every adopted Claude edit to be recorded here). The tutorial's explanations are Tharun's.
 
