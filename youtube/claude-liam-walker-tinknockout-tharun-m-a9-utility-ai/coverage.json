@@ -1,0 +1,237 @@
+{
+  "schema_version": 1,
+  "game": {
+    "name": "walker-tinknockout-tharun-m",
+    "build_id": "e2c49155438b354b8f61c693e6b0c3de4af5be0e74888b00e8cdaf6b8763c26d",
+    "revision": "1561260",
+    "build_id_method": "SHA-256 of `git archive --format=tar 1561260 godot` (CAPTURE.md)",
+    "scope": "The A9 change only: Rivet's utility brain (CHANGE-BRIEF.md rules R1-R5) and the F2 debug overlay. The rest of the game was covered by the A3-A7 films."
+  },
+  "captures": {
+    "close_new": {
+      "path": "capture/close_new-4k60.mp4",
+      "sha256": "e64954f3c18fdd9fe1210b55854684af4a534edce92f77940919974b3ec86853",
+      "build_id": "e2c49155438b354b8f61c693e6b0c3de4af5be0e74888b00e8cdaf6b8763c26d",
+      "method": "scripted-input",
+      "input_log": "capture/close_new-inputs.jsonl",
+      "tick_log": "evidence/runs/capture/close_new-capture-log.txt",
+      "headless_trial_log": "evidence/runs/trial/close_new-headless-trial-log.txt"
+    },
+    "low_hp_finisher": {
+      "path": "capture/low_hp_finisher-4k60.mp4",
+      "sha256": "d39655ab4a5b804613d3cce7d5969e81818e6a39c92967caa3f30de3a9567254",
+      "build_id": "e2c49155438b354b8f61c693e6b0c3de4af5be0e74888b00e8cdaf6b8763c26d",
+      "method": "scripted-input",
+      "input_log": "capture/low_hp_finisher-inputs.jsonl",
+      "tick_log": "evidence/runs/capture/low_hp_finisher-capture-log.txt",
+      "headless_trial_log": "evidence/runs/trial/low_hp_finisher-headless-trial-log.txt"
+    },
+    "long_range_pop": {
+      "path": "capture/long_range_pop-4k60.mp4",
+      "sha256": "f374b085746fc5cefb228111531ef8a538ee1a2f32122d0d3fa00bd0a51aae48",
+      "build_id": "e2c49155438b354b8f61c693e6b0c3de4af5be0e74888b00e8cdaf6b8763c26d",
+      "method": "scripted-input",
+      "input_log": "capture/long_range_pop-inputs.jsonl",
+      "tick_log": "evidence/runs/capture/long_range_pop-capture-log.txt",
+      "headless_trial_log": "evidence/runs/trial/long_range_pop-headless-trial-log.txt"
+    },
+    "low_wind_retreat": {
+      "path": "capture/low_wind_retreat-4k60.mp4",
+      "sha256": "b800c9cfcb07b728d630527d90704fc89bf7accf8f6f96aa8936b333716e943b",
+      "build_id": "e2c49155438b354b8f61c693e6b0c3de4af5be0e74888b00e8cdaf6b8763c26d",
+      "method": "scripted-input",
+      "input_log": "capture/low_wind_retreat-inputs.jsonl",
+      "tick_log": "evidence/runs/capture/low_wind_retreat-capture-log.txt",
+      "headless_trial_log": "evidence/runs/trial/low_wind_retreat-headless-trial-log.txt"
+    },
+    "natural_tie": {
+      "path": "capture/natural_tie-4k60.mp4",
+      "sha256": "3927ac548c2be111fe07d9c82b2e610bdfb055eebbb1402c1827c465a4860f73",
+      "build_id": "e2c49155438b354b8f61c693e6b0c3de4af5be0e74888b00e8cdaf6b8763c26d",
+      "method": "scripted-input",
+      "input_log": "capture/natural_tie-inputs.jsonl",
+      "tick_log": "evidence/runs/capture/natural_tie-capture-log.txt",
+      "headless_trial_log": "evidence/runs/trial/natural_tie-headless-trial-log.txt",
+      "route_search": "evidence/runs/tie-search/SUMMARY.md"
+    }
+  },
+  "comparison_captures": {
+    "close_old": {
+      "path": "capture/close_old-4k60.mp4",
+      "sha256": "696db554912fb5d990f4d60fafcff0b84501f477c14c1fd794f71a7f58f2866c",
+      "build_id": "d4979af0f3973522fc72dffe7f476a9ead7822bf96233a3dc095c7c6b8c682d2",
+      "method": "scripted-input",
+      "input_log": "capture/close_old-inputs.jsonl",
+      "tick_log": "evidence/runs/capture/close_old-capture-log.txt",
+      "headless_trial_log": "evidence/runs/trial/close_old-headless-trial-log.txt",
+      "revision": "ce488bd",
+      "why_separate": "Old brain, a different build, so it cannot be evidence for a feature of 1561260. Shown in the film labelled OLD REVISION ce488bd; its start values were SET by the driver at frame 33 (CAPTURE.md).",
+      "observation": "Same input as close_new. Rivet BLOCK 3, IDLE 4, BLOCK 5, IDLE 6; Bolt's hit on tick 6 (frame 116) is unblocked and Rivet is HURT 7-30; the hit on tick 36 is blocked."
+    }
+  },
+  "features": [
+    {
+      "id": "f2_debug_overlay",
+      "status": "implemented",
+      "evidence": [
+        {
+          "capture": "close_new",
+          "beat_id": "B05",
+          "start_s": 0.8,
+          "action_s": 1.8333,
+          "end_s": 2.5,
+          "observation": "F2 is pressed during INTRO (frame 53). The overlay panel appears on frame 110, the first FIGHT tick, with all seven scores, the choice and pop_cd; it draws nothing until the brain has scores.",
+          "riff": "The overlay only reads the brain's telemetry; the debug view and the decision are separate."
+        }
+      ]
+    },
+    {
+      "id": "r2_block_held",
+      "status": "implemented",
+      "evidence": [
+        {
+          "capture": "close_new",
+          "beat_id": "B05",
+          "start_s": 1.75,
+          "action_s": 1.8833,
+          "end_s": 2.25,
+          "observation": "Bolt's J reaches the game on tick 2; Rivet's choice is block 0.90 from tick 3 (frame 113) to 18; the hit on tick 6 (frame 116) is blocked.",
+          "riff": "Threat times facing: the block score is 0.9 only while an attack is live and he already faces it."
+        },
+        {
+          "capture": "close_new",
+          "beat_id": "B05",
+          "start_s": 2.25,
+          "action_s": 2.3833,
+          "end_s": 2.75,
+          "observation": "Second J on tick 32; block 0.90 on 33-48; the hit on tick 36 (frame 146) is blocked.",
+          "riff": "The same input gives the same block: no alternating skip."
+        }
+      ]
+    },
+    {
+      "id": "r4_advance_and_strike",
+      "status": "implemented",
+      "evidence": [
+        {
+          "capture": "close_new",
+          "beat_id": "B06",
+          "start_s": 2.5,
+          "action_s": 2.6667,
+          "end_s": 3.0,
+          "observation": "After the blocks, jab 0.70 on tick 50 (frame 160); idle between attacks while the 0.75 s attack cooldown runs.",
+          "riff": "Idle is a real outcome: when the best score is under 0.1 he stands still."
+        },
+        {
+          "capture": "long_range_pop",
+          "beat_id": "B08",
+          "start_s": 4.5,
+          "action_s": 5.0667,
+          "end_s": 5.5,
+          "observation": "advance 0.50 on ticks 1-193 closes the gap from 368 to 64 px; jab on tick 194 (frame 304).",
+          "riff": "Advance is worth 0.5 out of reach; in reach, the jab's 0.7 takes over."
+        }
+      ]
+    },
+    {
+      "id": "r1_low_wind_retreat",
+      "status": "implemented",
+      "evidence": [
+        {
+          "capture": "low_wind_retreat",
+          "beat_id": "B07",
+          "start_s": 1.5,
+          "action_s": 1.8333,
+          "end_s": 2.85,
+          "observation": "Wind 20, Bolt 60 px away at 100 hp: retreat 0.95 on ticks 0-59 until the gap is 170.",
+          "riff": "Low wind sets a commitment flag; retreat holds until the gap is safe."
+        },
+        {
+          "capture": "low_wind_retreat",
+          "beat_id": "B07",
+          "start_s": 8.6,
+          "action_s": 8.8667,
+          "end_s": 9.3,
+          "observation": "After rewinding to 97 and attacking (jabs 241, 286, cutlass 331, jabs 376, 421), wind is 23.7 on tick 422 (frame 532) and retreat starts again.",
+          "riff": "The whole R1 cycle repeats in one take without any input."
+        }
+      ]
+    },
+    {
+      "id": "r1_rewind",
+      "status": "implemented",
+      "evidence": [
+        {
+          "capture": "low_wind_retreat",
+          "beat_id": "B07",
+          "start_s": 2.7,
+          "action_s": 2.8333,
+          "end_s": 4.9,
+          "observation": "At gap 170, rewind 0.95 on ticks 60-181 (frames 170-291); wind 17 to 97, at or above 90 from tick 180; advance from tick 182. Rivet shows the A5 blue rewind tint.",
+          "riff": "Retreat and rewind share the flag; it clears only at 90 wind, so he doesn't dither at the 25 line."
+        }
+      ]
+    },
+    {
+      "id": "r1_finisher",
+      "status": "implemented",
+      "evidence": [
+        {
+          "capture": "low_hp_finisher",
+          "beat_id": "B09",
+          "start_s": 2.2,
+          "action_s": 2.4167,
+          "end_s": 2.6,
+          "observation": "Wind 20 (retreating set) but Bolt at 5 hp within 64 px: idle with every score 0.00 on ticks 0-34 while the attack cooldown runs, then jab 0.97 on tick 35 (frame 145); hit on 39, KO on 40 (frame 150).",
+          "riff": "The finisher term zeroes retreat and lifts the jab to 0.97, above retreat's 0.95."
+        }
+      ]
+    },
+    {
+      "id": "r3_pop",
+      "status": "implemented",
+      "evidence": [
+        {
+          "capture": "long_range_pop",
+          "beat_id": "B08",
+          "start_s": 1.5,
+          "action_s": 1.8333,
+          "end_s": 2.9,
+          "observation": "Gap 368, wind 100, pop_cd 0: pop 0.90 (advance 0.50) on tick 0 (frame 110); pop_cd set to 2.8; the cork reaches Bolt on tick 58 (frame 168), hp 100 to 90.",
+          "riff": "Pop and advance both score; the higher one wins."
+        }
+      ]
+    },
+    {
+      "id": "r3_pop_cooldown",
+      "status": "implemented",
+      "evidence": [
+        {
+          "capture": "long_range_pop",
+          "beat_id": "B08",
+          "start_s": 2.2,
+          "action_s": 2.3333,
+          "end_s": 3.6,
+          "observation": "Ticks 27-101: Rivet is walking and free, faces Bolt, gap above 230, wind above 50, yet pop scores 0.00 while the overlay's pop_cd counts down from 2.8 (2.300 at tick 30, 1.300 at tick 90). pop_cd reaches 0.000 on tick 168, when the gap is 109.5, so there is no second pop in this take.",
+          "riff": "The cooldown is one factor in the product: at zero it zeroes the pop. The 168-tick cadence of a second pop is shown only by the headless R3 test."
+        }
+      ]
+    },
+    {
+      "id": "r5_seeded_tie_break",
+      "status": "implemented",
+      "evidence": [
+        {
+          "capture": "natural_tie",
+          "beat_id": "B13",
+          "start_s": 14.4,
+          "action_s": 14.6833,
+          "end_s": 15.1,
+          "observation": "low_wind_retreat with Bolt holding A on FIGHT ticks 423-462 and D on 614-653 (key events only). On tick 771 (frame 881) Rivet is on a cutlass slot at wind 43.7: jab 0.60, cutlass 0.59, within TIE 0.02. The seeded RNG picks jab; the overlay reads 'choice: JAB', '~cutlass 0.59', 'ties 1'. The windowed capture's F and HIT lines equal the headless trial's.",
+          "riff": "Ties are rare in play; finding one took a search over Bolt's key holds. Same seed, same pick."
+        }
+      ],
+      "note": "The first five takes had no tie (ties 0 on every tick); this route was found by a headless sweep of Bolt key holds (evidence/runs/tie-search/SUMMARY.md)."
+    }
+  ]
+}

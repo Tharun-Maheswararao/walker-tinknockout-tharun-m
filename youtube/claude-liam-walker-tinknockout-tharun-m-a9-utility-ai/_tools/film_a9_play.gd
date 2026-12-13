@@ -5,6 +5,7 @@ extends SceneTree
 ##   godot --path <copy>/godot --resolution 3840x2160 --disable-vsync --always-on-top \
 ##         --write-movie <dir>/frame.png --fixed-fps 60 --script res://film_a9_play.gd \
 ##         -- --scenario=<name> --film_case=<name> --film_ticks=<n> [--film_j=2,32] [--film_f2]
+##            [--film_hold=D:0:80,J:120:121]   (Bolt key KEY held from FIGHT tick a to b)
 ## The same command with --headless (and no --write-movie) is the trial run.
 ##
 ## What it does:
@@ -16,7 +17,9 @@ extends SceneTree
 ##     SETUP (the same values and moment as the A9 tests' fresh(), a9_harness.gd);
 ##   - presses Enter (confirm) through the title, and F2 (debug_ai) during INTRO when
 ##     --film_f2 is given, both as key events through Input.parse_input_event;
-##   - drives Bolt only with key events (J taps at the FIGHT ticks in --film_j);
+##   - drives Bolt only with key events (J taps at the FIGHT ticks in --film_j; key holds
+##     in --film_hold, each KEY:a:b pressed so it reaches the game on tick a and
+##     released so the game no longer sees it on tick b; KEY is one of Bolt's keys);
 ##   - logs one line per FIGHT tick after both fighters stepped, plus every hit;
 ##   - checks the case's expected result and quits 1 if it is not there.
 ## FIGHT tick f = the (f+1)-th physics tick that began in FIGHT (unpaused), so it is
@@ -62,7 +65,7 @@ class Post extends Node:
 				s += "%s=%.2f " % [a, sc[a]]
 		var ov = game.get("ai_overlay")
 		var row := {"f": f, "rstate": r.state, "rwind": r.wind, "bhp": b.hp, "gap": absf(r.position.x - b.position.x),
-			"intent": it.duplicate(), "choice": ch, "round": game.round_state}
+			"intent": it.duplicate(), "choice": ch, "round": game.round_state, "ties": int(br.get("ties_broken")) if br.get("ties_broken") != null else 0}
 		rows.append(row)
 		print("F %d frame %d round %d rivet %s t %.3f x %.1f wind %.1f hp %.0f facing %d | bolt %s t %.3f x %.1f hp %.1f | gap %.1f | intent move %d jab %s cut %s pop %s block %s rewind %s | choice %s | pop_cd %s retreating %s ties %s | overlay %s | %s" % [
 			f, Engine.get_process_frames(), game.round_state, Fighter.S.keys()[r.state], r.state_t, r.position.x, r.wind, r.hp, r.facing,
@@ -115,6 +118,18 @@ func run() -> void:
 			if not post.schedule.has(pair[0]):
 				post.schedule[pair[0]] = []
 			post.schedule[pair[0]].append([KEY_J, pair[1]])
+	const HOLD_KEYS := {"A": KEY_A, "D": KEY_D, "J": KEY_J, "K": KEY_K, "L": KEY_L, "I": KEY_I, "S": KEY_S}
+	for spec in String(args.get("film_hold", "")).split(",", false):
+		var p := spec.split(":")
+		if p.size() != 3 or not HOLD_KEYS.has(p[0]) or int(p[2]) <= int(p[1]):
+			print("FILM FAIL: bad --film_hold entry %s" % spec)
+			quit(1)
+			return
+		for pair in [[int(p[1]), true], [int(p[2]), false]]:
+			if not post.schedule.has(pair[0]):
+				post.schedule[pair[0]] = []
+			post.schedule[pair[0]].append([HOLD_KEYS[p[0]], pair[1]])
+		print("INPUT hold %s on FIGHT ticks %s..%d" % [p[0], p[1], int(p[2]) - 1])
 	for i in 30:                                       # hold the title on screen
 		await physics_frame
 	print("INPUT Enter (confirm) at frame %d" % Engine.get_process_frames())
@@ -176,6 +191,10 @@ func check(c: String) -> bool:
 			var p := first(func(r): return r.intent.pop)
 			print("  first pop intent F %d (choice %s)" % [p, rows[0].choice])
 			return p == 0
+		"natural_tie":
+			var t := first(func(r): return r.ties > 0)
+			print("  first tie F %d" % t)
+			return t >= 0
 		"low_hp_finisher":
 			var j := first(func(r): return r.intent.jab)
 			print("  first jab intent F %d; bolt hp at end %.1f; round %d" % [j, bolt_hp_end, main.round_state])

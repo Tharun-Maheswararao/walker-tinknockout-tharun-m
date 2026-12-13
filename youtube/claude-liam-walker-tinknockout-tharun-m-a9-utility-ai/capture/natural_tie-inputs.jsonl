@@ -1,0 +1,8 @@
+{"revision": "1561260", "frame": 31, "key": "Enter", "pressed": true, "via": "Input.parse_input_event"}
+{"revision": "1561260", "frame": 32, "key": "Enter", "pressed": false, "via": "Input.parse_input_event"}
+{"revision": "1561260", "frame": 53, "key": "F2", "pressed": true, "via": "Input.parse_input_event"}
+{"revision": "1561260", "frame": 54, "key": "F2", "pressed": false, "via": "Input.parse_input_event"}
+{"revision": "1561260", "fight_tick": 423, "frame": 533, "key": "A", "pressed": true, "via": "Input.parse_input_event", "note": "parsed at the end of tick 422, reaches the game on tick 423; Bolt walks left, away from Rivet, while Rivet retreats"}
+{"revision": "1561260", "fight_tick": 463, "frame": 573, "key": "A", "pressed": false, "via": "Input.parse_input_event", "note": "held on ticks 423-462 (40 ticks)"}
+{"revision": "1561260", "fight_tick": 614, "frame": 724, "key": "D", "pressed": true, "via": "Input.parse_input_event", "note": "parsed at the end of tick 613, reaches the game on tick 614; Bolt walks right, toward Rivet, while Rivet advances"}
+{"revision": "1561260", "fight_tick": 654, "frame": 764, "key": "D", "pressed": false, "via": "Input.parse_input_event", "note": "held on ticks 614-653 (40 ticks)"}

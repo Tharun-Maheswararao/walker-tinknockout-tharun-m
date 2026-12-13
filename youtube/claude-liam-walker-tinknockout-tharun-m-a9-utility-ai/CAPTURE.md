@@ -23,16 +23,19 @@ All captures were made by Claude on 2026-12-12. Each one is **SCRIPTED INPUT**, 
 - **Input**, all as key events through `Input.parse_input_event`:
   - Enter on the title (frame 31);
   - F2 during INTRO (frame 53), on `1561260` only, since the old revision has no `debug_ai`;
-  - Bolt's J taps at FIGHT ticks 2 and 32, in the two close-range takes only. The other three takes have no Bolt input at all.
+  - Bolt's J taps at FIGHT ticks 2 and 32, in the two close-range takes only. Three other takes have no Bolt input at all.
+  - In `natural_tie` only, two Bolt key holds (`--film_hold`, added to the driver for this take): A (walk left) on FIGHT ticks 423–462, then D (walk right) on 614–653.
   - Per-take logs: `capture/<take>-inputs.jsonl`.
 - **The overlay** appears on the first FIGHT tick, not at the F2 press, because it draws nothing until the brain has scores.
-- **Checks:** each take checks its expected result and would have quit 1 without it. All five printed `PASS`.
+- **Checks:** each take checks its expected result and would have quit 1 without it. All six printed `PASS`.
 - **Logs:** one line per FIGHT tick, written after both fighters stepped, plus every hit (`evidence/runs/capture/<take>-capture-log.txt`).
 - **Headless trials:** each take was first run with `--headless` (`evidence/runs/trial/`). Every `F` and `HIT` line of each trial is **identical** to the windowed capture, frame numbers included.
 
+**Captured later the same day:** `natural_tie`, after Tharun chose to look for a natural tie. The driver's new `--film_hold` option is the only change to it. With no holds it reproduces the committed `close_new` trial exactly (`evidence/runs/tie-search/SUMMARY.md`), and the first five takes were not re-captured.
+
 FIGHT tick 0 is movie frame 110 in every take, so **frame = 110 + FIGHT tick**.
 
-## The five takes
+## The takes
 
 | Take | File | Frames | SHA-256 | Revision | Logged result (FIGHT ticks) |
 |---|---|---|---|---|---|
@@ -41,6 +44,7 @@ FIGHT tick 0 is movie frame 110 in every take, so **frame = 110 + FIGHT tick**.
 | low_hp_finisher | `capture/low_hp_finisher-4k60.mp4` | 271 | `d39655ab4a5b804613d3cce7d5969e81818e6a39c92967caa3f30de3a9567254` | 1561260 | Choice `idle` with every score 0.00 on 0–34. Wind is 20, so `retreating` is set, but no retreat happens: Bolt is at 5 hp within 64 px, and the attack cooldown (shown as `atk`) is still running. Jab 0.97 on 35, hit on 39, Bolt hp 0, KO on 40. The take holds the KO for 2 s. |
 | long_range_pop | `capture/long_range_pop-4k60.mp4` | 411 | `f374b085746fc5cefb228111531ef8a538ee1a2f32122d0d3fa00bd0a51aae48` | 1561260 | Choice `pop` (0.90, with advance at 0.50) on tick 0, and pop_cd goes to 2.8. The cork reaches Bolt on 58 (hp 100 → 90). `advance` on 1–193: Rivet walks in, so when pop_cd reaches 0.000 on 168 the gap is 109.5 px. There is no second pop, because R3 needs a gap above 230; the 168-tick cadence is shown only by the headless R3 test. Then jabs on 194, 239 and 284. |
 | low_wind_retreat | `capture/low_wind_retreat-4k60.mp4` | 591 | `b800c9cfcb07b728d630527d90704fc89bf7accf8f6f96aa8936b333716e943b` | 1561260 | `retreat` (0.95) on 0–59, until the gap is 170. `rewind` (0.95) on 60–181, with wind 17 → 97 (above 90 from tick 180). `advance` from 182, then jabs on 241 and 286, a cutlass on 331, and jabs on 376 and 421. On 422 the wind is 23.7, so `retreat` starts again. The whole R1 cycle is in one take. |
+| natural_tie (low_wind_retreat with two Bolt holds) | `capture/natural_tie-4k60.mp4` | 911 (0–910), 15.18 s | `3927ac548c2be111fe07d9c82b2e610bdfb055eebbb1402c1827c465a4860f73` | 1561260 | The first cycle is the same as low_wind_retreat until Bolt's A hold from 423. On tick 771 (frame 881) Rivet is on a cutlass slot at wind 43.7: jab 0.60, cutlass 0.59, a tie within 0.02. The seeded RNG picks jab, and `ties` goes 0 → 1. It is the only tie in the take. Found by a headless search (`evidence/runs/tie-search/SUMMARY.md`). |
 
 ## Observed in the frames (contact sheets in `_qc/capture/`)
 
@@ -50,6 +54,7 @@ FIGHT tick 0 is movie frame 110 in every take, so **frame = 110 + FIGHT tick**.
   - `low_hp_finisher` frame 145: JAB 0.97.
 - **The scores are gated:** on most ticks only the chosen action has a non-zero bar (and pop/advance at the long-range start). The narration must not suggest that all seven actions compete with live scores on every tick.
 - **The overlay over the banner:** for about the first 0.5 s of FIGHT, the round's "FIGHT!" banner shows through the overlay's panel. Rivet's state label ("block", "rewinding") sits just under the panel's lower edge. In the KO frames, "K.O." shows through the panel. This is how the game at `1561260` draws them; it is not an artefact of the capture.
+- **The tie** (`natural_tie` frame 881): the overlay reads "choice: JAB", jab 0.60, "~cutlass" 0.59 and "ties 1". The overlay marks the tied runner-up with `~`. Frame 880 is idle, with every score at 0.00. Contact sheet frames, in order: 110, 533, 572, 616, 724, 763, 840, 880, 881, 884, 895, 910.
 - **Rewinding:** while rewinding, Rivet takes the A5 rewind tint (blue), which is the game's own effect.
 - **Audio:** each MP4 carries the game's own sound (Movie Maker's WAV). Whether to keep it quietly under the narration is decided at assembly and recorded in the shot list.
 

@@ -1,0 +1,154 @@
+{
+  "metadata": {
+    "title": "Tin Knockout, Utility AI",
+    "slug": "claude-liam-walker-tinknockout-tharun-m-a9-utility-ai",
+    "mode": "walker",
+    "engine": "kokoro",
+    "voice": "am_onyx",
+    "presenter": "Liam (in for Bear)",
+    "channel": "@NikBearBrown",
+    "aspect_ratio": "16:9",
+    "captions": false,
+    "game": {
+      "name": "walker-tinknockout-tharun-m",
+      "revision": "1561260",
+      "engine_version": "4.7.2.stable.official.ed1daf0bf"
+    },
+    "narration_author": "Claude (AI-written v1, 2026-12-12); approved by Tharun as is, no edits",
+    "note": "Narration approved 2026-12-12. Shots, durations and audio are still to be added."
+  },
+  "beats": [
+    {
+      "beat_id": "B00",
+      "act": "ASK",
+      "narration_text": "Hola, this is Liam, in for Bear. Today, assignment nine of Tin Knockout, Tharun Maheswararao's game about tin wind-up toys boxing in an empty goldfish bowl. The assignment: teach one game AI technique. Tharun picked utility AI, as the brain of Rivet, the computer's fighter. The prompt on screen is an illustrative reconstruction, not a saved transcript.",
+      "status": "narration approved; shots not built"
+    },
+    {
+      "beat_id": "B01",
+      "act": "BLUF",
+      "narration_text": "Here's what got built. Rivet used to run a chain of if and else. Now, on every physics tick, he gives seven actions a score between zero and one, and does the best one. F2 shows those scores live. Three exercises teach the idea. And all that thinking costs about five thousandths of a millisecond a frame.",
+      "status": "narration approved; shots not built"
+    },
+    {
+      "beat_id": "B02",
+      "act": "WHY",
+      "narration_text": "Start with the problem. The old Rivet was a priority chain: the first true condition wins, in a fixed order. Low on wind? Retreat. Always. Even when Bolt is one jab from a knockout. Kevin Dill and Dave Mark made this case at GDC in twenty ten: hard if-then switches make harsh behaviour. Utility AI swaps the fixed order for numbers. Every action gets a score, and the conditions push on the scores instead of on each other. Shipped games do this. In Forbus and Wright's notes on The Sims, objects advertise which needs they meet, and a Sim picks what best raises its happiness. And Mike Lewis writes that Guild Wars 2, Heart of Thorns, modelled its creatures' decisions on Dave Mark's Infinite Axis Utility System.",
+      "status": "narration approved; shots not built"
+    },
+    {
+      "beat_id": "B03",
+      "act": "HOW",
+      "narration_text": "Three moving parts. One: considerations. A consideration turns one raw number, like wind, gap, or the foe's health, into a value between zero and one. The shape that does it is a response curve. Linear rises, inverse falls, and both are clamped, so a wind of a hundred and fifty can't score above one. Two: scores. Rivet multiplies considerations into one score per action. Multiplying means any zero vetoes the action: no wind, no jab. Three: the pick. The highest score wins. If others are within point oh two of the best, a random number generator, seeded with forty-two forty-two, breaks the tie, so the same fight replays the same way. And if nothing clears point one, he stands still. One honest note about Rivet himself: most of his considerations are switches, zero or one. Only two are slopes. That's why, on the overlay, usually just one bar is lit.",
+      "status": "narration approved; shots not built"
+    },
+    {
+      "beat_id": "B04",
+      "act": "WHO",
+      "narration_text": "Who is this for? A Godot programmer who has built a fighter's state machine and knows GDScript and fixed timesteps, but has never turned game numbers into scores. Tharun wrote three objectives, on screen in his words. Normalize considerations. Select with trade-offs, cooldowns and a seeded tie-break. And show the scores without touching the game. Each one maps to one exercise, and each exercise has its own check.",
+      "status": "narration approved; shots not built"
+    },
+    {
+      "beat_id": "B05",
+      "act": "close_startup_threat, new brain: overlay and block",
+      "narration_text": "Show time. Every take here is scripted input. Bolt is pressed through Godot's real input path, Rivet runs his own brain, and nothing is set by hand mid-fight. First, close startup threat. F2 goes down during the intro, and the panel fills on the first fight tick, because it draws nothing until the brain has scores. Bolt jabs. On the next tick, block jumps to point nine. Block is threat times facing: an attack has just started within ninety pixels, and he's already facing it. The hit lands on tick six. Blocked. He holds the block through the jab's active window, a revision Tharun made on December eleventh after the old brain let a cutlass through. Second jab, same answer.",
+      "status": "narration approved; shots not built"
+    },
+    {
+      "beat_id": "B06",
+      "act": "close_startup_threat, new brain: the attack rhythm",
+      "narration_text": "After the blocks, look at the bars. Between them, every one reads zero, and he idles: his opening attack cooldown is still running, and with nothing above point one, standing still is the choice. Then, tick fifty, a jab at point seven. Jab, jab, cutlass. Every third attack slot lifts the cutlass, as long as he has the wind to spare for it.",
+      "status": "narration approved; shots not built"
+    },
+    {
+      "beat_id": "B07",
+      "act": "low_wind_retreat",
+      "narration_text": "Low wind retreat. Wind twenty, Bolt sixty pixels away at full health. Retreat, at point nine five. Below twenty-five wind, Rivet sets a flag called retreating, and he keeps it until he's back up to ninety. At a hundred and seventy pixels, retreat drops out and rewind takes over, also at point nine five. He winds his key, and the blue is the rewind tint from assignment five. Wind climbs from seventeen to ninety-seven. Then he walks in: two jabs, a cutlass, two more jabs. On tick four twenty-two, his wind is twenty-three point seven, and he backs off again. Nobody pressed a key in this take. Why the flag? Without it, a score sitting right on an edge can flip every tick. You'll meet that in the challenge.",
+      "status": "narration approved; shots not built"
+    },
+    {
+      "beat_id": "B08",
+      "act": "long_range_pop",
+      "narration_text": "Long range pop. Wall to wall, full wind, pop ready. Tick zero: pop at point nine, and advance at point five. Two actions live at once, and the higher one wins. The cork lands on tick fifty-eight, and Bolt drops to ninety. Now watch pop cooldown on the panel. For about seventy-five ticks, Rivet is far enough, wound enough, facing Bolt and free to act, and pop still reads zero. The cooldown is one factor in the product, and while it runs, that factor is zero. By the time it reaches zero, he has walked in to a hundred and nine pixels, too close for a pop. So this take has no second pop. The two point eight second rhythm is checked headless.",
+      "status": "narration approved; shots not built"
+    },
+    {
+      "beat_id": "B09",
+      "act": "low_hp_finisher",
+      "narration_text": "Low HP finisher: the trade-off the old brain couldn't make. Wind twenty, so the retreating flag is on. But Bolt is at five health, inside sixty-four pixels, and one jab does seven. The finisher term zeroes retreat. For thirty-five ticks every bar reads zero: that's his opening attack cooldown. Then, jab at point nine seven, just above retreat's best of point nine five. The hit lands on tick thirty-nine. Knockout on forty.",
+      "status": "narration approved; shots not built"
+    },
+    {
+      "beat_id": "B10",
+      "act": "the old brain against the new",
+      "narration_text": "Same input, old brain, from revision c-e-four-eight-eight-b-d, the last commit before the swap. One label to read: this old revision has no scenario flag, so the capture driver set the same five starting values during the intro. Watch Rivet's guard. The old chain flips block every tick of the startup: block, idle, block, idle. Bolt's first jab lands, unblocked, and Rivet is hurt for twenty-four ticks. The second jab is blocked. On the right, the new brain blocks both. That flicker was pinned in a test before the brain was swapped, and re-pinned after. So the change shows up as a difference in a test, not just as a feeling.",
+      "status": "narration approved; shots not built"
+    },
+    {
+      "beat_id": "B11",
+      "act": "key lines 1: curves and the finisher",
+      "narration_text": "The curves are four lines. Linear: subtract the low end, divide by the range, clamp between zero and one. Inverse is one minus that. Now line seventy-seven, the finisher: foe at seven health or less, times close, times has wind. Three factors, and any zero vetoes it. That is the term you just watched zero out retreat.",
+      "status": "narration approved; shots not built"
+    },
+    {
+      "beat_id": "B12",
+      "act": "key lines 2: the trade-off in two numbers",
+      "narration_text": "Line eighty-six: retreat is point nine five, times low wind, times one minus finisher. Line one-oh-two: the jab takes the larger of its normal value and point nine seven times finisher. Those two numbers, point nine five and point nine seven, are the whole trade-off. Line ninety-one: block is point nine, times threat, times facing. That's the gate you saw open on tick three.",
+      "status": "narration approved; shots not built"
+    },
+    {
+      "beat_id": "B13",
+      "act": "key lines 3: the pick",
+      "narration_text": "And the pick. Find the best score. Under point one? Idle. Otherwise, collect every action within point oh two of the best. If there's more than one, the brain's own generator, seeded forty-two forty-two, chooses. Ties are rare in a real fight. The first five takes had none, so we went looking for one, with keys only. In this take, Bolt walks away while Rivet retreats, and walks back in while he advances: two holds, forty ticks each. That leaves Rivet at forty-three point seven wind on a cutlass slot. Jab, point six oh. Cutlass, point five nine. A tie. The generator picks the jab, and ties broken goes to one. Same seed, same pick: the 4K capture and the headless run agree on every tick.",
+      "status": "narration approved; shots not built"
+    },
+    {
+      "beat_id": "B14",
+      "act": "the starter",
+      "narration_text": "Your turn to try, in the teaching projects. There are two standalone Godot projects, a starter and a solution, with the same checks in both. Exercise one is five consideration functions: retreat need, finisher value, block threat, pop value and advance value. In the starter, each one returns zero. Run the check on the starter.",
+      "status": "narration approved; shots not built"
+    },
+    {
+      "beat_id": "B15",
+      "act": "the check fails, and says why",
+      "narration_text": "Seven checks, six failed. The range check passes, because zero is inside zero to one. Every other line says what it expected, what it got, and where to look. Retreat at wind ten should beat retreat at wind ninety. It got zero against zero, and it points you to score retreat need.",
+      "status": "narration approved; shots not built"
+    },
+    {
+      "beat_id": "B16",
+      "act": "the fix",
+      "narration_text": "The fix, from the solution. Retreat need is an inverse curve on wind, from zero to fifty. The finisher multiplies two inverse curves, the foe's health and the gap, and returns zero with no wind left. Block threat is zero unless an attack is starting. Pop multiplies two linear curves, gap and wind. Advance rises with the gap. Two helper curves, both clamped.",
+      "status": "narration approved; shots not built"
+    },
+    {
+      "beat_id": "B17",
+      "act": "pass, then the challenge",
+      "narration_text": "The same command on the solution: seven checks, zero failed. Now the challenge. The teaching agent has no retreating flag. So in the low wind retreat scene, it flips between advance, retreat and rewind around wind thirty-six: three hundred and ninety-nine action changes in nine hundred ticks. Your target: under forty, without breaking exercise two. In Claude's follow-through run, a small bonus for the action it was already doing brought it down to thirty-seven. But even then it never wound back up past fifty. A bonus damps the flicker; a commitment fixes the cause. Try both.",
+      "status": "narration approved; shots not built"
+    },
+    {
+      "beat_id": "B18",
+      "act": "what the checks prove, and who did what",
+      "narration_text": "What do the checks prove? That each rule fires on the tick after its condition, through the real game loop. That the same seed replays the same fight. And that the teaching checks fail on the starter for the right reason, and pass on the solution. What they don't prove is that anyone learns from it. Exercise one checks direction, not size, so a weak curve that points the right way still passes. And there was no tryout. Tharun chose the honest fallback, so every claim about teaching is a prediction. The next step is one real learner, working through exercise one while someone watches. Who did what: Tharun chose the technique, and wrote the brief, the objectives, the exercise designs, the tutorial, the debugging guide and the report. He also did every in-play check, including the editor run that turned up eleven warnings. Claude wrote the brain, the overlay, the tests and the teaching code, captured the footage, and wrote this narration. The revision you've been watching is one-five-six-one-two-six-zero.",
+      "status": "narration approved; shots not built"
+    },
+    {
+      "beat_id": "B19",
+      "act": "VERDICT",
+      "narration_text": "Verdict. Seen working on screen: the block, the retreat and rewind cycle, the pop and its cooldown, the finisher, a seeded tie-break, and the overlay. Working, but only shown headless: the timing of a second pop. Measured: about five thousandths of a millisecond per think, on the headless editor build, with one agent. Not tested: whether it teaches. And one known limit, kept on purpose: the teaching solution dithers, because that's the challenge.",
+      "status": "narration approved; shots not built"
+    },
+    {
+      "beat_id": "B20",
+      "act": "YOUR TURN",
+      "narration_text": "Your turn. Here's a prompt worth trying on the starter project. Ask for a commitment flag instead of a bonus, then run the challenge check yourself, and see which one actually stops the flicker. Liam, in for Bear. Thanks for watching.",
+      "status": "narration approved; shots not built"
+    },
+    {
+      "beat_id": "B21",
+      "act": "OUTRO",
+      "narration_text": "Tin Knockout, Utility AI. At Nik Bear Brown.",
+      "status": "narration approved; shots not built"
+    }
+  ]
+}
