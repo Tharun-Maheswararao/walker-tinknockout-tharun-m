@@ -2,153 +2,1764 @@
   "metadata": {
     "title": "Tin Knockout, Utility AI",
     "slug": "claude-liam-walker-tinknockout-tharun-m-a9-utility-ai",
-    "mode": "walker",
+    "topic": "WALKER · GAME AI · ASSIGNMENT 9",
+    "kind": "godot-walkthrough",
+    "playlist": "Walker",
+    "brand": "claude-liam",
+    "audience": "CSYE 7270 reviewers and Walker users",
+    "register": "Teardown",
     "engine": "kokoro",
     "voice": "am_onyx",
-    "presenter": "Liam (in for Bear)",
-    "channel": "@NikBearBrown",
+    "voice_kokoro": "am_onyx",
+    "palette": "claude",
+    "style_preset": "claude",
     "aspect_ratio": "16:9",
     "captions": false,
+    "channel_title": "@NikBearBrown",
+    "channel": "@NikBearBrown",
+    "presenter": "Liam (in for Bear)",
+    "persona": "Liam (in for Bear)",
+    "episode_id": "walker-tinknockout-tharun-m-a9",
+    "mode": "walker",
     "game": {
       "name": "walker-tinknockout-tharun-m",
       "revision": "1561260",
-      "engine_version": "4.7.2.stable.official.ed1daf0bf"
+      "godot_path": "godot",
+      "engine_version": "4.7.2.stable.official.ed1daf0bf",
+      "renderer": "Forward+ (Vulkan/MoltenVK)",
+      "old_revision_shown": "ce488bd"
     },
+    "student": "Tharun Maheswararao",
+    "course": "CSYE 7270 Fall 2026 · Assignment 9",
     "narration_author": "Claude (AI-written v1, 2026-12-12); approved by Tharun as is, no edits",
-    "note": "Narration approved 2026-12-12. Shots, durations and audio are still to be added."
+    "note": "Walker-mode godot-waikthrough film of the A9 utility AI. Game and teaching code shown: 1561260. Six Movie Maker captures with scripted input (Input.parse_input_event only) made for this film on git-archive copies; close_old is the old revision ce488bd, with start values set by the driver at frame 33 (labelled). B00 is an illustrative reconstruction; code views are labelled source views.",
+    "build": {
+      "at": "2026-12-12T21:36:06",
+      "cut": "master",
+      "filled": 22,
+      "of": 22,
+      "slates": [],
+      "skin_warnings": []
+    }
   },
   "beats": [
     {
       "beat_id": "B00",
       "act": "ASK",
+      "role_note": "COLD OPEN / walker B00 — ClaudeComposerAsk. Illustrative reconstruction, not a transcript.",
       "narration_text": "Hola, this is Liam, in for Bear. Today, assignment nine of Tin Knockout, Tharun Maheswararao's game about tin wind-up toys boxing in an empty goldfish bowl. The assignment: teach one game AI technique. Tharun picked utility AI, as the brain of Rivet, the computer's fighter. The prompt on screen is an illustrative reconstruction, not a saved transcript.",
-      "status": "narration approved; shots not built"
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "remotion",
+        "motion": "type-on",
+        "show": [
+          {
+            "at": "0.10",
+            "event": "composer types the reconstructed Walker ask; output lines land"
+          }
+        ],
+        "remotion": {
+          "pattern": "ClaudeComposerAsk",
+          "props": {
+            "greeting": "Hola, Liam",
+            "topic": "WALKER · GAME AI · ASSIGNMENT 9",
+            "segment": "walker-tinknockout-tharun-m",
+            "command": "Please use Walker to convert my game design document about tin wind-up toys boxing in an empty goldfish bowl into a utility AI for Rivet, the computer's fighter, with a debug view and three exercises that teach it.",
+            "runningText": "reading the brief…",
+            "output": [
+              "■ walker-tinknockout-tharun-m  ·  Godot 4.7.2  ·  Forward+  ·  1561260",
+              "  rivet_brain.gd   7 actions scored in [0, 1]  ·  one think per physics tick",
+              "  F2               read-only overlay: scores, choice, pop_cd, ties",
+              "  teach/           starter + solution  ·  3 exercises, 3 checks",
+              "  RECONSTRUCTED PROMPT — illustrative, not a transcript"
+            ],
+            "durationSeconds": 19.84
+          },
+          "rendered": {
+            "out": "media/B00.mp4",
+            "at": "2026-12-13T01:27:56.530832+00:00"
+          }
+        }
+      },
+      "estimated_duration_s": 20,
+      "engine": "kokoro",
+      "voice": "am_onyx",
+      "actual_duration_s": 19.84,
+      "audio_file": "mp3/beat-B00.mp3",
+      "render_duration_s": 19.866666666666667,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B00.mp4",
+        "filled_by": "remotion:ClaudeComposerAsk",
+        "at": "2026-12-12T21:36:06"
+      }
     },
     {
       "beat_id": "B01",
       "act": "BLUF",
+      "role_note": "walker B01 — what was built. The correction is the idea the body dismantles: Rivet's brain is not a ranked list of rules, it is scores.",
       "narration_text": "Here's what got built. Rivet used to run a chain of if and else. Now, on every physics tick, he gives seven actions a score between zero and one, and does the best one. F2 shows those scores live. Three exercises teach the idea. And all that thinking costs about five thousandths of a millisecond a frame.",
-      "status": "narration approved; shots not built"
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "remotion",
+        "motion": "hold",
+        "show": [
+          {
+            "at": "0.10",
+            "event": "writer types the overview; \"rules\" is struck and corrected to \"scores\""
+          }
+        ],
+        "remotion": {
+          "pattern": "BrutalistHesitantWriter",
+          "props": {
+            "text": "Rivet's new brain:\nseven actions,\na ranked list of rules.",
+            "triggerWords": "rules",
+            "replacementWords": "scores",
+            "charMs": 10,
+            "mistakeRate": 2,
+            "hesitateBetween": 4,
+            "seed": "claude-liam-walker-tinknockout-tharun-m-a9-utility-ai",
+            "face": "serif",
+            "fontSize": 150,
+            "lineSpacing": 2.35,
+            "align": "left",
+            "ink": "#2b2118",
+            "durationSeconds": 17.33
+          },
+          "rendered": {
+            "out": "media/B01.mp4",
+            "at": "2026-12-13T02:29:05.048973+00:00"
+          }
+        }
+      },
+      "estimated_duration_s": 24,
+      "engine": "kokoro",
+      "voice": "am_onyx",
+      "lead_silence_s": 0.8,
+      "actual_duration_s": 17.33,
+      "audio_file": "mp3/beat-B01.mp3",
+      "voice_duration_s": 16.53,
+      "lead_silence_baked": true,
+      "render_duration_s": 17.333333333333332,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B01.mp4",
+        "filled_by": "remotion:BrutalistHesitantWriter",
+        "at": "2026-12-12T21:36:06"
+      }
     },
     {
       "beat_id": "B02",
-      "act": "WHY",
+      "act": "EXPLAIN",
+      "role_note": "Why utility AI: the old priority chain (verbatim at ce488bd) beside seven score bars from a real tick; commercial examples credited to sources Tharun chose.",
       "narration_text": "Start with the problem. The old Rivet was a priority chain: the first true condition wins, in a fixed order. Low on wind? Retreat. Always. Even when Bolt is one jab from a knockout. Kevin Dill and Dave Mark made this case at GDC in twenty ten: hard if-then switches make harsh behaviour. Utility AI swaps the fixed order for numbers. Every action gets a score, and the conditions push on the scores instead of on each other. Shipped games do this. In Forbus and Wright's notes on The Sims, objects advertise which needs they meet, and a Sim picks what best raises its happiness. And Mike Lewis writes that Guild Wars 2, Heart of Thorns, modelled its creatures' decisions on Dave Mark's Infinite Axis Utility System.",
-      "status": "narration approved; shots not built"
+      "shot": {
+        "type": "STILL",
+        "source": "own",
+        "motion": "hold",
+        "treatment": "none",
+        "evidence_media": "media/B02.mp4",
+        "show": [
+          {
+            "at": "0.00",
+            "event": "old rivet_brain.gd, verbatim at ce488bd: the priority chain"
+          },
+          {
+            "at": "retreat",
+            "event": "the low-wind branch highlighted"
+          },
+          {
+            "at": "swaps",
+            "event": "seven score bars from long_range_pop tick 0 (log)"
+          },
+          {
+            "at": "sims",
+            "event": "S1 card: Forbus and Wright, The Sims notes"
+          },
+          {
+            "at": "gw2",
+            "event": "S2 card: Lewis, Game AI Pro 3 ch. 13; T3 overview"
+          }
+        ],
+        "anchors": [
+          [
+            "retreat",
+            "Low on wind? Retreat."
+          ],
+          [
+            "dill",
+            "Kevin Dill and Dave Mark"
+          ],
+          [
+            "swaps",
+            "Utility AI swaps"
+          ],
+          [
+            "sims",
+            "In Forbus and Wright's notes"
+          ],
+          [
+            "gw2",
+            "And Mike Lewis writes"
+          ]
+        ],
+        "panel": {
+          "kind": "why",
+          "title": "Why Not a Chain of If and Else"
+        },
+        "note": "Composite of real files, recorded output and real engine captures, built by _tools/make_media.py; labels name the provenance of every embedded image.",
+        "cue_times": {
+          "retreat": 5.83,
+          "dill": 10.12,
+          "swaps": 15.95,
+          "sims": 24.83,
+          "gw2": 31.88
+        }
+      },
+      "estimated_duration_s": 50,
+      "engine": "kokoro",
+      "voice": "am_onyx",
+      "actual_duration_s": 38.93,
+      "audio_file": "mp3/beat-B02.mp3",
+      "render_duration_s": 38.93333333333333,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B02.mp4",
+        "filled_by": "media",
+        "at": "2026-12-12T21:36:06"
+      }
     },
     {
       "beat_id": "B03",
-      "act": "HOW",
+      "act": "EXPLAIN",
+      "role_note": "How it works: response curves (utility_curves.gd), a product with a zero veto, the pick with the 0.02 tie band and the 0.1 floor; credit T1.",
       "narration_text": "Three moving parts. One: considerations. A consideration turns one raw number, like wind, gap, or the foe's health, into a value between zero and one. The shape that does it is a response curve. Linear rises, inverse falls, and both are clamped, so a wind of a hundred and fifty can't score above one. Two: scores. Rivet multiplies considerations into one score per action. Multiplying means any zero vetoes the action: no wind, no jab. Three: the pick. The highest score wins. If others are within point oh two of the best, a random number generator, seeded with forty-two forty-two, breaks the tie, so the same fight replays the same way. And if nothing clears point one, he stands still. One honest note about Rivet himself: most of his considerations are switches, zero or one. Only two are slopes. That's why, on the overlay, usually just one bar is lit.",
-      "status": "narration approved; shots not built"
+      "shot": {
+        "type": "STILL",
+        "source": "own",
+        "motion": "hold",
+        "treatment": "none",
+        "evidence_media": "media/B03.mp4",
+        "show": [
+          {
+            "at": "0.00",
+            "event": "one: considerations, linear and inverse curves drawn from utility_curves.gd"
+          },
+          {
+            "at": "scores",
+            "event": "two: a product, one factor zero vetoes it"
+          },
+          {
+            "at": "pick",
+            "event": "three: the pick, 0.02 band, 0.1 floor, seed 4242"
+          },
+          {
+            "at": "switches",
+            "event": "Rivet's considerations: switches vs slopes"
+          }
+        ],
+        "anchors": [
+          [
+            "curve",
+            "The shape that does it"
+          ],
+          [
+            "scores",
+            "Two: scores."
+          ],
+          [
+            "pick",
+            "Three: the pick."
+          ],
+          [
+            "tie",
+            "If others are within"
+          ],
+          [
+            "floor",
+            "And if nothing clears"
+          ],
+          [
+            "switches",
+            "One honest note"
+          ]
+        ],
+        "panel": {
+          "kind": "how",
+          "title": "Three Moving Parts"
+        },
+        "note": "Composite of real files, recorded output and real engine captures, built by _tools/make_media.py; labels name the provenance of every embedded image.",
+        "cue_times": {
+          "curve": 7.12,
+          "scores": 15.72,
+          "pick": 21.95,
+          "tie": 24.02,
+          "floor": 32.63,
+          "switches": 35.3
+        }
+      },
+      "estimated_duration_s": 65,
+      "engine": "kokoro",
+      "voice": "am_onyx",
+      "actual_duration_s": 44.5,
+      "audio_file": "mp3/beat-B03.mp3",
+      "render_duration_s": 44.5,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B03.mp4",
+        "filled_by": "media",
+        "at": "2026-12-12T21:36:06"
+      }
     },
     {
       "beat_id": "B04",
-      "act": "WHO",
+      "act": "EXPLAIN",
+      "role_note": "Who it is for: the learner (CHANGE-BRIEF §2) and Tharun's three objectives (§3), verbatim.",
       "narration_text": "Who is this for? A Godot programmer who has built a fighter's state machine and knows GDScript and fixed timesteps, but has never turned game numbers into scores. Tharun wrote three objectives, on screen in his words. Normalize considerations. Select with trade-offs, cooldowns and a seeded tie-break. And show the scores without touching the game. Each one maps to one exercise, and each exercise has its own check.",
-      "status": "narration approved; shots not built"
+      "shot": {
+        "type": "STILL",
+        "source": "own",
+        "motion": "hold",
+        "treatment": "none",
+        "evidence_media": "media/B04.mp4",
+        "show": [
+          {
+            "at": "0.00",
+            "event": "the learner, CHANGE-BRIEF §2, verbatim"
+          },
+          {
+            "at": "objectives",
+            "event": "LO1–LO3, Tharun's words, light in turn"
+          }
+        ],
+        "anchors": [
+          [
+            "objectives",
+            "Tharun wrote three objectives"
+          ],
+          [
+            "lo1",
+            "Normalize considerations."
+          ],
+          [
+            "lo2",
+            "Select with trade-offs"
+          ],
+          [
+            "lo3",
+            "And show the scores"
+          ],
+          [
+            "each",
+            "Each one maps"
+          ]
+        ],
+        "panel": {
+          "kind": "who",
+          "title": "Who It Is For"
+        },
+        "note": "Composite of real files, recorded output and real engine captures, built by _tools/make_media.py; labels name the provenance of every embedded image.",
+        "cue_times": {
+          "objectives": 8.66,
+          "lo1": 11.54,
+          "lo2": 12.18,
+          "lo3": 14.74,
+          "each": 17.3
+        }
+      },
+      "estimated_duration_s": 35,
+      "engine": "kokoro",
+      "voice": "am_onyx",
+      "actual_duration_s": 21.76,
+      "audio_file": "mp3/beat-B04.mp3",
+      "render_duration_s": 21.766666666666666,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B04.mp4",
+        "filled_by": "media",
+        "at": "2026-12-12T21:36:06"
+      }
     },
     {
       "beat_id": "B05",
-      "act": "close_startup_threat, new brain: overlay and block",
+      "act": "SHOW",
+      "role_note": "close_startup_threat with the new brain: F2 overlay and the held block (R2).",
       "narration_text": "Show time. Every take here is scripted input. Bolt is pressed through Godot's real input path, Rivet runs his own brain, and nothing is set by hand mid-fight. First, close startup threat. F2 goes down during the intro, and the panel fills on the first fight tick, because it draws nothing until the brain has scores. Bolt jabs. On the next tick, block jumps to point nine. Block is threat times facing: an attack has just started within ninety pixels, and he's already facing it. The hit lands on tick six. Blocked. He holds the block through the jab's active window, a revision Tharun made on December eleventh after the old brain let a cutlass through. Second jab, same answer.",
-      "status": "narration approved; shots not built"
+      "shot": {
+        "type": "STILL",
+        "source": "own",
+        "motion": "hold",
+        "treatment": "none",
+        "evidence_media": "media/B05.mp4",
+        "show": [
+          {
+            "at": "0.00",
+            "event": "REAL SPEED · menu, intro, F2 on frame 53, first FIGHT tick: close_new frames 30-110"
+          },
+          {
+            "at": "jab",
+            "event": "REAL SPEED · Bolt jabs (tick 2), block 0.90 on tick 3: close_new frames 110-113"
+          },
+          {
+            "at": "hit",
+            "event": "REAL SPEED · the hit on tick 6, blocked: close_new frames 113-116"
+          },
+          {
+            "at": "hold",
+            "event": "REAL SPEED · block held through the active window: close_new frames 116-128"
+          },
+          {
+            "at": "second",
+            "event": "REAL SPEED · second jab (tick 32), blocked on 36: close_new frames 128-160"
+          }
+        ],
+        "anchors": [
+          [
+            "jab",
+            "Bolt jabs."
+          ],
+          [
+            "hit",
+            "The hit lands on tick six"
+          ],
+          [
+            "hold",
+            "He holds the block"
+          ],
+          [
+            "second",
+            "Second jab, same answer"
+          ]
+        ],
+        "panel": {
+          "kind": "play",
+          "title": "Close Startup Threat · The Block",
+          "take": "close_new",
+          "segs": [
+            [
+              null,
+              "close_new",
+              30,
+              110,
+              "REAL SPEED · menu, intro, F2 on frame 53, first FIGHT tick"
+            ],
+            [
+              "jab",
+              "close_new",
+              110,
+              113,
+              "REAL SPEED · Bolt jabs (tick 2), block 0.90 on tick 3"
+            ],
+            [
+              "hit",
+              "close_new",
+              113,
+              116,
+              "REAL SPEED · the hit on tick 6, blocked"
+            ],
+            [
+              "hold",
+              "close_new",
+              116,
+              128,
+              "REAL SPEED · block held through the active window"
+            ],
+            [
+              "second",
+              "close_new",
+              128,
+              160,
+              "REAL SPEED · second jab (tick 32), blocked on 36"
+            ]
+          ]
+        },
+        "note": "Composite of real files, recorded output and real engine captures, built by _tools/make_media.py; labels name the provenance of every embedded image.",
+        "cue_times": {
+          "jab": 16.55,
+          "hit": 25.28,
+          "hold": 27.39,
+          "second": 34.61
+        }
+      },
+      "estimated_duration_s": 36,
+      "engine": "kokoro",
+      "voice": "am_onyx",
+      "actual_duration_s": 36.11,
+      "audio_file": "mp3/beat-B05.mp3",
+      "render_duration_s": 36.13333333333333,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B05.mp4",
+        "filled_by": "media",
+        "at": "2026-12-12T21:36:06"
+      }
     },
     {
       "beat_id": "B06",
-      "act": "close_startup_threat, new brain: the attack rhythm",
+      "act": "SHOW",
+      "role_note": "close_startup_threat with the new brain: idle under the opening cooldown, then jab, jab, cutlass (R4).",
       "narration_text": "After the blocks, look at the bars. Between them, every one reads zero, and he idles: his opening attack cooldown is still running, and with nothing above point one, standing still is the choice. Then, tick fifty, a jab at point seven. Jab, jab, cutlass. Every third attack slot lifts the cutlass, as long as he has the wind to spare for it.",
-      "status": "narration approved; shots not built"
+      "shot": {
+        "type": "STILL",
+        "source": "own",
+        "motion": "hold",
+        "treatment": "none",
+        "evidence_media": "media/B06.mp4",
+        "show": [
+          {
+            "at": "0.00",
+            "event": "REAL SPEED · every score 0, idle (opening cooldown): close_new frames 128-159"
+          },
+          {
+            "at": "fifty",
+            "event": "REAL SPEED · jab 0.70 on tick 50, jab on 95, cutlass on 140: close_new frames 159-250"
+          },
+          {
+            "at": "third",
+            "event": "REAL SPEED · jabs on 185 and 230: close_new frames 250-350"
+          }
+        ],
+        "anchors": [
+          [
+            "fifty",
+            "Then, tick fifty"
+          ],
+          [
+            "third",
+            "Every third attack slot"
+          ]
+        ],
+        "panel": {
+          "kind": "play",
+          "title": "Close Startup Threat · The Rhythm",
+          "take": "close_new",
+          "segs": [
+            [
+              null,
+              "close_new",
+              128,
+              159,
+              "REAL SPEED · every score 0, idle (opening cooldown)"
+            ],
+            [
+              "fifty",
+              "close_new",
+              159,
+              250,
+              "REAL SPEED · jab 0.70 on tick 50, jab on 95, cutlass on 140"
+            ],
+            [
+              "third",
+              "close_new",
+              250,
+              350,
+              "REAL SPEED · jabs on 185 and 230"
+            ]
+          ]
+        },
+        "note": "Composite of real files, recorded output and real engine captures, built by _tools/make_media.py; labels name the provenance of every embedded image.",
+        "cue_times": {
+          "fifty": 9.21,
+          "third": 12.29
+        }
+      },
+      "estimated_duration_s": 20,
+      "engine": "kokoro",
+      "voice": "am_onyx",
+      "actual_duration_s": 17.62,
+      "audio_file": "mp3/beat-B06.mp3",
+      "render_duration_s": 17.633333333333333,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B06.mp4",
+        "filled_by": "media",
+        "at": "2026-12-12T21:36:06"
+      }
     },
     {
       "beat_id": "B07",
-      "act": "low_wind_retreat",
+      "act": "SHOW",
+      "role_note": "low_wind_retreat: retreat, rewind, advance and strike, retreat again (R1), with no key pressed.",
       "narration_text": "Low wind retreat. Wind twenty, Bolt sixty pixels away at full health. Retreat, at point nine five. Below twenty-five wind, Rivet sets a flag called retreating, and he keeps it until he's back up to ninety. At a hundred and seventy pixels, retreat drops out and rewind takes over, also at point nine five. He winds his key, and the blue is the rewind tint from assignment five. Wind climbs from seventeen to ninety-seven. Then he walks in: two jabs, a cutlass, two more jabs. On tick four twenty-two, his wind is twenty-three point seven, and he backs off again. Nobody pressed a key in this take. Why the flag? Without it, a score sitting right on an edge can flip every tick. You'll meet that in the challenge.",
-      "status": "narration approved; shots not built"
+      "shot": {
+        "type": "STILL",
+        "source": "own",
+        "motion": "hold",
+        "treatment": "none",
+        "evidence_media": "media/B07.mp4",
+        "show": [
+          {
+            "at": "0.00",
+            "event": "REAL SPEED · retreat 0.95, ticks 0–59: low_wind_retreat frames 100-170"
+          },
+          {
+            "at": "rew",
+            "event": "REAL SPEED · rewind 0.95, ticks 60–181, wind 17 to 97: low_wind_retreat frames 170-292"
+          },
+          {
+            "at": "walk",
+            "event": "REAL SPEED · advance; jabs 241, 286; cutlass 331; jabs 376, 421: low_wind_retreat frames 292-531"
+          },
+          {
+            "at": "tick",
+            "event": "REAL SPEED · tick 422: wind 23.7, retreat again: low_wind_retreat frames 531-532"
+          },
+          {
+            "at": "nobody",
+            "event": "REAL SPEED · backing off; no key pressed in this take: low_wind_retreat frames 532-590"
+          }
+        ],
+        "anchors": [
+          [
+            "rew",
+            "At a hundred and seventy pixels"
+          ],
+          [
+            "walk",
+            "Then he walks in"
+          ],
+          [
+            "tick",
+            "his wind is twenty-three"
+          ],
+          [
+            "nobody",
+            "Nobody pressed a key"
+          ]
+        ],
+        "panel": {
+          "kind": "play",
+          "title": "Low Wind Retreat",
+          "take": "low_wind_retreat",
+          "segs": [
+            [
+              null,
+              "low_wind_retreat",
+              100,
+              170,
+              "REAL SPEED · retreat 0.95, ticks 0–59"
+            ],
+            [
+              "rew",
+              "low_wind_retreat",
+              170,
+              292,
+              "REAL SPEED · rewind 0.95, ticks 60–181, wind 17 to 97"
+            ],
+            [
+              "walk",
+              "low_wind_retreat",
+              292,
+              531,
+              "REAL SPEED · advance; jabs 241, 286; cutlass 331; jabs 376, 421"
+            ],
+            [
+              "tick",
+              "low_wind_retreat",
+              531,
+              532,
+              "REAL SPEED · tick 422: wind 23.7, retreat again"
+            ],
+            [
+              "nobody",
+              "low_wind_retreat",
+              532,
+              590,
+              "REAL SPEED · backing off; no key pressed in this take"
+            ]
+          ]
+        },
+        "note": "Composite of real files, recorded output and real engine captures, built by _tools/make_media.py; labels name the provenance of every embedded image.",
+        "cue_times": {
+          "rew": 9.85,
+          "walk": 20.56,
+          "tick": 24.79,
+          "nobody": 27.89
+        }
+      },
+      "estimated_duration_s": 42,
+      "engine": "kokoro",
+      "voice": "am_onyx",
+      "actual_duration_s": 36.37,
+      "audio_file": "mp3/beat-B07.mp3",
+      "render_duration_s": 36.4,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B07.mp4",
+        "filled_by": "media",
+        "at": "2026-12-12T21:36:06"
+      }
     },
     {
       "beat_id": "B08",
-      "act": "long_range_pop",
+      "act": "SHOW",
+      "role_note": "long_range_pop: pop beats advance on tick 0; the cooldown factor holds pop at 0 for ticks 27–101 (R3).",
       "narration_text": "Long range pop. Wall to wall, full wind, pop ready. Tick zero: pop at point nine, and advance at point five. Two actions live at once, and the higher one wins. The cork lands on tick fifty-eight, and Bolt drops to ninety. Now watch pop cooldown on the panel. For about seventy-five ticks, Rivet is far enough, wound enough, facing Bolt and free to act, and pop still reads zero. The cooldown is one factor in the product, and while it runs, that factor is zero. By the time it reaches zero, he has walked in to a hundred and nine pixels, too close for a pop. So this take has no second pop. The two point eight second rhythm is checked headless.",
-      "status": "narration approved; shots not built"
+      "shot": {
+        "type": "STILL",
+        "source": "own",
+        "motion": "hold",
+        "treatment": "none",
+        "evidence_media": "media/B08.mp4",
+        "show": [
+          {
+            "at": "0.00",
+            "event": "REAL SPEED · tick 0: pop 0.90, advance 0.50: long_range_pop frames 90-110"
+          },
+          {
+            "at": "cork",
+            "event": "REAL SPEED · the cork lands on tick 58, Bolt 100 to 90: long_range_pop frames 110-168"
+          },
+          {
+            "at": "watch",
+            "event": "REPLAY · real speed · ticks 27–101: pop 0 while pop_cd runs: long_range_pop frames 137-211"
+          },
+          {
+            "at": "zero",
+            "event": "REAL SPEED · pop_cd reaches 0 on tick 168 at gap 109.5: long_range_pop frames 211-278"
+          },
+          {
+            "at": "second",
+            "event": "REAL SPEED · in reach: advance, then jab: long_range_pop frames 278-330"
+          }
+        ],
+        "anchors": [
+          [
+            "cork",
+            "The cork lands"
+          ],
+          [
+            "watch",
+            "Now watch pop cooldown"
+          ],
+          [
+            "zero",
+            "By the time it reaches zero"
+          ],
+          [
+            "second",
+            "So this take has no second pop"
+          ]
+        ],
+        "panel": {
+          "kind": "play",
+          "title": "Long Range Pop",
+          "take": "long_range_pop",
+          "segs": [
+            [
+              null,
+              "long_range_pop",
+              90,
+              110,
+              "REAL SPEED · tick 0: pop 0.90, advance 0.50"
+            ],
+            [
+              "cork",
+              "long_range_pop",
+              110,
+              168,
+              "REAL SPEED · the cork lands on tick 58, Bolt 100 to 90"
+            ],
+            [
+              "watch",
+              "long_range_pop",
+              137,
+              211,
+              "REPLAY · real speed · ticks 27–101: pop 0 while pop_cd runs"
+            ],
+            [
+              "zero",
+              "long_range_pop",
+              211,
+              278,
+              "REAL SPEED · pop_cd reaches 0 on tick 168 at gap 109.5"
+            ],
+            [
+              "second",
+              "long_range_pop",
+              278,
+              330,
+              "REAL SPEED · in reach: advance, then jab"
+            ]
+          ]
+        },
+        "note": "Composite of real files, recorded output and real engine captures, built by _tools/make_media.py; labels name the provenance of every embedded image.",
+        "cue_times": {
+          "cork": 8.46,
+          "watch": 11.56,
+          "zero": 23.99,
+          "second": 29.93
+        }
+      },
+      "estimated_duration_s": 40,
+      "engine": "kokoro",
+      "voice": "am_onyx",
+      "actual_duration_s": 34.75,
+      "audio_file": "mp3/beat-B08.mp3",
+      "render_duration_s": 34.766666666666666,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B08.mp4",
+        "filled_by": "media",
+        "at": "2026-12-12T21:36:06"
+      }
     },
     {
       "beat_id": "B09",
-      "act": "low_hp_finisher",
+      "act": "SHOW",
+      "role_note": "low_hp_finisher: the finisher zeroes retreat; jab 0.97 beats retreat's 0.95 (R1).",
       "narration_text": "Low HP finisher: the trade-off the old brain couldn't make. Wind twenty, so the retreating flag is on. But Bolt is at five health, inside sixty-four pixels, and one jab does seven. The finisher term zeroes retreat. For thirty-five ticks every bar reads zero: that's his opening attack cooldown. Then, jab at point nine seven, just above retreat's best of point nine five. The hit lands on tick thirty-nine. Knockout on forty.",
-      "status": "narration approved; shots not built"
+      "shot": {
+        "type": "STILL",
+        "source": "own",
+        "motion": "hold",
+        "treatment": "none",
+        "evidence_media": "media/B09.mp4",
+        "show": [
+          {
+            "at": "0.00",
+            "event": "REAL SPEED · wind 20, retreating on, Bolt 5 hp, gap 60: low_hp_finisher frames 100-110"
+          },
+          {
+            "at": "idle",
+            "event": "REAL SPEED · every score 0 for 35 ticks (opening cooldown): low_hp_finisher frames 110-144"
+          },
+          {
+            "at": "jab",
+            "event": "REAL SPEED · tick 35: jab 0.97: low_hp_finisher frames 144-145"
+          },
+          {
+            "at": "hit",
+            "event": "REAL SPEED · the hit lands on tick 39: low_hp_finisher frames 145-149"
+          },
+          {
+            "at": "ko",
+            "event": "REAL SPEED · knockout on tick 40: low_hp_finisher frames 149-270"
+          }
+        ],
+        "anchors": [
+          [
+            "idle",
+            "For thirty-five ticks"
+          ],
+          [
+            "jab",
+            "Then, jab at point nine seven"
+          ],
+          [
+            "hit",
+            "The hit lands on tick thirty-nine"
+          ],
+          [
+            "ko",
+            "Knockout on forty"
+          ]
+        ],
+        "panel": {
+          "kind": "play",
+          "title": "Low HP Finisher",
+          "take": "low_hp_finisher",
+          "segs": [
+            [
+              null,
+              "low_hp_finisher",
+              100,
+              110,
+              "REAL SPEED · wind 20, retreating on, Bolt 5 hp, gap 60"
+            ],
+            [
+              "idle",
+              "low_hp_finisher",
+              110,
+              144,
+              "REAL SPEED · every score 0 for 35 ticks (opening cooldown)"
+            ],
+            [
+              "jab",
+              "low_hp_finisher",
+              144,
+              145,
+              "REAL SPEED · tick 35: jab 0.97"
+            ],
+            [
+              "hit",
+              "low_hp_finisher",
+              145,
+              149,
+              "REAL SPEED · the hit lands on tick 39"
+            ],
+            [
+              "ko",
+              "low_hp_finisher",
+              149,
+              270,
+              "REAL SPEED · knockout on tick 40"
+            ]
+          ]
+        },
+        "note": "Composite of real files, recorded output and real engine captures, built by _tools/make_media.py; labels name the provenance of every embedded image.",
+        "cue_times": {
+          "idle": 11.01,
+          "jab": 14.68,
+          "hit": 18.96,
+          "ko": 20.8
+        }
+      },
+      "estimated_duration_s": 30,
+      "engine": "kokoro",
+      "voice": "am_onyx",
+      "actual_duration_s": 22.02,
+      "audio_file": "mp3/beat-B09.mp3",
+      "render_duration_s": 22.033333333333335,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B09.mp4",
+        "filled_by": "media",
+        "at": "2026-12-12T21:36:06"
+      }
     },
     {
       "beat_id": "B10",
-      "act": "the old brain against the new",
+      "act": "SHOW",
+      "role_note": "Old brain (ce488bd) against new, same input: the block flicker, the unblocked first jab; pinned before the swap and re-pinned after.",
       "narration_text": "Same input, old brain, from revision c-e-four-eight-eight-b-d, the last commit before the swap. One label to read: this old revision has no scenario flag, so the capture driver set the same five starting values during the intro. Watch Rivet's guard. The old chain flips block every tick of the startup: block, idle, block, idle. Bolt's first jab lands, unblocked, and Rivet is hurt for twenty-four ticks. The second jab is blocked. On the right, the new brain blocks both. That flicker was pinned in a test before the brain was swapped, and re-pinned after. So the change shows up as a difference in a test, not just as a feeling.",
-      "status": "narration approved; shots not built"
+      "shot": {
+        "type": "STILL",
+        "source": "own",
+        "motion": "hold",
+        "treatment": "none",
+        "evidence_media": "media/B10.mp4",
+        "show": [
+          {
+            "at": "0.00",
+            "event": "close_old (OLD REVISION ce488bd) beside close_new, frames 100–175"
+          },
+          {
+            "at": "flips",
+            "event": "one frame per tick, ticks 3–6, both brains, states from the logs"
+          },
+          {
+            "at": "lands",
+            "event": "old: first jab unblocked, HURT 7–30"
+          },
+          {
+            "at": "pinned",
+            "event": "pin and re-pin, TEST-REPORT A9-2"
+          }
+        ],
+        "anchors": [
+          [
+            "one",
+            "One label to read"
+          ],
+          [
+            "flips",
+            "The old chain flips block"
+          ],
+          [
+            "lands",
+            "Bolt's first jab lands"
+          ],
+          [
+            "second",
+            "The second jab is blocked"
+          ],
+          [
+            "right",
+            "On the right"
+          ],
+          [
+            "pinned",
+            "That flicker was pinned"
+          ]
+        ],
+        "panel": {
+          "kind": "versus",
+          "title": "The Old Brain Against the New"
+        },
+        "note": "Composite of real files, recorded output and real engine captures, built by _tools/make_media.py; labels name the provenance of every embedded image.",
+        "cue_times": {
+          "one": 3.67,
+          "flips": 11.91,
+          "lands": 16.18,
+          "second": 19.84,
+          "right": 21.37,
+          "pinned": 23.81
+        }
+      },
+      "estimated_duration_s": 40,
+      "engine": "kokoro",
+      "voice": "am_onyx",
+      "actual_duration_s": 33.57,
+      "audio_file": "mp3/beat-B10.mp3",
+      "render_duration_s": 33.6,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B10.mp4",
+        "filled_by": "media",
+        "at": "2026-12-12T21:36:06"
+      }
     },
     {
       "beat_id": "B11",
-      "act": "key lines 1: curves and the finisher",
+      "act": "MECHANISM",
+      "role_note": "Key lines 1: utility_curves.gd:7-12 and rivet_brain.gd:76-77, then the finisher firing (low_hp_finisher tick 35).",
       "narration_text": "The curves are four lines. Linear: subtract the low end, divide by the range, clamp between zero and one. Inverse is one minus that. Now line seventy-seven, the finisher: foe at seven health or less, times close, times has wind. Three factors, and any zero vetoes it. That is the term you just watched zero out retreat.",
-      "status": "narration approved; shots not built"
+      "shot": {
+        "type": "STILL",
+        "source": "own",
+        "motion": "hold",
+        "treatment": "none",
+        "evidence_media": "media/B11.mp4",
+        "show": [
+          {
+            "at": "0.00",
+            "event": "utility_curves.gd:6-12 at 1561260, line 8 highlighted"
+          },
+          {
+            "at": "inverse",
+            "event": "lines 11-12 highlighted"
+          },
+          {
+            "at": "finisher",
+            "event": "rivet_brain.gd:76-77, line 77 highlighted"
+          },
+          {
+            "at": "watched",
+            "event": "HELD FRAME low_hp_finisher frame 145: jab 0.97"
+          }
+        ],
+        "anchors": [
+          [
+            "inverse",
+            "Inverse is one minus that"
+          ],
+          [
+            "finisher",
+            "Now line seventy-seven"
+          ],
+          [
+            "watched",
+            "That is the term you just watched"
+          ]
+        ],
+        "panel": {
+          "kind": "code1",
+          "title": "Key Lines · Curves and the Finisher"
+        },
+        "note": "Composite of real files, recorded output and real engine captures, built by _tools/make_media.py; labels name the provenance of every embedded image.",
+        "cue_times": {
+          "inverse": 5.57,
+          "finisher": 7.12,
+          "watched": 14.23
+        }
+      },
+      "estimated_duration_s": 22,
+      "engine": "kokoro",
+      "voice": "am_onyx",
+      "actual_duration_s": 17.62,
+      "audio_file": "mp3/beat-B11.mp3",
+      "render_duration_s": 17.633333333333333,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B11.mp4",
+        "filled_by": "media",
+        "at": "2026-12-12T21:36:06"
+      }
     },
     {
       "beat_id": "B12",
-      "act": "key lines 2: the trade-off in two numbers",
+      "act": "MECHANISM",
+      "role_note": "Key lines 2: rivet_brain.gd:86, :91, :102, then close_new tick 3 (block 0.90).",
       "narration_text": "Line eighty-six: retreat is point nine five, times low wind, times one minus finisher. Line one-oh-two: the jab takes the larger of its normal value and point nine seven times finisher. Those two numbers, point nine five and point nine seven, are the whole trade-off. Line ninety-one: block is point nine, times threat, times facing. That's the gate you saw open on tick three.",
-      "status": "narration approved; shots not built"
+      "shot": {
+        "type": "STILL",
+        "source": "own",
+        "motion": "hold",
+        "treatment": "none",
+        "evidence_media": "media/B12.mp4",
+        "show": [
+          {
+            "at": "0.00",
+            "event": "rivet_brain.gd:85-103 at 1561260; line 86 highlighted"
+          },
+          {
+            "at": "jab",
+            "event": "line 102 highlighted"
+          },
+          {
+            "at": "block",
+            "event": "line 91 highlighted"
+          },
+          {
+            "at": "gate",
+            "event": "HELD FRAME close_new frame 113: block 0.90"
+          }
+        ],
+        "anchors": [
+          [
+            "jab",
+            "Line one-oh-two"
+          ],
+          [
+            "two",
+            "Those two numbers"
+          ],
+          [
+            "block",
+            "Line ninety-one"
+          ],
+          [
+            "gate",
+            "That's the gate"
+          ]
+        ],
+        "panel": {
+          "kind": "code2",
+          "title": "Key Lines · The Trade-off"
+        },
+        "note": "Composite of real files, recorded output and real engine captures, built by _tools/make_media.py; labels name the provenance of every embedded image.",
+        "cue_times": {
+          "jab": 4.17,
+          "two": 9.6,
+          "block": 14.07,
+          "gate": 17.26
+        }
+      },
+      "estimated_duration_s": 25,
+      "engine": "kokoro",
+      "voice": "am_onyx",
+      "actual_duration_s": 20.44,
+      "audio_file": "mp3/beat-B12.mp3",
+      "render_duration_s": 20.466666666666665,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B12.mp4",
+        "filled_by": "media",
+        "at": "2026-12-12T21:36:06"
+      }
     },
     {
       "beat_id": "B13",
-      "act": "key lines 3: the pick",
+      "act": "MECHANISM",
+      "role_note": "Key lines 3: the pick (rivet_brain.gd:106-117), then the natural tie on tick 771 (natural_tie take, two Bolt key holds).",
       "narration_text": "And the pick. Find the best score. Under point one? Idle. Otherwise, collect every action within point oh two of the best. If there's more than one, the brain's own generator, seeded forty-two forty-two, chooses. Ties are rare in a real fight. The first five takes had none, so we went looking for one, with keys only. In this take, Bolt walks away while Rivet retreats, and walks back in while he advances: two holds, forty ticks each. That leaves Rivet at forty-three point seven wind on a cutlass slot. Jab, point six oh. Cutlass, point five nine. A tie. The generator picks the jab, and ties broken goes to one. Same seed, same pick: the 4K capture and the headless run agree on every tick.",
-      "status": "narration approved; shots not built"
+      "shot": {
+        "type": "STILL",
+        "source": "own",
+        "motion": "hold",
+        "treatment": "none",
+        "evidence_media": "media/B13.mp4",
+        "show": [
+          {
+            "at": "0.00",
+            "event": "rivet_brain.gd:105-117 at 1561260"
+          },
+          {
+            "at": "floor",
+            "event": "lines 109-110 highlighted"
+          },
+          {
+            "at": "within",
+            "event": "line 112 highlighted"
+          },
+          {
+            "at": "more",
+            "event": "lines 113-115 highlighted"
+          },
+          {
+            "at": "walks",
+            "event": "natural_tie EXCERPT, A hold ticks 423–462, input strip"
+          },
+          {
+            "at": "back",
+            "event": "D hold ticks 614–653"
+          },
+          {
+            "at": "leaves",
+            "event": "to tick 771"
+          },
+          {
+            "at": "tie",
+            "event": "HELD FRAME 881: jab 0.60, ~cutlass 0.59, ties 1"
+          }
+        ],
+        "anchors": [
+          [
+            "floor",
+            "Under point one?"
+          ],
+          [
+            "within",
+            "Otherwise, collect"
+          ],
+          [
+            "more",
+            "If there's more than one"
+          ],
+          [
+            "rare",
+            "Ties are rare"
+          ],
+          [
+            "walks",
+            "In this take, Bolt walks away"
+          ],
+          [
+            "back",
+            "and walks back in"
+          ],
+          [
+            "leaves",
+            "That leaves Rivet"
+          ],
+          [
+            "tie",
+            "Jab, point six oh"
+          ]
+        ],
+        "panel": {
+          "kind": "tie",
+          "title": "Key Lines · The Pick, and a Natural Tie"
+        },
+        "note": "Composite of real files, recorded output and real engine captures, built by _tools/make_media.py; labels name the provenance of every embedded image.",
+        "cue_times": {
+          "floor": 1.73,
+          "within": 2.89,
+          "more": 6.08,
+          "rare": 9.84,
+          "walks": 16.22,
+          "back": 18.83,
+          "leaves": 22.31,
+          "tie": 25.78
+        }
+      },
+      "estimated_duration_s": 48,
+      "engine": "kokoro",
+      "voice": "am_onyx",
+      "actual_duration_s": 36.52,
+      "audio_file": "mp3/beat-B13.mp3",
+      "render_duration_s": 36.53333333333333,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B13.mp4",
+        "filled_by": "media",
+        "at": "2026-12-12T21:36:06"
+      }
     },
     {
       "beat_id": "B14",
-      "act": "the starter",
+      "act": "TRY",
+      "role_note": "The teaching projects and the five Exercise 1 stubs (teach/starter/utility_scorer.gd).",
       "narration_text": "Your turn to try, in the teaching projects. There are two standalone Godot projects, a starter and a solution, with the same checks in both. Exercise one is five consideration functions: retreat need, finisher value, block threat, pop value and advance value. In the starter, each one returns zero. Run the check on the starter.",
-      "status": "narration approved; shots not built"
+      "shot": {
+        "type": "STILL",
+        "source": "own",
+        "motion": "hold",
+        "treatment": "none",
+        "evidence_media": "media/B14.mp4",
+        "show": [
+          {
+            "at": "0.00",
+            "event": "teach/ tree at 1561260: starter and solution, same tests"
+          },
+          {
+            "at": "five",
+            "event": "utility_scorer.gd:20-39, the five stubs"
+          },
+          {
+            "at": "zero",
+            "event": "each return 0.0 highlighted"
+          }
+        ],
+        "anchors": [
+          [
+            "five",
+            "Exercise one is five"
+          ],
+          [
+            "zero",
+            "In the starter, each one returns zero"
+          ],
+          [
+            "run",
+            "Run the check"
+          ]
+        ],
+        "panel": {
+          "kind": "starter",
+          "title": "Try It · The Starter"
+        },
+        "note": "Composite of real files, recorded output and real engine captures, built by _tools/make_media.py; labels name the provenance of every embedded image.",
+        "cue_times": {
+          "five": 7.79,
+          "zero": 13.29,
+          "run": 15.55
+        }
+      },
+      "estimated_duration_s": 25,
+      "engine": "kokoro",
+      "voice": "am_onyx",
+      "actual_duration_s": 17.79,
+      "audio_file": "mp3/beat-B14.mp3",
+      "render_duration_s": 17.8,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B14.mp4",
+        "filled_by": "media",
+        "at": "2026-12-12T21:36:06"
+      }
     },
     {
       "beat_id": "B15",
-      "act": "the check fails, and says why",
+      "act": "TRY",
+      "role_note": "The check on the starter: real output, 7 checks, 6 failed, each with its teaching message.",
       "narration_text": "Seven checks, six failed. The range check passes, because zero is inside zero to one. Every other line says what it expected, what it got, and where to look. Retreat at wind ten should beat retreat at wind ninety. It got zero against zero, and it points you to score retreat need.",
-      "status": "narration approved; shots not built"
+      "shot": {
+        "type": "STILL",
+        "source": "own",
+        "motion": "hold",
+        "treatment": "none",
+        "evidence_media": "media/B15.mp4",
+        "show": [
+          {
+            "at": "0.00",
+            "event": "ex1-starter-terminal.txt, RECORDED OUTPUT"
+          },
+          {
+            "at": "range",
+            "event": "the range PASS line highlighted"
+          },
+          {
+            "at": "first",
+            "event": "the first FAIL line highlighted"
+          }
+        ],
+        "anchors": [
+          [
+            "range",
+            "The range check passes"
+          ],
+          [
+            "every",
+            "Every other line"
+          ],
+          [
+            "first",
+            "Retreat at wind ten"
+          ]
+        ],
+        "panel": {
+          "kind": "fail",
+          "title": "Try It · The Check Fails"
+        },
+        "note": "Composite of real files, recorded output and real engine captures, built by _tools/make_media.py; labels name the provenance of every embedded image.",
+        "cue_times": {
+          "range": 0.89,
+          "every": 4.16,
+          "first": 8.31
+        }
+      },
+      "estimated_duration_s": 25,
+      "engine": "kokoro",
+      "voice": "am_onyx",
+      "actual_duration_s": 15.45,
+      "audio_file": "mp3/beat-B15.mp3",
+      "render_duration_s": 15.466666666666667,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B15.mp4",
+        "filled_by": "media",
+        "at": "2026-12-12T21:36:06"
+      }
     },
     {
       "beat_id": "B16",
-      "act": "the fix",
+      "act": "TRY",
+      "role_note": "The fix, from the solution: ex1-fix-starter-to-solution.diff.",
       "narration_text": "The fix, from the solution. Retreat need is an inverse curve on wind, from zero to fifty. The finisher multiplies two inverse curves, the foe's health and the gap, and returns zero with no wind left. Block threat is zero unless an attack is starting. Pop multiplies two linear curves, gap and wind. Advance rises with the gap. Two helper curves, both clamped.",
-      "status": "narration approved; shots not built"
+      "shot": {
+        "type": "STILL",
+        "source": "own",
+        "motion": "hold",
+        "treatment": "none",
+        "evidence_media": "media/B16.mp4",
+        "show": [
+          {
+            "at": "0.00",
+            "event": "the recorded diff, starter → solution"
+          },
+          {
+            "at": "retreat",
+            "event": "score_retreat_need hunk"
+          },
+          {
+            "at": "finisher",
+            "event": "finisher hunk"
+          },
+          {
+            "at": "block",
+            "event": "block hunk"
+          },
+          {
+            "at": "pop",
+            "event": "pop and advance hunks"
+          },
+          {
+            "at": "helpers",
+            "event": "the two helper curves"
+          }
+        ],
+        "anchors": [
+          [
+            "retreat",
+            "Retreat need is"
+          ],
+          [
+            "finisher",
+            "The finisher multiplies"
+          ],
+          [
+            "block",
+            "Block threat is"
+          ],
+          [
+            "pop",
+            "Pop multiplies"
+          ],
+          [
+            "helpers",
+            "Two helper curves"
+          ]
+        ],
+        "panel": {
+          "kind": "fix",
+          "title": "Try It · The Fix"
+        },
+        "note": "Composite of real files, recorded output and real engine captures, built by _tools/make_media.py; labels name the provenance of every embedded image.",
+        "cue_times": {
+          "retreat": 1.24,
+          "finisher": 4.95,
+          "block": 10.82,
+          "pop": 13.6,
+          "helpers": 17.61
+        }
+      },
+      "estimated_duration_s": 28,
+      "engine": "kokoro",
+      "voice": "am_onyx",
+      "actual_duration_s": 19.46,
+      "audio_file": "mp3/beat-B16.mp3",
+      "render_duration_s": 19.466666666666665,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B16.mp4",
+        "filled_by": "media",
+        "at": "2026-12-12T21:36:06"
+      }
     },
     {
       "beat_id": "B17",
-      "act": "pass, then the challenge",
+      "act": "TRY",
+      "role_note": "Pass on the solution, then the challenge: 399 changes in 901 ticks, target under 40; 37 with a +0.08 bonus in Claude's follow-through run.",
       "narration_text": "The same command on the solution: seven checks, zero failed. Now the challenge. The teaching agent has no retreating flag. So in the low wind retreat scene, it flips between advance, retreat and rewind around wind thirty-six: three hundred and ninety-nine action changes in nine hundred ticks. Your target: under forty, without breaking exercise two. In Claude's follow-through run, a small bonus for the action it was already doing brought it down to thirty-seven. But even then it never wound back up past fifty. A bonus damps the flicker; a commitment fixes the cause. Try both.",
-      "status": "narration approved; shots not built"
+      "shot": {
+        "type": "STILL",
+        "source": "own",
+        "motion": "hold",
+        "treatment": "none",
+        "evidence_media": "media/B17.mp4",
+        "show": [
+          {
+            "at": "0.00",
+            "event": "ex1-solution-terminal.txt, RECORDED OUTPUT: 7 checks, 0 failed"
+          },
+          {
+            "at": "challenge",
+            "event": "the challenge FAIL line (Claude's follow-through run)"
+          },
+          {
+            "at": "bonus",
+            "event": "the PASS line after +0.08: 37 changes"
+          },
+          {
+            "at": "never",
+            "event": "teach/REPORT.md known limit (Tharun), verbatim"
+          }
+        ],
+        "anchors": [
+          [
+            "challenge",
+            "Now the challenge"
+          ],
+          [
+            "target",
+            "Your target"
+          ],
+          [
+            "bonus",
+            "In Claude's follow-through run"
+          ],
+          [
+            "never",
+            "But even then"
+          ]
+        ],
+        "panel": {
+          "kind": "pass",
+          "title": "Try It · Pass, Then the Challenge"
+        },
+        "note": "Composite of real files, recorded output and real engine captures, built by _tools/make_media.py; labels name the provenance of every embedded image.",
+        "cue_times": {
+          "challenge": 3.05,
+          "target": 15.43,
+          "bonus": 18.1,
+          "never": 24.46
+        }
+      },
+      "estimated_duration_s": 40,
+      "engine": "kokoro",
+      "voice": "am_onyx",
+      "actual_duration_s": 32.12,
+      "audio_file": "mp3/beat-B17.mp3",
+      "render_duration_s": 32.13333333333333,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B17.mp4",
+        "filled_by": "media",
+        "at": "2026-12-12T21:36:06"
+      }
     },
     {
       "beat_id": "B18",
-      "act": "what the checks prove, and who did what",
+      "act": "CLOSE",
+      "role_note": "What the checks prove and do not; no tryout; one next step; who did what; revision.",
       "narration_text": "What do the checks prove? That each rule fires on the tick after its condition, through the real game loop. That the same seed replays the same fight. And that the teaching checks fail on the starter for the right reason, and pass on the solution. What they don't prove is that anyone learns from it. Exercise one checks direction, not size, so a weak curve that points the right way still passes. And there was no tryout. Tharun chose the honest fallback, so every claim about teaching is a prediction. The next step is one real learner, working through exercise one while someone watches. Who did what: Tharun chose the technique, and wrote the brief, the objectives, the exercise designs, the tutorial, the debugging guide and the report. He also did every in-play check, including the editor run that turned up eleven warnings. Claude wrote the brain, the overlay, the tests and the teaching code, captured the footage, and wrote this narration. The revision you've been watching is one-five-six-one-two-six-zero.",
-      "status": "narration approved; shots not built"
+      "shot": {
+        "type": "STILL",
+        "source": "own",
+        "motion": "hold",
+        "treatment": "none",
+        "evidence_media": "media/B18.mp4",
+        "show": [
+          {
+            "at": "0.00",
+            "event": "PROVES column"
+          },
+          {
+            "at": "dont",
+            "event": "DOESN'T PROVE column"
+          },
+          {
+            "at": "next",
+            "event": "NEXT STEP card"
+          },
+          {
+            "at": "who",
+            "event": "Tharun | Claude columns"
+          },
+          {
+            "at": "rev",
+            "event": "revision 1561260"
+          }
+        ],
+        "anchors": [
+          [
+            "dont",
+            "What they don't prove"
+          ],
+          [
+            "tryout",
+            "And there was no tryout"
+          ],
+          [
+            "next",
+            "The next step is"
+          ],
+          [
+            "who",
+            "Who did what"
+          ],
+          [
+            "claude",
+            "Claude wrote the brain"
+          ],
+          [
+            "rev",
+            "The revision you"
+          ]
+        ],
+        "panel": {
+          "kind": "close",
+          "title": "What the Checks Prove"
+        },
+        "note": "Composite of real files, recorded output and real engine captures, built by _tools/make_media.py; labels name the provenance of every embedded image.",
+        "cue_times": {
+          "dont": 13.83,
+          "tryout": 22.12,
+          "next": 27.65,
+          "who": 31.95,
+          "claude": 43.93,
+          "rev": 49.76
+        }
+      },
+      "estimated_duration_s": 62,
+      "engine": "kokoro",
+      "voice": "am_onyx",
+      "actual_duration_s": 52.21,
+      "audio_file": "mp3/beat-B18.mp3",
+      "render_duration_s": 52.233333333333334,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B18.mp4",
+        "filled_by": "media",
+        "at": "2026-12-12T21:36:06"
+      }
     },
     {
       "beat_id": "B19",
       "act": "VERDICT",
+      "role_note": "VERDICT — seen working / headless only / measured / not tested / known limit.",
       "narration_text": "Verdict. Seen working on screen: the block, the retreat and rewind cycle, the pop and its cooldown, the finisher, a seeded tie-break, and the overlay. Working, but only shown headless: the timing of a second pop. Measured: about five thousandths of a millisecond per think, on the headless editor build, with one agent. Not tested: whether it teaches. And one known limit, kept on purpose: the teaching solution dithers, because that's the challenge.",
-      "status": "narration approved; shots not built"
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "remotion",
+        "motion": "hold",
+        "show": [
+          {
+            "at": "0.10",
+            "event": "verdict artifact lines land"
+          }
+        ],
+        "remotion": {
+          "pattern": "ClaudeVerdictArtifact",
+          "props": {
+            "artifactTitle": "walker-tinknockout-tharun-m · Assignment 9",
+            "artifactHeading": "VERDICT · revision 1561260",
+            "brandLabel": "WALKER · GODOT 4.7.2 · UTILITY AI",
+            "artifactLines": [
+              "SEEN WORKING  block held · retreat → rewind · pop + cooldown",
+              "SEEN WORKING  low-HP finisher · seeded tie-break (tick 771) · F2 overlay",
+              "HEADLESS ONLY  second pop 168 ± 1 ticks later (R3)",
+              "MEASURED  0.0054 ms per think · 1 agent · headless editor build",
+              "NOT TESTED  whether it teaches: no tryout",
+              "KNOWN LIMIT  teaching solution dithers (the challenge)"
+            ],
+            "durationSeconds": 21.23
+          },
+          "rendered": {
+            "out": "media/B19.mp4",
+            "at": "2026-12-13T01:44:28.830556+00:00"
+          }
+        }
+      },
+      "estimated_duration_s": 32,
+      "engine": "kokoro",
+      "voice": "am_onyx",
+      "actual_duration_s": 21.23,
+      "audio_file": "mp3/beat-B19.mp3",
+      "render_duration_s": 21.233333333333334,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B19.mp4",
+        "filled_by": "remotion:ClaudeVerdictArtifact",
+        "at": "2026-12-12T21:36:06"
+      }
     },
     {
       "beat_id": "B20",
-      "act": "YOUR TURN",
+      "act": "YOUR_TURN",
+      "role_note": "YOUR TURN — a Walker prompt for the challenge, prediction first; Liam signs off before the locked outro.",
       "narration_text": "Your turn. Here's a prompt worth trying on the starter project. Ask for a commitment flag instead of a bonus, then run the challenge check yourself, and see which one actually stops the flicker. Liam, in for Bear. Thanks for watching.",
-      "status": "narration approved; shots not built"
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "remotion",
+        "motion": "type-on",
+        "show": [
+          {
+            "at": "0.10",
+            "event": "composer types the suggested prompt; check and credits land"
+          }
+        ],
+        "remotion": {
+          "pattern": "ClaudeComposerAsk",
+          "props": {
+            "greeting": "Your turn.",
+            "topic": "WALKER · YOUR TURN",
+            "segment": "one bounded change",
+            "command": "Please use Walker to add a commitment flag to the teaching agent in teach/starter, so that in low_wind_retreat it rewinds to full wind and changes action fewer than forty times in nine hundred ticks, without breaking Exercise 2.",
+            "runningText": "over to you…",
+            "output": [
+              "■ predict first: does a bonus or a commitment stop the flicker?",
+              "■ GODOT_PROJECT=teach/starter ./scripts/run-test.sh <your_test>.gd 60",
+              "  SOURCE     game and teaching code at revision 1561260",
+              "  NARRATION  written by Claude, approved by Tharun",
+              "  VOICE      Liam — Kokoro am_onyx, AI text-to-speech"
+            ],
+            "durationSeconds": 12.59
+          },
+          "rendered": {
+            "out": "media/B20.mp4",
+            "at": "2026-12-13T01:30:18.315296+00:00"
+          }
+        }
+      },
+      "estimated_duration_s": 22,
+      "engine": "kokoro",
+      "voice": "am_onyx",
+      "actual_duration_s": 12.59,
+      "audio_file": "mp3/beat-B20.mp3",
+      "render_duration_s": 12.6,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B20.mp4",
+        "filled_by": "remotion:ClaudeComposerAsk",
+        "at": "2026-12-12T21:36:06"
+      }
     },
     {
       "beat_id": "B21",
       "act": "OUTRO",
+      "kind": "outro_voice",
+      "role_note": "OUTRO-LOCK — exact title, @NikBearBrown, slug-seeded mascot. Spoken, never scored; 1.0 s silent tail.",
       "narration_text": "Tin Knockout, Utility AI. At Nik Bear Brown.",
-      "status": "narration approved; shots not built"
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "remotion",
+        "motion": "hold",
+        "show": [
+          {
+            "at": "0.10",
+            "event": "locked title card"
+          }
+        ],
+        "remotion": {
+          "pattern": "ClaudeTitleOutro",
+          "props": {
+            "title": "Tin Knockout, Utility AI",
+            "slug": "claude-liam-walker-tinknockout-tharun-m-a9-utility-ai",
+            "durationSeconds": 4.73
+          },
+          "rendered": {
+            "out": "media/B21.mp4",
+            "at": "2026-12-13T01:30:32.129128+00:00"
+          }
+        }
+      },
+      "estimated_duration_s": 5,
+      "engine": "kokoro",
+      "voice": "am_onyx",
+      "actual_duration_s": 4.73,
+      "audio_file": "mp3/beat-B21.mp3",
+      "voice_duration_s": 3.73,
+      "outro_tail_s": 1.0,
+      "render_duration_s": 4.733333333333333,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B21.mp4",
+        "filled_by": "remotion:ClaudeTitleOutro",
+        "at": "2026-12-12T21:36:06"
+      }
     }
   ]
 }
