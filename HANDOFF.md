@@ -2,10 +2,10 @@
 
 Each run rewrites the "Latest run" section and adds one line to the log at the bottom. The next run starts by reading this file and rerunning every command listed under "Tests to rerun".
 
-## Latest run: Run 0, baseline (2026-12-17)
+## Latest run: Run 1, audits of the A9 brain in the finished game (2026-12-17)
 
-- **Who:** Claude (Opus 5.5), in the interactive Claude Code desktop session; Tharun approved each step in chat.
-- **Files changed:** `CHANGE-BRIEF.md` (A10 brief, committed `ba996e7` before this run), `CLAUDE.md` (A10 scope, handoff, save and export facts), `scripts/run-all-checks.sh` (new), `evidence/a10/baseline/SUMMARY.txt` (new), this file.
+- **Who:** Claude (Opus 5.5), interactive desktop session.
+- **Files added:** `godot/audit/restart_carryover.gd`, `godot/audit/helpless_in_sight.gd` (with `.uid`), `evidence/a10/audit/` (four logs and `SUMMARY.md`).
 - **Game code changed:** none.
 
 ### Tests to rerun
@@ -13,26 +13,29 @@ Each run rewrites the "Latest run" section and adds one line to the log at the b
 ```bash
 godot --headless --path godot --import
 ./scripts/run-all-checks.sh
+HOME="$PWD/../scratch-home" timeout 120 godot --headless --fixed-fps 60 --path godot --script res://audit/restart_carryover.gd
+HOME="$PWD/../scratch-home" timeout 120 godot --headless --fixed-fps 60 --path godot --script res://audit/helpless_in_sight.gd
 ```
 
-### Real results (`evidence/a10/baseline/SUMMARY.txt`, rev `ba996e7`, Godot 4.7.2.stable.official.ed1daf0bf, macOS 15.6.1)
+### Real results
 
-- 31 runs, 0 unexpected.
-- Game: test_slice 25/0; check_props3d PASS; rewind_tint 50/0 at 30, 60 and 144; materials 55/0; impact config 136/0, state 44/0; steam config 33/0, state 37/0; a7_pins 49/0 at 60 and 30; a7_structure 57/0 at 60 and 30; a7_edges 70/0; jab read-back 58/0; key-cycle read-back 26/0; rivet_legacy_pin 27/0; a9_utility_rules 40/0; cost_effects and cost_ai 0 setup problems.
-- Teach: solution ex1 7/0, ex2 7/0, ex3 5/0; starter ex1 6 failed, ex2 5 failed, ex3 3 failed, all on assertions, no SCRIPT ERROR.
-- Other ERROR lines, both pre-existing at the A9 baseline: "N resources still in use at exit" (Godot's exit-time leak notice); `Parameter "material" is null` from `servers/rendering/dummy/storage/material_storage.cpp` after `check_props3d.gd` and `test_materials.gd` (the headless dummy renderer).
+- run-all-checks: unchanged from Run 0 (31 runs, 0 unexpected); no game file changed.
+- Audit 1: a rematch or a mid-fight restart carries `retreating` true and `combo` 1 into the new round. Tick 0 is a rewind at full wind, and the attack order becomes jab, cutlass, jab instead of jab, jab, cutlass.
+- Audit 2: at 20 wind, Rivet retreats and rewinds for all 97 ticks of a defenceless Bolt's EMPTY window and never strikes.
+- Each audit prints "N setup problems"; both ended with 0. Other ERROR line: "N resources still in use at exit", the same as the baseline.
 
 ### The next run may rely on
 
-- Every existing suite is green at `ba996e7`; any new failure comes from the new change.
-- `HOME=../scratch-home` moves `user://` and Godot's logs out of the real folder on this Mac.
+- The audits work through the real loop. Audit 1's `FwdSpy` must be used by any test that resets a round with a wrapped brain, because the plain A9 Spy hides `pop_cd` and `reseed()` from `_reset_fighters()`.
 
-### Unverified
+### Unverified / open
 
-- Nothing in this run touched game behaviour, so no human check was needed.
+- Whether to change the brain for either finding is Tharun's decision. Any change needs a dated revision in CHANGE-BRIEF.md first, since the brief forbids changing the scoring.
+- Audit 1's RESTART run calls the reset directly; rerun it through the real pause menu once that exists.
 
 ---
 
 ## Log
 
 - Run 0 (2026-12-17): baseline, 31 runs green; CLAUDE.md updated for A10.
+- Run 1 (2026-12-17): two audits; carry-over across rounds confirmed; low-wind Rivet ignores a defenceless Bolt for 97 ticks.
