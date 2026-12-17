@@ -13,9 +13,9 @@
   - Rivet: `brain.think(dt)`, once per tick in FIGHT when not paused, after `_read_player()` and before `_simulate(dt)` (`main.gd:153-156`).
   - INTRO: main writes a neutral intent for both (`main.gd:147-148`). KO: main writes Bolt's only (`main.gd:164`); Rivet keeps his last intent, which KO/WIN ignore.
   - `_simulate` steps Bolt, then Rivet (`main.gd:180-182`). So a condition that becomes true during tick N is first seen by the brain on tick N+1 (`CHANGE-BRIEF.md` §4).
-- **Rivet's brain today:** `godot/fighter/rivet_brain.gd`, 59 lines, `extends RefCounted`, deterministic if/else (`:2-6`). It is created once in `_ready` (`main.gd:82-83`, `var brain` `:28`) and is not recreated on rematch. `_reset_fighters()` sets `brain.pop_cd = 1.5` if the brain has that property (`main.gd:116-117`). The facts are in `design/a9/BRIEF-FACTS.md`.
-- **Test seam:** every test that loads `main.tscn` replaces `main.brain` before FIGHT, except `test_slice.gd`'s muted/unmuted replay (`fresh(true)`, `godot/tests/test_slice.gd:192-215`). That replay needs the new brain to replay identically per fresh `main.tscn` (`design/a9/BRIEF-FACTS.md` §3).
-- **Debug input:** actions are registered in code (`godot/game/controls.gd:5-19` keys, `:20-25` pad). F1 is `debug_boxes` (`:18`, toggled `main.gd:132-133`, drawn `:261`). F9 and F10 are raw-key debug tools (`godot/game/debug_capture.gd:18`, `debug_vsync.gd:9`). F2 is free; the brief assigns it to `debug_ai` (`CHANGE-BRIEF.md` §4).
+- **Rivet's brain:** `godot/fighter/rivet_brain.gd`, the A9 utility AI (7 actions scored in [0, 1] from `godot/ai/utility_curves.gd`, seeded RNG 4242 breaks ties within 0.02). Created once in `_ready` and not recreated on rematch; `_reset_fighters()` sets `pop_cd = 1.5` and calls `reseed()`. Read-only telemetry: `scores`, `choice`, `ties_broken`. Named scenarios: `godot/ai/scenarios.gd` (`-- --scenario=<name>`).
+- **Test seam:** most tests that load `main.tscn` replace `main.brain` before FIGHT; `test_slice.gd`'s muted/unmuted replay and the A9 rule tests run the real brain.
+- **Debug input:** actions are registered in code (`godot/game/controls.gd:5-19` keys, `:20-25` pad). F1 is `debug_boxes` (`:18`, toggled `main.gd:132-133`, drawn `:261`). F9 and F10 are raw-key debug tools (`godot/game/debug_capture.gd:18`, `debug_vsync.gd:9`). F2 is `debug_ai` (A9 overlay). F3 is free; the A10 brief assigns it to `debug_frames` (frame-data overlay).
 - **A5–A7 presentation still live:** the A7 rig and clips (`fighter.gd:88-119`, `_apply_pose` `:305-330`, `_sync_clips` `:350-369`; clips in `godot/animations/`). The A6 impact bursts and wind steam (`main.gd:228-238`, `:69-70`, `godot/effects/steam_mount.gd`). The A5 tint driver (`godot/fighter/rewind_tint_driver.gd`).
 
 ### Checks, always through the wrapper, from the repository root
@@ -27,7 +27,9 @@
 - A missing test file still exits 0, so read the count line, not only the exit code.
 - After cloning, run `godot --headless --path godot --import` once (`README.md:120`).
 
-**The game** (baseline 18 runs, all green: `evidence/a9/baseline/SUMMARY.txt`):
+**Everything at once:** `./scripts/run-all-checks.sh [summary-file]` runs every check below (game, benchmarks, both teach projects) with `HOME=../scratch-home`, and prints one line per run with exit code, the test's count line and the text of every `ERROR:` line. A10 baseline: 31 runs, 0 unexpected (`evidence/a10/baseline/SUMMARY.txt`). Known, pre-existing ERROR lines: "N resources still in use at exit" (exit-time leak notice) and `Parameter "material" is null` from the headless dummy renderer after `check_props3d.gd` and `test_materials.gd`.
+
+**The game:**
 
 ```bash
 ./scripts/run-test.sh test_slice.gd 60                    # "N checks, N failed" (godot/tests/test_slice.gd:73)
@@ -46,9 +48,11 @@
 ./scripts/run-test.sh cost_effects.gd 60 300              # "cost_effects done, N setup problems" (godot/tests/cost_effects.gd:171)
 ```
 
-New A9 game tests named in the brief: `test_rivet_legacy_pin.gd` (before the swap) and `test_a9_utility_rules.gd` (R1–R5), both `godot/tests/`, run at 60 (`CHANGE-BRIEF.md` §4).
+A9: `./scripts/run-test.sh test_rivet_legacy_pin.gd 60` (27 checks), `./scripts/run-test.sh test_a9_utility_rules.gd 60` (40), `./scripts/run-test.sh cost_ai.gd 60 300`.
 
-**The teaching projects** are planned, not yet created (`CHANGE-BRIEF.md` §5). Each is a standalone project with its own `project.godot` and `tests/`, and the same check file name in both:
+**Save-touching runs** always use the scratch HOME (`CHANGE-BRIEF.md` §3): `HOME="$PWD/../scratch-home" ./scripts/run-test.sh <test> 60`.
+
+**The A9 teaching projects** stay and must keep passing. Each is a standalone project with its own `project.godot` and `tests/`, and the same check file name in both:
 
 ```bash
 GODOT_PROJECT=teach/solution ./scripts/run-test.sh test_ex1_considerations.gd 60   # must PASS (teach/solution/tests/)
@@ -97,21 +101,23 @@ Exactly one writer per property. The brain reads game state and writes only `me.
 - Input in tests: `Input.parse_input_event()`; actions exist only after `controls.gd` registers them (`InputMap.has_action`).
 - If you are unsure a property exists in this version, say so instead of guessing, or check it with `ClassDB` in a headless script and report the result.
 
-## Out of scope
+## Handoff
 
-This change replaces Rivet's brain and adds a debug view (`CHANGE-BRIEF.md` §4, Boundaries). It must not touch:
+Every A10 run starts by reading `HANDOFF.md` and rerunning every test it lists, and ends by rewriting it: files changed, exact commands and real results, what the next run may rely on, and what is unverified.
 
-- `fighter.gd`: player movement, collision, the state machine, timings, wind/health numbers, attacks, hitboxes, hitstop. The A7 rig and clip sync are also off limits.
-- Body separation (`main.gd:184-190`), round flow, pause/mute logic, arena bounds, and existing key bindings. The only allowed `controls.gd` change is one new `debug_ai` action on F2.
-- The A5 shaders and tint, the A6 effects, `godot/project.godot`, assets, and `GDD.md` (the brief records the randomness revision instead).
-- Existing tests and their expectations. The legacy pin is committed before the swap; its re-pin is a separate commit after the swap.
+## Out of scope (A10, `CHANGE-BRIEF.md` §9)
 
-Allowed in the game change: `godot/fighter/rivet_brain.gd` (keeps `me`, `think(dt)`, `pop_cd`), new helpers under `godot/fighter/` or `godot/ai/`, the overlay (for example `godot/ui/ai_debug_overlay.gd`), and a minimal hookup in `main.gd` (overlay toggle, RNG re-seed in `_reset_fighters()`, named scenario setups). Also new tests in `godot/tests/`.
+Must not change unless a dated revision in the brief says why first:
 
-## Unconfirmed
+- `fighter.gd` (movement, state machine, timings, numbers, hitboxes, the A7 rig and clip sync).
+- The A9 brain's scoring (`rivet_brain.gd`, `utility_curves.gd`).
+- The A5 shaders (`godot/shaders/`), the A6 effect scenes, the A7 clips, `scripts/run-test.sh`, existing key bindings.
+- Every existing test and its expected values.
 
-- `teach/`, both projects and the three checks do not exist yet; the commands above are the brief's plan.
-- The brief does not say how the brain exposes its scores (for the overlay and the tests), or where named scenario setups live and how a test or the film loads them.
-- The seed: the brief gives both "fixed base seed + instance index" and `seed = 4242`. With one agent, these agree only if the base seed is 4242 and the index is 0.
-- Not fixed by the brief: `retreat_wall_x` (presumably the wall behind Rivet, `arena_min`/`arena_max` = 132/500, `main.gd:13, 59-60`) and R4's attack cooldown value (the old brain used 0.75 s, `rivet_brain.gd:58`).
-- The cost script for one agent (`cost_effects.gd` freezes the brain, `:87`) has not been written.
+Allowed: `main.gd` (save, fight timer, menus, scene switch), `hud.gd` (title and KO text), one new `debug_frames` action on F3 in `controls.gd`, new files under `godot/game/`, `godot/ui/`, `godot/prop_room/`, `godot/tests/`, `audit/`, plus `export_presets.cfg`.
+
+## Save and export facts (A10)
+
+- `user://` is `~/Library/Application Support/Godot/app_userdata/walker-tinknockout/`. Every Godot run, tests included, writes `logs/godot.log` there unless HOME is overridden.
+- Tests never touch the real save: the save path is injectable, empty under `--script` unless a test sets it.
+- Export templates for 4.7.2 are downloaded (SHA-512 checked) but installed only after the no-template export attempt is recorded.
