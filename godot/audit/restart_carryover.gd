@@ -40,6 +40,9 @@ class FwdSpy extends Spy:
 		set(v): inner.pop_cd = v
 	func reseed() -> void:
 		inner.reseed()
+	func new_round() -> void:          # A10 Run 7: forward the new reset too (v5 lacked it)
+		if inner.has_method("new_round"):
+			inner.new_round()
 
 func _initialize() -> void:
 	print("audit restart_carryover: does a new round start like round 1, for the brain?")

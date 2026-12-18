@@ -132,3 +132,10 @@ _(Dated revisions go below this line; the text above is not rewritten.)_
 - **Not predicted by §5:** with the templates installed, `--export-release "macOS"` refused to export: "Cannot export for universal or arm64 if ETC2 ASTC texture format is disabled" (`evidence/a10/export/export-release-v1-etc2-astc-off.log`).
 - **Change:** one line in `godot/project.godot`, `textures/vram_compression/import_etc2_astc=true`. Re-importing changed the four A5 metal-plate `.import` files (the toy boxes' material), which now also store ETC2/ASTC data. The renderer is unchanged.
 - **Rechecked after the change:** every suite (run-all-checks, 34 runs, 0 unexpected, including `test_materials` 55/0 and `check_props3d` PASS). HUMAN CHECK still owed: the toy boxes' look in the exported build's prop room, against A5's controlled-values verdict.
+
+### Revision 3 — 2026-12-17 (Run 7, the audit response)
+
+- **Recorded by:** Claude. These are facts found while implementing revision 1 A and B; Tharun to confirm.
+- **A is implemented:** `rivet_brain.new_round()`, called from `_reset_fighters()`. Audit 1 rerun (`restart_carryover_v6_after_fix.log`): a rematch, a direct restart and a menu restart now match a fresh launch tick for tick until tick 111. There the carried combo, as A9 specified, gives cutlass@111 instead of jab@111.
+- **B is implemented as R6:** a `helpless` consideration in `rivet_brain.gd`, which applies only while `retreating`. **Correction to Run 1's write-up:** in audit 2's original 20-wind case, Rivet retreats from tick 0, so Bolt is already at least 144 px away when he goes EMPTY. He is out of reach, and R6 ("in reach") does not change that case, by design. A cornered case added in Run 7 shows the gap R6 closes: the a9 brain rewinds through all 97 ticks next to a defenceless Bolt, while the A10 brain jabs on tick 35 and hits on tick 40. That is the earliest the 0.6 s opening guard allows; until then Rivet stands idle for 6 ticks (`helpless_in_sight_v3_a9_brain.log`, `_v4_after_fix.log`).
+- **Open for Tharun:** whether a low-wind Rivet should also step in toward a defenceless Bolt just out of reach. That is not built.

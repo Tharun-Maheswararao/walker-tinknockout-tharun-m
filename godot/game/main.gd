@@ -151,6 +151,8 @@ func _reset_fighters() -> void:
 		brain.pop_cd = 1.5
 	if brain and brain.has_method("reseed"):
 		brain.reseed()   # A9 (plan D3): every round replays the same tie-breaks
+	if brain and brain.has_method("new_round"):
+		brain.new_round()   # A10 (brief revision 1, A): no retreat or cooldown carried into a new round
 	if scenario != "" and not preload("res://ai/scenarios.gd").apply(self, scenario, brain):
 		push_warning("unknown --scenario=%s" % scenario)
 	winner = null

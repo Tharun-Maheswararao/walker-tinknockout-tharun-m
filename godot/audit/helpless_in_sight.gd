@@ -20,11 +20,16 @@ func _initialize() -> void:
 	await process_frame
 	for w in [100.0, 40.0, 20.0]:
 		await one(w)
+	# Added in Run 7: in the wind-20 case above Rivet starts retreating on tick 0, so
+	# Bolt is already >= 144 px away when he goes EMPTY: out of reach. This case puts a
+	# low-wind Rivet IN reach of a defenceless Bolt: cornered at the right wall.
+	for w in [20.0, 10.0]:
+		await one(w, 456.0, 500.0)
 	print("\naudit helpless_in_sight done, %d setup problems" % problems)
 	quit(problems)
 
-func one(rivet_wind: float) -> void:
-	var r = await fresh(200, 300, rivet_wind)
+func one(rivet_wind: float, bolt_x := 200.0, rivet_x := 300.0) -> void:
+	var r = await fresh(bolt_x, rivet_x, rivet_wind)
 	var main = r[0]; var lg = r[1]; var spy = r[3]
 	main.bolt.wind = 5.0                 # SETUP: one jab empties him
 	tap(lg, 2, KEY_J)                    # tick 2: a tap scheduled on tick 0 is parsed during INTRO and arrives held
@@ -50,7 +55,7 @@ func one(rivet_wind: float) -> void:
 		counts[c] = counts.get(c, 0) + 1
 		min_gap = minf(min_gap, gap(e.saw))
 	var hits_in: Array = lg.hits.filter(func(h): return h[1] == "rivet" and h[0] > t_in and h[0] <= t_out)
-	print("\nRivet wind %.0f: Bolt EMPTY ticks %d..%d (%d ticks)" % [rivet_wind, t_in, t_out, t_out - t_in])
+	print("\nRivet wind %.0f, Bolt x %.0f, Rivet x %.0f: Bolt EMPTY ticks %d..%d (%d ticks)" % [rivet_wind, bolt_x, rivet_x, t_in, t_out, t_out - t_in])
 	print("  Rivet's wind entering the window: %.1f; min gap seen %.1f px" % [spy.seen[mini(t_in + 1, spy.seen.size() - 1)].saw.rwind, min_gap])
 	print("  Rivet's choices in the window: %s" % counts)
 	print("  Rivet hits on Bolt in the window: %s" % (hits_in if hits_in.size() > 0 else "none"))

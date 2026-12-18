@@ -44,3 +44,12 @@ HOME="$PWD/../scratch-home" timeout 120 godot --headless --fixed-fps 60 --path g
 ## What these do not show
 
 Whether either behaviour feels wrong to a player. Both need a human decision, and a human check in play.
+
+## After Run 7 (2026-12-17): the response, and a correction
+
+Tharun chose, in chat, after reading the sections above: (A) reset the retreat and the opening guard every round, keeping the combo carry-over; (B) a new rule R6, punish a defenceless Bolt in reach. See CHANGE-BRIEF.md revisions 1 and 3.
+
+- **Audit 1** (`restart_carryover_v6_after_fix.log`): REMATCH, RESTART and MENU all start with retreating false and cooldown 0.600, and match FRESH until tick 111 (cutlass vs jab, the carried combo). One more instrument fix: v5 (`restart_carryover_v5_spy_lacked_new_round.log`) still showed the old carry-over, because the audit's Spy did not forward the new `new_round()`.
+- **Audit 2, a correction:** the table above says Rivet "ignores a helpless Bolt for the whole window" at 20 wind. That is true, but he was at least 144 px away the whole time, so Bolt was not "in front of him", out of reach of any strike. R6 as decided ("in reach") leaves that case unchanged (`helpless_in_sight_v4_after_fix.log`, row 3).
+- **Audit 2's added cornered case** (Rivet at the right wall, Bolt 44 px away): the a9 brain rewinds through all 97 ticks (`helpless_in_sight_v3_a9_brain.log`). The A10 brain jabs and hits on tick 40, and at 10 wind it rewinds to 12+ and then hits on tick 42 (`helpless_in_sight_v4_after_fix.log`).
+- **Pinned by `godot/tests/test_a10_round_rules.gd`:** 17/0 on the A10 brain, and 4 failures on the a9 brain (`evidence/a10/run7/test_a10_round_rules_on_a9_brain_v2.log`). Its v1 let the a9 brain pass the "jabs the defenceless Bolt" check by jabbing after the window had ended; v2 bounds it to the window.

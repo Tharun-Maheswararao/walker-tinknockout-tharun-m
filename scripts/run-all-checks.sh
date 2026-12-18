@@ -72,7 +72,7 @@ run godot test_a9_utility_rules.gd 60
 # --- A10 additions (each listed once it exists)
 # test_save_isolation also runs once with the real HOME: it must leave the real save alone
 [ -f godot/tests/test_save_isolation.gd ] && REAL_HOME_RUN=1 run godot test_save_isolation.gd 60
-for t in test_save_store.gd test_save_isolation.gd test_menus.gd test_prop_room.gd test_frame_overlay.gd; do
+for t in test_a10_round_rules.gd test_save_store.gd test_save_isolation.gd test_menus.gd test_prop_room.gd test_frame_overlay.gd; do
 	[ -f "godot/tests/$t" ] && run godot "$t" 60
 done
 # --- benchmarks (no pass/fail; exit = setup problems)
