@@ -1,0 +1,13 @@
+# exported app inspection 2026-12-17 21:40
+zip sha256: 953b842d104937d416bc6fe9c95557c72f6ad947d57fe5cf4279d724facdc676
+build/macos/unzipped/walker-tinknockout.app/Contents/MacOS/walker-tinknockout: Mach-O universal binary with 2 architectures: [x86_64:Mach-O 64-bit executable x86_64] [arm64]
+build/macos/unzipped/walker-tinknockout.app/Contents/MacOS/walker-tinknockout (for architecture x86_64):	Mach-O 64-bit executable x86_64
+build/macos/unzipped/walker-tinknockout.app/Contents/MacOS/walker-tinknockout (for architecture arm64):	Mach-O 64-bit executable arm64
+Executable=/Users/tharunmaheswararao/Documents/csye7270/walker-tinknockout-tharun-m/build/macos/unzipped/walker-tinknockout.app/Contents/MacOS/walker-tinknockout
+Identifier=edu.northeastern.csye7270.tinknockout
+Format=app bundle with Mach-O universal (x86_64 arm64)
+CodeDirectory v=20500 size=643046 flags=0x10002(adhoc,runtime) hashes=20084+7 location=embedded
+Signature=adhoc
+Info.plist entries=25
+TeamIdentifier=not set
+Runtime Version=11.3.0

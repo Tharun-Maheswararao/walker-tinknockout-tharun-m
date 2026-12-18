@@ -125,3 +125,10 @@ _(Dated revisions go below this line; the text above is not rewritten.)_
 - **C. Save rule added: unreadable file.** A save file that exists but cannot be opened is treated like a newer one: warn, keep defaults, and never overwrite it for the session, because its version cannot be known.
 - **D. Save rule added: equal times.** Godot 4.7.2's JSON float parse is off by one unit in the last place for 18,393 of 215,999 tick times (`evidence/a10/save/json-float-roundtrip.txt`). So times within 1e-6 s count as equal, and the file is written at full precision. Without this, equalling the best after a relaunch counted as a new best.
 - **Run order:** A and B are Run 7, after the export run, as §9 planned.
+
+### Revision 2 — 2026-12-17 (Run 6, the export)
+
+- **Recorded by:** Claude, as a fact found during Run 6. Tharun to confirm.
+- **Not predicted by §5:** with the templates installed, `--export-release "macOS"` refused to export: "Cannot export for universal or arm64 if ETC2 ASTC texture format is disabled" (`evidence/a10/export/export-release-v1-etc2-astc-off.log`).
+- **Change:** one line in `godot/project.godot`, `textures/vram_compression/import_etc2_astc=true`. Re-importing changed the four A5 metal-plate `.import` files (the toy boxes' material), which now also store ETC2/ASTC data. The renderer is unchanged.
+- **Rechecked after the change:** every suite (run-all-checks, 34 runs, 0 unexpected, including `test_materials` 55/0 and `check_props3d` PASS). HUMAN CHECK still owed: the toy boxes' look in the exported build's prop room, against A5's controlled-values verdict.

@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://mc4oyn0enukv"
 path.s3tc="res://.godot/imported/metal_plate_nor_gl_1k.png-be99bb37d78ffe5feffe6c5c5e59a0fc.s3tc.ctex"
+path.etc2="res://.godot/imported/metal_plate_nor_gl_1k.png-be99bb37d78ffe5feffe6c5c5e59a0fc.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/textures/metal_plate/metal_plate_nor_gl_1k.png"
-dest_files=["res://.godot/imported/metal_plate_nor_gl_1k.png-be99bb37d78ffe5feffe6c5c5e59a0fc.s3tc.ctex"]
+dest_files=["res://.godot/imported/metal_plate_nor_gl_1k.png-be99bb37d78ffe5feffe6c5c5e59a0fc.s3tc.ctex", "res://.godot/imported/metal_plate_nor_gl_1k.png-be99bb37d78ffe5feffe6c5c5e59a0fc.etc2.ctex"]
 
 [params]
 
