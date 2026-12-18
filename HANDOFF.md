@@ -2,36 +2,47 @@
 
 Each run rewrites the "Latest run" section and adds one line to the log at the bottom. The next run starts by reading this file and rerunning every command listed under "Tests to rerun".
 
-## Latest run: Run 1, audits of the A9 brain in the finished game (2026-12-17)
+## Latest run: Run 2, persistence (2026-12-17)
 
 - **Who:** Claude (Opus 5.5), interactive desktop session.
-- **Files added:** `godot/audit/restart_carryover.gd`, `godot/audit/helpless_in_sight.gd` (with `.uid`), `evidence/a10/audit/` (four logs and `SUMMARY.md`).
-- **Game code changed:** none.
+- **Files added:** `godot/game/save_store.gd` (`class_name SaveStore`), `godot/tests/test_save_store.gd`, `godot/tests/test_save_isolation.gd` (all with `.uid`), `evidence/a10/save/json-float-roundtrip.txt`, `evidence/a10/run2/`.
+- **Files changed:**
+  - `godot/game/main.gd`: `save`, `fight_ticks`, `last_win_s`, `save_path()`, `best_text()`, `_record_result()`, and `fight_ticks` reset on FIGHT.
+  - `godot/ui/hud.gd`: the best time on the title, the time or "NEW BEST!" on KO, and a save warning line.
+  - `scripts/run-all-checks.sh`: a real-HOME isolation run, plus a check for stray save files.
+  - `CHANGE-BRIEF.md`: revision 1, committed `1abb64c`.
 
 ### Tests to rerun
 
 ```bash
 godot --headless --path godot --import
 ./scripts/run-all-checks.sh
-HOME="$PWD/../scratch-home" timeout 120 godot --headless --fixed-fps 60 --path godot --script res://audit/restart_carryover.gd
-HOME="$PWD/../scratch-home" timeout 120 godot --headless --fixed-fps 60 --path godot --script res://audit/helpless_in_sight.gd
+HOME="$PWD/../scratch-home" ./scripts/run-test.sh test_save_store.gd 60
+./scripts/run-test.sh test_save_isolation.gd 60
+HOME="$PWD/../scratch-home" ./scripts/run-test.sh test_save_isolation.gd 60
 ```
 
-### Real results
+### Real results (`evidence/a10/run2/SUMMARY.txt`)
 
-- run-all-checks: unchanged from Run 0 (31 runs, 0 unexpected); no game file changed.
-- Audit 1: a rematch or a mid-fight restart carries `retreating` true and `combo` 1 into the new round. Tick 0 is a rewind at full wind, and the attack order becomes jab, cutlass, jab instead of jab, jab, cutlass.
-- Audit 2: at 20 wind, Rivet retreats and rewinds for all 97 ticks of a defenceless Bolt's EMPTY window and never strikes.
-- Each audit prints "N setup problems"; both ended with 0. Other ERROR line: "N resources still in use at exit", the same as the baseline.
+- run-all-checks: 33 runs, 0 unexpected; no save file written under the scratch HOME by any suite.
+- `test_save_store`: 42/0. The groups: RT 8, MI 3, CO 13, NV 5, UW 3, GM 10.
+- `test_save_isolation`: 4/0 with the real HOME and 5/0 with the scratch HOME. The real save file was absent before and after.
+- ERROR lines: only "N resources still in use at exit". The `WARNING: SaveStore: ...` lines in `test_save_store`'s log are the expected warnings of the corrupt, newer and unwritable cases.
+- **Failures on the way, all fixed:**
+  - My test's `write()` helper did not create subfolders, so 14 checks failed.
+  - The real bug: the default 15-digit JSON did not round-trip a time. Even full precision is off by one unit in the last place for 8.5% of tick times in Godot 4.7.2, so equal times now use a 1e-6 s tolerance.
+  - The real brain blocked the isolation test's jab (R2), so that test now uses a stand-in brain.
 
 ### The next run may rely on
 
-- The audits work through the real loop. Audit 1's `FwdSpy` must be used by any test that resets a round with a wrapped brain, because the plain A9 Spy hides `pop_cd` and `reseed()` from `_reset_fighters()`.
+- `main.save` is a `SaveStore`. Its path is `""` under `--script`, `-- --save-path=<p>` if given, or `user://tin_knockout_save.json` otherwise.
+- Tests inject a path with `main.save = SaveStore.new(p); main.save.load_save()`.
+- `main.best_text()` is the one string for the best time.
 
-### Unverified / open
+### Unverified
 
-- Whether to change the brain for either finding is Tharun's decision. Any change needs a dated revision in CHANGE-BRIEF.md first, since the brief forbids changing the scoring.
-- Audit 1's RESTART run calls the reset directly; rerun it through the real pause menu once that exists.
+- HUMAN CHECK still to do: quit, relaunch and confirm the best time, in the editor run and later in the exported build.
+- The isolation test has only seen the real save file absent. Rerun it after Tharun's first real win, so it compares an existing file's MD5 and modified time.
 
 ---
 
@@ -39,3 +50,4 @@ HOME="$PWD/../scratch-home" timeout 120 godot --headless --fixed-fps 60 --path g
 
 - Run 0 (2026-12-17): baseline, 31 runs green; CLAUDE.md updated for A10.
 - Run 1 (2026-12-17): two audits; carry-over across rounds confirmed; low-wind Rivet ignores a defenceless Bolt for 97 ticks.
+- Run 2 (2026-12-17): SaveStore + main/HUD hookup; save 42/0, isolation 4/0 and 5/0; JSON float round-trip bug found and fixed.

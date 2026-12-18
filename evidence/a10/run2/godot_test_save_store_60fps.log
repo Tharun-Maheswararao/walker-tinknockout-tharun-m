@@ -1,0 +1,220 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+test_save_store: save rules (CHANGE-BRIEF.md §3)
+  scratch folder: /var/folders/s7/7l0gx5gs4qg5p6yxs3df4d6r0000gn/T/tinknockout-save-tests-45016
+
+RT round trip
+  PASS  RT a new path loads as missing with no best
+  PASS  RT the first win is a new best
+  PASS  RT the file holds version 1 and best 42.5: {  "best_win_s": 42.5,  "version": 1}
+  PASS  RT no .tmp file is left after the rename
+  PASS  RT a second store (a relaunch) reads best 42.5
+  PASS  RT a slower win is not a best and the file is unchanged
+  PASS  RT a faster win replaces the best: 30.25
+  PASS  RT an unknown key in a valid file is kept on the next write
+
+MI missing file
+  PASS  MI missing: no warning, not read-only
+  PASS  MI the first best creates the folder and the file
+  PASS  MI an empty path is saving OFF: a best is kept in memory, nothing written
+
+CO corrupt files: warn, keep live state, play on; replaced only by a new best
+WARNING: SaveStore: save file /var/folders/s7/7l0gx5gs4qg5p6yxs3df4d6r0000gn/T/tinknockout-save-tests-45016/co/garbage.json is damaged (not valid JSON (line 0: Expected 'true', 'false', or 'null', got 'this')); playing with no best until a new one is set
+     at: push_warning (core/variant/variant_utility.cpp:1033)
+     GDScript backtrace (most recent call first):
+         [0] _fail (res://game/save_store.gd:147)
+         [1] _corrupt (res://game/save_store.gd:142)
+         [2] load_save (res://game/save_store.gd:57)
+         [3] corrupt (res://tests/test_save_store.gd:110)
+         [4] _initialize (res://tests/test_save_store.gd:35)
+  PASS  CO garbage: status corrupt, warned, no best, file untouched by the load
+WARNING: SaveStore: save file /var/folders/s7/7l0gx5gs4qg5p6yxs3df4d6r0000gn/T/tinknockout-save-tests-45016/co/array.json is damaged (not a JSON object); playing with no best until a new one is set
+     at: push_warning (core/variant/variant_utility.cpp:1033)
+     GDScript backtrace (most recent call first):
+         [0] _fail (res://game/save_store.gd:147)
+         [1] _corrupt (res://game/save_store.gd:142)
+         [2] load_save (res://game/save_store.gd:60)
+         [3] corrupt (res://tests/test_save_store.gd:110)
+         [4] _initialize (res://tests/test_save_store.gd:35)
+  PASS  CO array: status corrupt, warned, no best, file untouched by the load
+WARNING: SaveStore: save file /var/folders/s7/7l0gx5gs4qg5p6yxs3df4d6r0000gn/T/tinknockout-save-tests-45016/co/no_version.json is damaged (no version field); playing with no best until a new one is set
+     at: push_warning (core/variant/variant_utility.cpp:1033)
+     GDScript backtrace (most recent call first):
+         [0] _fail (res://game/save_store.gd:147)
+         [1] _corrupt (res://game/save_store.gd:142)
+         [2] load_save (res://game/save_store.gd:63)
+         [3] corrupt (res://tests/test_save_store.gd:110)
+         [4] _initialize (res://tests/test_save_store.gd:35)
+  PASS  CO no_version: status corrupt, warned, no best, file untouched by the load
+WARNING: SaveStore: save file /var/folders/s7/7l0gx5gs4qg5p6yxs3df4d6r0000gn/T/tinknockout-save-tests-45016/co/version_string.json is damaged (version 1 is not a whole number >= 1); playing with no best until a new one is set
+     at: push_warning (core/variant/variant_utility.cpp:1033)
+     GDScript backtrace (most recent call first):
+         [0] _fail (res://game/save_store.gd:147)
+         [1] _corrupt (res://game/save_store.gd:142)
+         [2] load_save (res://game/save_store.gd:66)
+         [3] corrupt (res://tests/test_save_store.gd:110)
+         [4] _initialize (res://tests/test_save_store.gd:35)
+  PASS  CO version_string: status corrupt, warned, no best, file untouched by the load
+WARNING: SaveStore: save file /var/folders/s7/7l0gx5gs4qg5p6yxs3df4d6r0000gn/T/tinknockout-save-tests-45016/co/version_fraction.json is damaged (version 1.5 is not a whole number >= 1); playing with no best until a new one is set
+     at: push_warning (core/variant/variant_utility.cpp:1033)
+     GDScript backtrace (most recent call first):
+         [0] _fail (res://game/save_store.gd:147)
+         [1] _corrupt (res://game/save_store.gd:142)
+         [2] load_save (res://game/save_store.gd:66)
+         [3] corrupt (res://tests/test_save_store.gd:110)
+         [4] _initialize (res://tests/test_save_store.gd:35)
+  PASS  CO version_fraction: status corrupt, warned, no best, file untouched by the load
+WARNING: SaveStore: save file /var/folders/s7/7l0gx5gs4qg5p6yxs3df4d6r0000gn/T/tinknockout-save-tests-45016/co/version_zero.json is damaged (version 0.0 is not a whole number >= 1); playing with no best until a new one is set
+     at: push_warning (core/variant/variant_utility.cpp:1033)
+     GDScript backtrace (most recent call first):
+         [0] _fail (res://game/save_store.gd:147)
+         [1] _corrupt (res://game/save_store.gd:142)
+         [2] load_save (res://game/save_store.gd:66)
+         [3] corrupt (res://tests/test_save_store.gd:110)
+         [4] _initialize (res://tests/test_save_store.gd:35)
+  PASS  CO version_zero: status corrupt, warned, no best, file untouched by the load
+WARNING: SaveStore: save file /var/folders/s7/7l0gx5gs4qg5p6yxs3df4d6r0000gn/T/tinknockout-save-tests-45016/co/best_string.json is damaged (best_win_s fast is not null or a number in (0, 3600]); playing with no best until a new one is set
+     at: push_warning (core/variant/variant_utility.cpp:1033)
+     GDScript backtrace (most recent call first):
+         [0] _fail (res://game/save_store.gd:147)
+         [1] _corrupt (res://game/save_store.gd:142)
+         [2] load_save (res://game/save_store.gd:76)
+         [3] corrupt (res://tests/test_save_store.gd:110)
+         [4] _initialize (res://tests/test_save_store.gd:35)
+  PASS  CO best_string: status corrupt, warned, no best, file untouched by the load
+WARNING: SaveStore: save file /var/folders/s7/7l0gx5gs4qg5p6yxs3df4d6r0000gn/T/tinknockout-save-tests-45016/co/best_negative.json is damaged (best_win_s -3.0 is not null or a number in (0, 3600]); playing with no best until a new one is set
+     at: push_warning (core/variant/variant_utility.cpp:1033)
+     GDScript backtrace (most recent call first):
+         [0] _fail (res://game/save_store.gd:147)
+         [1] _corrupt (res://game/save_store.gd:142)
+         [2] load_save (res://game/save_store.gd:76)
+         [3] corrupt (res://tests/test_save_store.gd:110)
+         [4] _initialize (res://tests/test_save_store.gd:35)
+  PASS  CO best_negative: status corrupt, warned, no best, file untouched by the load
+WARNING: SaveStore: save file /var/folders/s7/7l0gx5gs4qg5p6yxs3df4d6r0000gn/T/tinknockout-save-tests-45016/co/best_too_big.json is damaged (best_win_s 99999.0 is not null or a number in (0, 3600]); playing with no best until a new one is set
+     at: push_warning (core/variant/variant_utility.cpp:1033)
+     GDScript backtrace (most recent call first):
+         [0] _fail (res://game/save_store.gd:147)
+         [1] _corrupt (res://game/save_store.gd:142)
+         [2] load_save (res://game/save_store.gd:76)
+         [3] corrupt (res://tests/test_save_store.gd:110)
+         [4] _initialize (res://tests/test_save_store.gd:35)
+  PASS  CO best_too_big: status corrupt, warned, no best, file untouched by the load
+WARNING: SaveStore: save file /var/folders/s7/7l0gx5gs4qg5p6yxs3df4d6r0000gn/T/tinknockout-save-tests-45016/co/best_missing.json is damaged (no best_win_s field); playing with no best until a new one is set
+     at: push_warning (core/variant/variant_utility.cpp:1033)
+     GDScript backtrace (most recent call first):
+         [0] _fail (res://game/save_store.gd:147)
+         [1] _corrupt (res://game/save_store.gd:142)
+         [2] load_save (res://game/save_store.gd:72)
+         [3] corrupt (res://tests/test_save_store.gd:110)
+         [4] _initialize (res://tests/test_save_store.gd:35)
+  PASS  CO best_missing: status corrupt, warned, no best, file untouched by the load
+WARNING: SaveStore: save file /var/folders/s7/7l0gx5gs4qg5p6yxs3df4d6r0000gn/T/tinknockout-save-tests-45016/co/empty_file.json is damaged (not valid JSON (line 0: Unknown error getting token)); playing with no best until a new one is set
+     at: push_warning (core/variant/variant_utility.cpp:1033)
+     GDScript backtrace (most recent call first):
+         [0] _fail (res://game/save_store.gd:147)
+         [1] _corrupt (res://game/save_store.gd:142)
+         [2] load_save (res://game/save_store.gd:57)
+         [3] corrupt (res://tests/test_save_store.gd:110)
+         [4] _initialize (res://tests/test_save_store.gd:35)
+  PASS  CO empty_file: status corrupt, warned, no best, file untouched by the load
+WARNING: SaveStore: save file /var/folders/s7/7l0gx5gs4qg5p6yxs3df4d6r0000gn/T/tinknockout-save-tests-45016/co/live.json is damaged (best_win_s bad is not null or a number in (0, 3600]); playing with no best until a new one is set
+     at: push_warning (core/variant/variant_utility.cpp:1033)
+     GDScript backtrace (most recent call first):
+         [0] _fail (res://game/save_store.gd:147)
+         [1] _corrupt (res://game/save_store.gd:142)
+         [2] load_save (res://game/save_store.gd:76)
+         [3] corrupt (res://tests/test_save_store.gd:119)
+         [4] _initialize (res://tests/test_save_store.gd:35)
+  PASS  CO a corrupt reload leaves the live best (20.0) as it was
+WARNING: SaveStore: save file /var/folders/s7/7l0gx5gs4qg5p6yxs3df4d6r0000gn/T/tinknockout-save-tests-45016/co/replace.json is damaged (not valid JSON (line 0: Expected 'true', 'false', or 'null', got 'junk')); playing with no best until a new one is set
+     at: push_warning (core/variant/variant_utility.cpp:1033)
+     GDScript backtrace (most recent call first):
+         [0] _fail (res://game/save_store.gd:147)
+         [1] _corrupt (res://game/save_store.gd:142)
+         [2] load_save (res://game/save_store.gd:57)
+         [3] corrupt (res://tests/test_save_store.gd:124)
+         [4] _initialize (res://tests/test_save_store.gd:35)
+  PASS  CO a new best replaces the corrupt file and keeps its bytes in .corrupt
+
+NV newer version: read first, never overwritten
+WARNING: SaveStore: save file version 2 is newer than this game's 1; it will not be overwritten
+     at: push_warning (core/variant/variant_utility.cpp:1033)
+     GDScript backtrace (most recent call first):
+         [0] _fail (res://game/save_store.gd:147)
+         [1] load_save (res://game/save_store.gd:69)
+         [2] newer (res://tests/test_save_store.gd:135)
+         [3] _initialize (res://tests/test_save_store.gd:36)
+  PASS  NV version 2: status newer, read-only, warned, live best not taken from it
+WARNING: SaveStore: new best kept for this session only: the save file is newer and is never overwritten
+     at: push_warning (core/variant/variant_utility.cpp:1033)
+     GDScript backtrace (most recent call first):
+         [0] _fail (res://game/save_store.gd:147)
+         [1] _write (res://game/save_store.gd:105)
+         [2] record_win (res://game/save_store.gd:97)
+         [3] newer (res://tests/test_save_store.gd:137)
+         [4] _initialize (res://tests/test_save_store.gd:36)
+  PASS  NV a win is still a best for the session
+  PASS  NV the version-2 file is byte-for-byte unchanged after the best
+WARNING: SaveStore: save file version 3 is newer than this game's 1; it will not be overwritten
+     at: push_warning (core/variant/variant_utility.cpp:1033)
+     GDScript backtrace (most recent call first):
+         [0] _fail (res://game/save_store.gd:147)
+         [1] load_save (res://game/save_store.gd:69)
+         [2] newer (res://tests/test_save_store.gd:144)
+         [3] _initialize (res://tests/test_save_store.gd:36)
+  PASS  NV version is read first: invalid v1 fields in a v3 file give newer, not corrupt
+WARNING: SaveStore: new best kept for this session only: the save file is newer and is never overwritten
+     at: push_warning (core/variant/variant_utility.cpp:1033)
+     GDScript backtrace (most recent call first):
+         [0] _fail (res://game/save_store.gd:147)
+         [1] _write (res://game/save_store.gd:105)
+         [2] record_win (res://game/save_store.gd:97)
+         [3] newer (res://tests/test_save_store.gd:145)
+         [4] _initialize (res://tests/test_save_store.gd:36)
+  PASS  NV ... and that file is not overwritten either
+
+UW unwritable: warn, keep the best in memory, play on
+WARNING: SaveStore: cannot write /var/folders/s7/7l0gx5gs4qg5p6yxs3df4d6r0000gn/T/tinknockout-save-tests-45016/uw_file/save.json.tmp (error 12); best kept for this session only
+     at: push_warning (core/variant/variant_utility.cpp:1033)
+     GDScript backtrace (most recent call first):
+         [0] _fail (res://game/save_store.gd:147)
+         [1] _write (res://game/save_store.gd:118)
+         [2] record_win (res://game/save_store.gd:97)
+         [3] unwritable (res://tests/test_save_store.gd:154)
+         [4] _initialize (res://tests/test_save_store.gd:37)
+  PASS  UW folder cannot be created: best 15.0 kept, status unwritable, warned
+WARNING: SaveStore: cannot replace /var/folders/s7/7l0gx5gs4qg5p6yxs3df4d6r0000gn/T/tinknockout-save-tests-45016/uw_dir/save.json (error 1); best kept for this session only
+     at: push_warning (core/variant/variant_utility.cpp:1033)
+     GDScript backtrace (most recent call first):
+         [0] _fail (res://game/save_store.gd:147)
+         [1] _write (res://game/save_store.gd:134)
+         [2] record_win (res://game/save_store.gd:97)
+         [3] unwritable (res://tests/test_save_store.gd:159)
+         [4] _initialize (res://tests/test_save_store.gd:37)
+  PASS  UW rename over a folder fails: status unwritable, warned
+  PASS  UW the .tmp file is removed after the failed rename
+
+GM the game: the timer, who counts, test mode
+  PASS  GM under --script main's save path is empty (saving off)
+  PASS  GM HUD text with no best: 'No best yet'
+  PASS  GM Bolt wins in 7 FIGHT ticks: last_win_s 0.11666666666667 = ticks/60
+  PASS  GM the win is written as the best: {  "best_win_s": 0.11666666666666667,  "version": 1}
+  PASS  GM HUD text: 'Fastest win: 0.12 s'
+  PASS  GM after a relaunch the stored best reads back within 1e-9 s, and equalling it is not a new best
+  PASS  GM ... while one tick faster is a new best
+  PASS  GM 90 frames of pause add nothing: 9 FIGHT ticks, 0.150 s
+  PASS  GM a Rivet win writes no file
+  PASS  GM a Bolt win in a --scenario round writes no file
+  group RT  8 passed, 0 failed
+  group MI  3 passed, 0 failed
+  group CO  13 passed, 0 failed
+  group NV  5 passed, 0 failed
+  group UW  3 passed, 0 failed
+  group GM  10 passed, 0 failed
+
+42 checks, 0 failed
+WARNING: 36 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 6 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)

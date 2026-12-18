@@ -26,7 +26,8 @@ count_line() {  # the test's own result line, from its log
 
 run() {  # run <project> <test> <fps> [timeout] [expect: pass|fail]
 	local project="$1" test="$2" fps="$3" to="${4:-120}" expect="${5:-pass}"
-	GODOT_PROJECT="$project" HOME="$scratch" ./scripts/run-test.sh "$test" "$fps" "$to" > /dev/null 2>&1
+	local home="$scratch"; [ "${REAL_HOME_RUN:-0}" = 1 ] && home="$HOME"
+	GODOT_PROJECT="$project" HOME="$home" ./scripts/run-test.sh "$test" "$fps" "$to" > /dev/null 2>&1
 	local code=$?
 	local tag; [ "$fps" = realtime ] && tag=realtime || tag="${fps}fps"
 	local log="logs/$(basename "$project")_$(basename "$test" .gd)_${tag}.log"
@@ -37,8 +38,9 @@ run() {  # run <project> <test> <fps> [timeout] [expect: pass|fail]
 	if [ "$expect" = pass ] && [ "$code" -ne 0 ]; then verdict=UNEXPECTED; fi
 	if [ "$expect" = fail ] && { [ "$code" -eq 0 ] || [ "$script_errs" -ne 0 ]; }; then verdict=UNEXPECTED; fi
 	[ "$verdict" = ok ] || bad=$((bad + 1))
-	printf '%s %s %s | expect %s | exit %d | ERROR lines %s | %s | %s\n' \
-		"$project" "$test" "$fps" "$expect" "$code" "$errs" "$(count_line "$log")" "$verdict" >> "$out"
+	local h=""; [ "${REAL_HOME_RUN:-0}" = 1 ] && h=" (real HOME)"
+	printf '%s %s %s%s | expect %s | exit %d | ERROR lines %s | %s | %s\n' \
+		"$project" "$test" "$fps" "$h" "$expect" "$code" "$errs" "$(count_line "$log")" "$verdict" >> "$out"
 	[ -n "$errtxt" ] && printf '    ERROR text: %s\n' "$errtxt" >> "$out"
 	return 0
 }
@@ -68,6 +70,8 @@ run godot test_wind_key_cycle_readback.gd 60
 run godot test_rivet_legacy_pin.gd 60
 run godot test_a9_utility_rules.gd 60
 # --- A10 additions (each listed once it exists)
+# test_save_isolation also runs once with the real HOME: it must leave the real save alone
+[ -f godot/tests/test_save_isolation.gd ] && REAL_HOME_RUN=1 run godot test_save_isolation.gd 60
 for t in test_save_store.gd test_save_isolation.gd test_menus.gd test_prop_room.gd test_frame_overlay.gd; do
 	[ -f "godot/tests/$t" ] && run godot "$t" 60
 done
@@ -80,5 +84,12 @@ for t in test_ex1_considerations.gd test_ex2_selection.gd test_ex3_debug_boundar
 	run teach/starter "$t" 60 120 fail
 done
 
+# CHANGE-BRIEF.md §8 predicted failure 2: did any suite write a save through game code?
+stray=$(find "$scratch/Library/Application Support/Godot/app_userdata/walker-tinknockout" -name 'tin_knockout_save.json*' 2>/dev/null)
+if [ -n "$stray" ]; then
+	echo "save files written by the suites under the scratch HOME: $stray | UNEXPECTED" >> "$out"; bad=$((bad + 1))
+else
+	echo "save files written by the suites under the scratch HOME: none | ok" >> "$out"
+fi
 echo "unexpected results: $bad" >> "$out"
 exit $bad

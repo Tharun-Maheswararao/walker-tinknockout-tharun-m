@@ -44,6 +44,8 @@ func _draw_hud() -> void:
 		_center("TIN KNOCKOUT", 130, 44)
 		_center("tin toys fight after closing time", 160, 13, Color.WHITE)
 		_center("ENTER to start", 210, 16, Color.WHITE)
+		_center(game.best_text(), 236, 13, Color("#ffd27a"))
+		_save_warning()
 		_center("A/D move   J jab   K cutlass   L pop-gun   I block   S rewind (hold)", 300, 11, Color(1, 1, 1, 0.8))
 		_center("Esc pause   M music   N effects   F1 hitboxes", 318, 11, Color(1, 1, 1, 0.8))
 		_mutes()
@@ -78,7 +80,16 @@ func _draw_hud() -> void:
 			_center("K.O.", 140, 56)
 			_center(("BOLT" if game.winner == b else "RIVET") + " WINS", 172, 18, Color.WHITE)
 			_center("R - rematch", 198, 13, Color.WHITE)
+			if game.last_win_s != null:
+				_center(("NEW BEST!  %.2f s" if game.last_win_new_best else "Time %.2f s") % game.last_win_s
+					+ ("" if game.last_win_new_best else "   (" + game.best_text() + ")"), 222, 13, Color("#ffd27a"))
+			_save_warning()
 	_mutes()
+
+## A10: a save problem is shown, never fatal (CHANGE-BRIEF.md §3: warn and stay playable).
+func _save_warning() -> void:
+	if game.save != null and game.save.last_warning != "":
+		_center("Save: " + game.save.last_warning, 340, 9, Color("#ff8a6a"))
 
 func _mutes() -> void:
 	var y := 352.0

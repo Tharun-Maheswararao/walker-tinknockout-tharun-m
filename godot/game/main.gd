@@ -38,6 +38,10 @@ var shake := 0.0
 var roll := 0.0
 var sparks: Array = []   # [pos, t]
 var fx: Node2D           # drawn above the fighters
+var save: SaveStore      # A10: Bolt's fastest win (game/save_store.gd, CHANGE-BRIEF.md §3)
+var fight_ticks := 0     # A10: unpaused FIGHT ticks this round (the best time's clock)
+var last_win_s = null    # A10: Bolt's time this round if he won it (null otherwise)
+var last_win_new_best := false
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
@@ -90,6 +94,8 @@ func _ready() -> void:
 	for a in OS.get_cmdline_user_args():
 		if a.begins_with("--scenario="):
 			scenario = a.get_slice("=", 1)
+	save = SaveStore.new(save_path())
+	save.load_save()
 
 	sfx = preload("res://audio/sfx.gd").new()
 	add_child(sfx)
@@ -129,10 +135,31 @@ func _reset_fighters() -> void:
 	if scenario != "" and not preload("res://ai/scenarios.gd").apply(self, scenario, brain):
 		push_warning("unknown --scenario=%s" % scenario)
 	winner = null
+	last_win_s = null
+	last_win_new_best = false
+
+## A10 save rule (CHANGE-BRIEF.md §3): a session started with --script (every test)
+## saves nothing unless the test sets a path. `-- --save-path=<p>` picks another file
+## (manual checks); otherwise the player's user:// file.
+static func save_path() -> String:
+	if "--script" in OS.get_cmdline_args() or "-s" in OS.get_cmdline_args():
+		return ""
+	for a in OS.get_cmdline_user_args():
+		if a.begins_with("--save-path="):
+			return a.get_slice("=", 1)
+	return SaveStore.DEFAULT_PATH
+
+## Best time as the HUD shows it.
+func best_text() -> String:
+	if save == null or save.best_win_s == null:
+		return "No best yet"
+	return "Fastest win: %.2f s" % save.best_win_s
 
 func _set_round(s: int) -> void:
 	round_state = s
 	round_t = 0.0
+	if s == R.FIGHT:
+		fight_ticks = 0
 	round_changed.emit(s)
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -169,9 +196,11 @@ func _physics_process(dt: float) -> void:
 				_read_player()
 				brain.think(dt)
 				_simulate(dt)
+				fight_ticks += 1
 				if bolt.is_out() or rivet.is_out():
 					winner = rivet if bolt.is_out() else bolt
 					winner.win()
+					_record_result()
 					music.knockout()
 					roll = 0.45
 					_set_round(R.KO)
@@ -181,6 +210,15 @@ func _physics_process(dt: float) -> void:
 	_effects(dt)
 	hud.redraw()
 	fx.queue_redraw()
+
+## A10: a Bolt win outside a --scenario round is timed in unpaused FIGHT ticks and
+## offered to the save; the save decides whether it is a new best and writes only then.
+func _record_result() -> void:
+	last_win_s = null
+	last_win_new_best = false
+	if winner == bolt and scenario == "":
+		last_win_s = fight_ticks / float(Engine.physics_ticks_per_second)
+		last_win_new_best = save.record_win(last_win_s)
 
 func _read_player() -> void:
 	bolt.intent = {

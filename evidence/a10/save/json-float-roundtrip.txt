@@ -1,0 +1,10 @@
+# A10 Run 2 probe (Claude, 2026-12-17): do game times survive a JSON round trip in Godot 4.7.2?
+# Probe: x = t/60 for every tick count t in 1..215999 (0 to 1 hour), JSON.stringify(x, "", true, true)
+# (full precision), then JSON.parse_string. Godot 4.7.2.stable.official.ed1daf0bf, macOS 15.6.1.
+x=0.11666666666666666852 s=0.11666666666666667 back=0.11666666666666668239 equal=false
+to_float: 0.11666666666666668239 equal=false
+str_to_var: false
+ticks 1..215999 not round-tripping through JSON full precision: 18393
+# Without full_precision the stored text was 0.116666666666667 (15 digits), also not equal.
+# Consequence before the fix: after a relaunch, equalling the stored best counted as a NEW best.
+# Fix (save_store.gd): write full precision, and treat times within 1e-6 s (a tick is 0.0167 s) as equal.
