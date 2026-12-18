@@ -116,3 +116,12 @@ Each run starts from `HANDOFF.md` and the brief, reruns every listed test throug
 ## Revisions
 
 _(Dated revisions go below this line; the text above is not rewritten.)_
+
+### Revision 1 — 2026-12-17 (after Run 1's audits and during Run 2)
+
+- **Recorded by:** Claude. The decisions in A and B are Tharun's, made in chat on 2026-12-17 after reading `evidence/a10/audit/SUMMARY.md`. C and D are Claude's proposals from Run 2, already implemented, and stand unless Tharun rejects them.
+- **A. Round carry-over (audit 1).** Every new round, whether a KO rematch, a pause-menu restart or Start from the title, clears the brain's `retreating` flag and restores the 0.6 s opening guard (`cooldown = 0.6`). `combo` still carries over, as A9 specified. Allowed change: a `new_round()` method in `rivet_brain.gd`, called from `_reset_fighters()`.
+- **B. A defenceless foe (audit 2), new rule R6.** When Bolt is EMPTY within strike range (64 px), Rivet faces him and has wind of at least 12 (one jab's cost), the jab outscores Retreat and Rewind, like R1's low-HP finisher. Allowed change: one consideration and one score term in `rivet_brain.gd`, plus R6 tests. R1-R5 and their tests must stay green.
+- **C. Save rule added: unreadable file.** A save file that exists but cannot be opened is treated like a newer one: warn, keep defaults, and never overwrite it for the session, because its version cannot be known.
+- **D. Save rule added: equal times.** Godot 4.7.2's JSON float parse is off by one unit in the last place for 18,393 of 215,999 tick times (`evidence/a10/save/json-float-roundtrip.txt`). So times within 1e-6 s count as equal, and the file is written at full precision. Without this, equalling the best after a relaunch counted as a new best.
+- **Run order:** A and B are Run 7, after the export run, as §9 planned.
