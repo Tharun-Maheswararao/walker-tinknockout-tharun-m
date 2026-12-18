@@ -1,0 +1,18 @@
+# exported app inspection 2026-12-18 17:01, final zip (supersedes app-inspection.txt, which covers the earlier 734b59d zip)
+zip: build/macos/TinKnockout.zip, 66655976 bytes
+zip sha256: f60de182f51fd13a9f852b282596525abe459f19d5623afa2b8b56b29bcf9ed0
+source rev 2c48f55 (evidence/a10/export/TinKnockout-final.zip.sha256)
+unzipped with ditto -x -k into a scratch folder (shown below as <scratch>)
+<scratch>/walker-tinknockout.app/Contents/MacOS/walker-tinknockout: Mach-O universal binary with 2 architectures: [x86_64:Mach-O 64-bit executable x86_64] [arm64]
+<scratch>/walker-tinknockout.app/Contents/MacOS/walker-tinknockout (for architecture x86_64):	Mach-O 64-bit executable x86_64
+<scratch>/walker-tinknockout.app/Contents/MacOS/walker-tinknockout (for architecture arm64):	Mach-O 64-bit executable arm64
+Executable=<scratch>/walker-tinknockout.app/Contents/MacOS/walker-tinknockout
+Identifier=edu.northeastern.csye7270.tinknockout
+Format=app bundle with Mach-O universal (x86_64 arm64)
+CodeDirectory v=20500 size=643046 flags=0x10002(adhoc,runtime) hashes=20084+7 location=embedded
+Signature=adhoc
+Info.plist entries=25
+TeamIdentifier=not set
+Runtime Version=11.3.0
+Sealed Resources version=2 rules=13 files=3
+Internal requirements count=0 size=12

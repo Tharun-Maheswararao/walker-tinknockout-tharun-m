@@ -8,8 +8,8 @@
 |---|---|
 | **Course** | CSYE 7270 · Fall 2026 · Create a Game Design Document |
 | **Author** | Tharun Maheswararao · maheswararao.t@northeastern.edu |
-| **Version** | 1.0 · 2026-10-19 |
-| **Engine** | Godot 4.7.2 (GDScript, GL Compatibility renderer) |
+| **Version** | 2.0 · 2026-12-17 (Assignment 10); first version 1.0 · 2026-10-19 |
+| **Engine** | Godot 4.7.2 (GDScript, Forward+ renderer since A5; A2–A3 used GL Compatibility) |
 | **Repository** | [github.com/Tharun-Maheswararao/walker-tinknockout-tharun-m](https://github.com/Tharun-Maheswararao/walker-tinknockout-tharun-m) |
 
 > **How to read this document.** This is the design for the whole game I want to build in this class. Version 1.0 (2026-10-19) marked what ran as **Built** and the rest as *Planned*. Version 2.0 (2026-12-17, Assignment 10) replaces those two marks with four labels:
@@ -139,18 +139,18 @@ One full spring can't knock out a full-health opponent. With 100 wind the best y
 
 | Screen | What the player sees | What the player does | Status |
 |---|---|---|---|
-| **Title** | The shop at night, the goldfish bowl, Bolt and Rivet standing still, the waltz playing quietly (−14 dB) | Enter to start | **Built** |
-| **Main menu** | Five options on a shelf label: Story, Versus, Workbench, Options, Credits | Pick a mode | *Planned* |
-| **Night map** | A cross-section of the shop with six lit arenas, one per night (Figure 9), the medals won so far, and the window display growing as toys join | Pick the next night, or replay a won night | *Planned* |
-| **Story panel** | 2–3 still panels in the storyboard style, one caption each | Enter to skip or continue | *Planned* |
-| **VS card** | Bolt and the opponent, their names, and the opponent's "tell" in one line (for example "Clatter: the drum blocks everything in front") | Enter | *Planned* |
-| **Round intro** | "ROUND 1", the bell. Controls stay locked for 1.3 s. | Wait | **Built** |
-| **Fight** | The arena, both fighters, the HUD (Figure 12) | Fight (Section 7.2) | **Built** (no clock yet) |
-| **Pause** | Music muffled under a low-pass filter and 10 dB quieter, as if heard from underwater | Resume, restart bout, move list, quit to the map | **Built** (resume only) |
-| **Round end** | "K.O.", the bell, the music stops dead, the winner's victory pose | Wait; the next round starts automatically | **Built** (one round) |
-| **Victory** | Medal (Brass, Silver or Gold) and what was unlocked | Enter → night map | *Planned* |
-| **"Wound down"** (loss) | Bolt slumped, half-closed eyes | **Rewind** (retry the bout), night map, or quit | *Planned* (the slice uses R for rematch) |
-| **Ending** | Dawn panels, credits | Credits, then Spring Steel mode unlocks | *Planned* |
+| **Title** | The shop at night, the goldfish bowl, Bolt and Rivet standing still, the waltz playing quietly (−14 dB) | Start fight, Prop room or Quit, by keyboard (A10 title menu) | **Tested** (`test_menus.gd`) |
+| **Main menu** | Five options on a shelf label: Story, Versus, Workbench, Options, Credits | Pick a mode | *Proposed* |
+| **Night map** | A cross-section of the shop with six lit arenas, one per night (Figure 9), the medals won so far, and the window display growing as toys join | Pick the next night, or replay a won night | *Proposed* |
+| **Story panel** | 2–3 still panels in the storyboard style, one caption each | Enter to skip or continue | *Proposed* |
+| **VS card** | Bolt and the opponent, their names, and the opponent's "tell" in one line (for example "Clatter: the drum blocks everything in front") | Enter | *Proposed* |
+| **Round intro** | "ROUND 1", the bell. Controls stay locked for 1.3 s. | Wait | **Implemented** |
+| **Fight** | The arena, both fighters, the HUD (Figure 12) | Fight (Section 7.2) | **Tested** (no clock yet) |
+| **Pause** | Music muffled under a low-pass filter and 10 dB quieter, as if heard from underwater | Resume, restart round, quit to title (A10); move list and quit to the map are *Proposed* | **Tested** (`test_menus.gd`, `test_slice.gd`) |
+| **Round end** | "K.O.", the bell, the music stops dead, the winner's victory pose | Wait; the next round starts automatically | **Tested** (one round, then R / Enter for a rematch) |
+| **Victory** | Medal (Brass, Silver or Gold) and what was unlocked | Enter → night map | *Proposed* |
+| **"Wound down"** (loss) | Bolt slumped, half-closed eyes | **Rewind** (retry the bout), night map, or quit | *Proposed* (the game uses R / Enter for a rematch) |
+| **Ending** | Dawn panels, credits | Credits, then Spring Steel mode unlocks | *Proposed* |
 
 ### Round and bout rules
 
@@ -171,13 +171,13 @@ Night map (10 s) → two story panels (20 s) → VS card (5 s) → three rounds 
 
 | Object | What it does | Status |
 |---|---|---|
-| **Fighters** (2) | One player-controlled, one computer- or player 2-controlled. Health 100, a spring (wind), a 50×106 px hurtbox, attack hitboxes. | **Built** |
-| **Projectiles** | Corks from the pop-gun: 10×10 px, 320 px/s, live 2 s, one per press. Planned: darts, Clatter's thrown drumsticks, the Ringmaster's top hat. | **Built** (cork) |
-| **Arena bounds** | The fighters can't leave the arena (in the bowl: x 132 to 500, 368 px wide), and tin bodies can't pass through each other (they stay at least 44 px apart). | **Built** |
-| **Toy box** | Sits at the back of each arena. Every 20 seconds its lid pops open and throws out one pickup (Section 7.3). | *Planned* (3D model built) |
-| **Pickups** | Winding key, oil can, mallet, shield, dart pistol, Golden Key. Walk over one to take it. | *Planned* |
-| **Hazards** | One per arena from Night 2: marching soldiers, the cat's paw, the music-box floor, the train, carousel horses. Each is telegraphed for at least 1.5 s before it hits. | *Planned* |
-| **HUD** | Health bars, spring dials, names, round text, pause and mute icons. Planned: the shop clock, pickup-use pips, medal row. | **Built** (partly) |
+| **Fighters** (2) | One player-controlled, one computer- or player 2-controlled. Health 100, a spring (wind), a 50×106 px hurtbox, attack hitboxes. | **Tested** |
+| **Projectiles** | Corks from the pop-gun: 10×10 px, 320 px/s, live 2 s, one per press. Proposed: darts, Clatter's thrown drumsticks, the Ringmaster's top hat. | **Tested** (cork) |
+| **Arena bounds** | The fighters can't leave the arena (in the bowl: x 132 to 500, 368 px wide), and tin bodies can't pass through each other (they stay at least 44 px apart). | **Implemented** |
+| **Toy box** | Sits at the back of each arena. Every 20 seconds its lid pops open and throws out one pickup (Section 7.3). | *Proposed* (the 3D model is in the A10 prop room) |
+| **Pickups** | Winding key, oil can, mallet, shield, dart pistol, Golden Key. Walk over one to take it. | *Proposed* |
+| **Hazards** | One per arena from Night 2: marching soldiers, the cat's paw, the music-box floor, the train, carousel horses. Each is telegraphed for at least 1.5 s before it hits. | *Proposed* |
+| **HUD** | Health bars, spring dials, names, round text, pause and mute icons. Proposed: the shop clock, pickup-use pips, medal row. | **Implemented** (partly) |
 
 ### Asset list
 
@@ -314,18 +314,18 @@ The fun is the gamble of the spring: the satisfying *clang* when a cutlass lands
 
 | Action | Keyboard | Gamepad | Wind | What it does | Status |
 |---|---|---|---|---|---|
-| **Walk** | A / D or ← / → | D-pad | −3 per second | 110 px/s. **You turn to face the way you walk**, so backing off turns your back. | **Built** |
-| **Jab** | J | X | −12 | 7 dmg. Fast: 0.07 s startup, 0.10 s active, 0.18 s recovery. Connects when the fighters' feet are less than 79 px apart. | **Built** |
-| **Tin cutlass** | K | Y | −22 | 13 dmg, more reach: connects at less than 103 px. 0.14 / 0.12 / 0.30 s. | **Built** |
-| **Cork pop-gun** | L | B | −30 | Fires one cork at 0.10 s: 320 px/s, 10 dmg, crosses the whole bowl in about 1.15 s. | **Built** |
-| **Block** (hold) | I or ↑ | RB | 0 | Stops a hit from the **front only**: you take 20 % of its damage and a small push. Hits from behind land. | **Built** |
-| **Rewind** (hold) | S or ↓ | LB | +10 per click | Crank the key at 360°/s: one click per quarter-turn, 4 clicks a second, 0 to 100 in 2.5 s. You can't move or block. | **Built** |
-| **Hop** | Space | A | −8 | A short hop that clears corks, darts, the train and low sweeps | *Planned* (Night 3) |
-| **Wind-Up Special** | K + L together | Y + B | −50 | One signature move per fighter (Section 7.3) | *Planned* |
-| Pause / mute music / mute effects | Esc or P / M / N | Start | — | Music and effects mute separately | **Built** |
-| Show hitboxes | F1 | — | — | Hurtboxes in green, hitboxes in red | **Built** |
+| **Walk** | A / D or ← / → | D-pad | −3 per second | 110 px/s. **You turn to face the way you walk**, so backing off turns your back. | **Tested** |
+| **Jab** | J | X | −12 | 7 dmg. Fast: 0.07 s startup, 0.10 s active, 0.18 s recovery. Connects when the fighters' feet are less than 79 px apart. | **Tested** |
+| **Tin cutlass** | K | Y | −22 | 13 dmg, more reach: connects at less than 103 px. 0.14 / 0.12 / 0.30 s. | **Tested** |
+| **Cork pop-gun** | L | B | −30 | Fires one cork at 0.10 s: 320 px/s, 10 dmg, crosses the whole bowl in about 1.15 s. | **Tested** |
+| **Block** (hold) | I or ↑ | RB | 0 | Stops a hit from the **front only**: you take 20 % of its damage and a small push. Hits from behind land. | **Implemented** |
+| **Rewind** (hold) | S or ↓ | LB | +10 per click | Crank the key at 360°/s: one click per quarter-turn, 4 clicks a second, 0 to 100 in 2.5 s. You can't move or block. | **Tested** |
+| **Hop** | Space | A | −8 | A short hop that clears corks, darts, the train and low sweeps | *Proposed* (Night 3) |
+| **Wind-Up Special** | K + L together | Y + B | −50 | One signature move per fighter (Section 7.3) | *Proposed* |
+| Pause / mute music / mute effects | Esc or P / M / N | Start | — | Music and effects mute separately | **Tested** (pause), **Implemented** (mute) |
+| Show hitboxes | F1 | — | — | Hurtboxes in green, hitboxes in red | **Implemented** |
 
-**Rules that make the actions interesting** (all **Built**):
+**Rules that make the actions interesting** (all in the game: wind costs, EMPTY, hitstop and one hit per swing are **Tested** by `test_a7_pins.gd` and `test_slice.gd`; the 1.5× damage, knockdown and 44 px gap are **Implemented**):
 
 - **Wind is paid on the press.** A whiffed or blocked attack still costs its wind.
 - **You can't spend wind you don't have.** At 0 wind you can't walk or attack; the only thing you can do is rewind.
@@ -344,14 +344,14 @@ The fun is the gamble of the spring: the satisfying *clang* when a cutlass lands
 
 | Ability | How it works | Why it is in the game |
 |---|---|---|
-| **Rewind** (**Built**) | Hold to crank; +10 per audible click. Release any time to keep what you have. | The core risk: wind comes back only when you choose to stop. |
-| **Low-wind warning** (**Built**) | Below 25 wind the dial turns red and the waltz slows and drops in pitch, like a music box running down. It recovers when you rewind past 25. | You can feel the danger without looking at the HUD. |
-| **Block** (**Built**) | Front only, 20 % chip. | Defense costs no wind but needs you to face the threat, which conflicts with backing off to rewind. |
-| **Hop** (*Planned*, unlocked on Night 3) | 8 wind; a short arc of about 40 px. You can't attack or block in the air. | Lets you answer corks and hazards with timing instead of only blocking. Gives a way over Clatter's drum. |
-| **Overwind** (*Planned*, unlocked on Night 4) | Keep holding Rewind at 100 and the key keeps turning, slower (2 clicks/s) and with a rising creak, up to 130. While above 100, your next attack does **×1.3 damage**. Overwind drains back to 100 at 5 wind/s. One click past 130 and the spring goes ***sproing***: instant EMPTY. | Rewards players who listen: the creak gets higher with every click, and you have half a second to let go. |
-| **Wind-Up Special** (*Planned*) | K + L together, 50 wind. Bolt's is **Depth Charge**: he stamps his lead boots and a ring of bubbles knocks down anything within 90 px for 16 damage. Each fighter has one. | A big, expensive move that is only safe after you have read the opponent. |
+| **Rewind** (**Tested**) | Hold to crank; +10 per audible click. Release any time to keep what you have. | The core risk: wind comes back only when you choose to stop. |
+| **Low-wind warning** (**Implemented**) | Below 25 wind the dial turns red and the waltz slows and drops in pitch, like a music box running down. It recovers when you rewind past 25. | You can feel the danger without looking at the HUD. |
+| **Block** (**Implemented**) | Front only, 20 % chip. | Defense costs no wind but needs you to face the threat, which conflicts with backing off to rewind. |
+| **Hop** (*Proposed*, unlocked on Night 3) | 8 wind; a short arc of about 40 px. You can't attack or block in the air. | Lets you answer corks and hazards with timing instead of only blocking. Gives a way over Clatter's drum. |
+| **Overwind** (*Proposed*, unlocked on Night 4) | Keep holding Rewind at 100 and the key keeps turning, slower (2 clicks/s) and with a rising creak, up to 130. While above 100, your next attack does **×1.3 damage**. Overwind drains back to 100 at 5 wind/s. One click past 130 and the spring goes ***sproing***: instant EMPTY. | Rewards players who listen: the creak gets higher with every click, and you have half a second to let go. |
+| **Wind-Up Special** (*Proposed*) | K + L together, 50 wind. Bolt's is **Depth Charge**: he stamps his lead boots and a ring of bubbles knocks down anything within 90 px for 16 damage. Each fighter has one. | A big, expensive move that is only safe after you have read the opponent. |
 
-#### Power-ups from the toy box (*Planned*)
+#### Power-ups from the toy box (*Proposed*)
 
 The **toy box** (the Assignment 3 model) sits at the back of every arena from Night 2. Its lid pops open first at 15 s into a round, then every 20 s, and throws one pickup to one of three marked spots on the floor. Walk over a pickup to take it. A weapon pickup **replaces** your cutlass or pop-gun for a few uses, shown as pips under your dial, and then your own weapon comes back.
 
@@ -374,7 +374,7 @@ Pickups are a reason to move instead of turtling, and a second thing to fight ov
 
 | Night | Arena | Opponent | What it teaches | Arena hazard | Unlocked after winning |
 |---|---|---|---|---|---|
-| **1 · Mon** | **The Goldfish Bowl** on the counter (**Built**) | Rivet | Spend, back off, rewind. Punish the opponent who stops to wind. | None (the sunken castle is scenery) | Winding-key pickups |
+| **1 · Mon** | **The Goldfish Bowl** on the counter (**Implemented**) | Rivet | Spend, back off, rewind. Punish the opponent who stops to wind. | None (the sunken castle is scenery) | Winding-key pickups |
 | **2 · Tue** | **Toy Soldier Fort**, bottom shelf | Clatter | Defense has a cost: make him drum himself empty | A line of three marching tin soldiers crosses every 15 s and pushes anyone in its way 60 px | Tin mallet pickup; Clatter in Versus |
 | **3 · Wed** | **The Window Ledge**, in the rain | Hopper | Timing and the new **Hop**: don't throw corks he can hop | **Mothball's paw**: a shadow appears 1.5 s before a swipe that knocks down anything in a 160 px zone. The wet ledge makes you skid 12 px when you stop. | Oil can; Hopper in Versus |
 | **4 · Thu** | **The Music Box** on the middle shelf | Pirouette | Patience: block, wait for EMPTY, punish. New: **Overwind**. | The music-box drum turns, slowly pulling both fighters right at 20 px/s; the comb at the right edge plucks you back | Pirouette in Versus |
@@ -399,12 +399,12 @@ Pickups are a reason to move instead of turtling, and a second thing to fight ov
 
 | Situation | What happens |
 |---|---|
-| **Your health reaches 0** | You lose the **round** (K.O.). Bolt lies flat with X-eyes, the bell rings, the music stops. **Built** |
-| **The shop clock runs out** | The round goes to whoever has the higher health percentage; a tie means a sudden-death round. *Planned* |
-| **You lose 2 rounds** | You lose the **bout** and see the "Wound down" screen: **Rewind** (retry the bout from round 1, unlimited), go back to the night map, or quit. *Planned* (the slice offers R / Enter for a rematch: **Built**) |
-| **Restart on purpose** | Pause → Restart bout. A manual restart doesn't count as a loss, but it does cost the night's Gold medal. *Planned* |
-| **Spring Steel mode** | One lost bout ends the run and sends you back to Night 1. *Planned* |
-| **Double K.O.** | The round is replayed. *Planned* |
+| **Your health reaches 0** | You lose the **round** (K.O.). Bolt lies flat with X-eyes, the bell rings, the music stops. **Tested** |
+| **The shop clock runs out** | The round goes to whoever has the higher health percentage; a tie means a sudden-death round. *Proposed* |
+| **You lose 2 rounds** | You lose the **bout** and see the "Wound down" screen: **Rewind** (retry the bout from round 1, unlimited), go back to the night map, or quit. *Proposed* (the game offers R / Enter for a rematch: **Tested**) |
+| **Restart on purpose** | Pause → Restart bout. A manual restart doesn't count as a loss, but it does cost the night's Gold medal. *Proposed* (A10 has Pause → Restart round, **Tested**; there are no medals yet) |
+| **Spring Steel mode** | One lost bout ends the run and sends you back to Night 1. *Proposed* |
+| **Double K.O.** | The round is replayed. *Proposed* |
 
 Story mode never locks you out: retries are unlimited, and the cost of retrying is only the medal. **Gold** = won with no retries and no rounds lost; **Silver** = no retries; **Brass** = won.
 
@@ -478,8 +478,8 @@ Each arena gets three anchor colours, and a cool blue moonlight rim on the fight
 | **Resolution** | 640×360 viewport, scaled ×2 to a 1280×720 window (×6 for 4K film capture) |
 | **Camera** | Fixed side view of the whole arena; no zoom during play |
 | **Fighter scale** | Bolt is 112 px tall, 31 % of the screen height |
-| **Hit feel** (**Built**) | 0.07 s hitstop, ±3 px screen shake for 0.15 s, a 16-point star spark, a 5° Dutch-angle camera roll on a knockdown |
-| **Animation** | One strong static pose per state, swapped instantly. Motion comes from movement, pushback, shake and the spinning key. Planned: 2-frame squash on hits and a 3-frame walk. |
+| **Hit feel** (**Implemented**; the hitstop is **Tested** by `test_a7_pins.gd`) | 0.07 s hitstop, ±3 px screen shake for 0.15 s, a 16-point star spark, a 5° Dutch-angle camera roll on a knockdown |
+| **Animation** | One strong static pose per state, swapped instantly. Motion comes from movement, pushback, shake and the spinning key. Proposed: 2-frame squash on hits and a 3-frame walk. |
 
 The 3D props from Assignment 3 (Figure 4) are rendered to sprites from the fight camera's angle, so they match the 2D art and light.
 
@@ -495,17 +495,17 @@ The whole game uses one melody, the **shop waltz** (the slice's loop), arranged 
 
 | Where | Arrangement | Status |
 |---|---|---|
-| Title | The waltz, quiet (−14 dB), as if from a music box on another shelf | **Built** |
-| Night 1 · Goldfish Bowl | The waltz at full volume, looping seamlessly | **Built** |
-| Night 2 · Toy Soldier Fort | The melody as a march in 2/4: snare drum and fife | *Planned* |
-| Night 3 · Window Ledge | A slow waltz on celesta, with rain on the glass | *Planned* |
-| Night 4 · Music Box | Played on the music box's own comb, plucked and bright | *Planned* |
-| Night 5 · Train Set | A chugging ragtime version with train-rhythm percussion | *Planned* |
-| Night 6 · Carousel | A carnival band organ playing the waltz in a minor key at 1.5× tempo; in phase 3 it drops to a lone music box | *Planned* |
-| Win / lose stings | Win: the bell and three rising music-box notes. Lose: the music box winding down to a stop. | *Planned* |
-| Ending | The waltz in a major key, full, ending on the shop door's bell at dawn | *Planned* |
+| Title | The waltz, quiet (−14 dB), as if from a music box on another shelf | **Implemented** |
+| Night 1 · Goldfish Bowl | The waltz at full volume, looping seamlessly | **Implemented** |
+| Night 2 · Toy Soldier Fort | The melody as a march in 2/4: snare drum and fife | *Proposed* |
+| Night 3 · Window Ledge | A slow waltz on celesta, with rain on the glass | *Proposed* |
+| Night 4 · Music Box | Played on the music box's own comb, plucked and bright | *Proposed* |
+| Night 5 · Train Set | A chugging ragtime version with train-rhythm percussion | *Proposed* |
+| Night 6 · Carousel | A carnival band organ playing the waltz in a minor key at 1.5× tempo; in phase 3 it drops to a lone music box | *Proposed* |
+| Win / lose stings | Win: the bell and three rising music-box notes. Lose: the music box winding down to a stop. | *Proposed* |
+| Ending | The waltz in a major key, full, ending on the shop door's bell at dawn | *Proposed* |
 
-**Music that reacts to the fight** (**Built**, `audio/music.gd`):
+**Music that reacts to the fight** (**Tested** by `test_slice.gd`, `audio/music.gd`):
 
 | Moment | What the music does |
 |---|---|
@@ -518,23 +518,23 @@ The whole game uses one melody, the **shop waltz** (the slice's loop), arranged 
 
 | Sound | When it plays | Material / feel | Status |
 |---|---|---|---|
-| Round bell | Round start and K.O. | A small brass shop bell | **Built** |
-| Jab | A jab connects | A hollow tin *clang* | **Built** |
-| Cutlass | A cutlass swing connects | A metallic *shing* | **Built** |
-| Cork pop | The pop-gun fires | A cork *pop* | **Built** |
-| Rewind click | Every quarter-turn of the key (+10 wind) | A ratchet click you can count | **Built** |
-| Spring empty | Entering EMPTY | A falling *wrrr-clunk* | **Built** |
-| Block | A hit is blocked | A dull tin *thunk* with a scrape | *Planned* |
-| Hop / landing | Hop and land | A short spring *boing*, then a tin tap | *Planned* |
-| Overwind creak / sproing | Each click past 100; breaking past 130 | A creak that rises in pitch; a twangy coil release | *Planned* |
-| Knockdown | A 0.8 s knockdown | A tin rattle and bounce | *Planned* |
-| Toy box | The lid opens; a pickup lands | A hinge creak and a jack-in-the-box *pop* | *Planned* |
-| Pickups | Grabbing each pickup | A small chime; the winding key is three fast clicks | *Planned* |
-| Hazards | Each warning and hit | Marching drum; cat purr turning into a hiss; train whistle and clatter; carousel organ; cymbal clash | *Planned* |
-| UI | Menu move, select, back | Clock tick; bell ding; a key turning | *Planned* |
-| Ambience | Under each arena | Shop clock ticking, rain on glass, the music-box comb | *Planned* |
+| Round bell | Round start and K.O. | A small brass shop bell | **Tested** |
+| Jab | A jab connects | A hollow tin *clang* | **Tested** |
+| Cutlass | A cutlass swing connects | A metallic *shing* | **Tested** |
+| Cork pop | The pop-gun fires | A cork *pop* | **Tested** |
+| Rewind click | Every quarter-turn of the key (+10 wind) | A ratchet click you can count | **Tested** |
+| Spring empty | Entering EMPTY | A falling *wrrr-clunk* | **Tested** |
+| Block | A hit is blocked | A dull tin *thunk* with a scrape | *Proposed* |
+| Hop / landing | Hop and land | A short spring *boing*, then a tin tap | *Proposed* |
+| Overwind creak / sproing | Each click past 100; breaking past 130 | A creak that rises in pitch; a twangy coil release | *Proposed* |
+| Knockdown | A 0.8 s knockdown | A tin rattle and bounce | *Proposed* |
+| Toy box | The lid opens; a pickup lands | A hinge creak and a jack-in-the-box *pop* | *Proposed* |
+| Pickups | Grabbing each pickup | A small chime; the winding key is three fast clicks | *Proposed* |
+| Hazards | Each warning and hit | Marching drum; cat purr turning into a hiss; train whistle and clatter; carousel organ; cymbal clash | *Proposed* |
+| UI | Menu move, select, back | Clock tick; bell ding; a key turning | *Proposed* |
+| Ambience | Under each arena | Shop clock ticking, rain on glass, the music-box comb | *Proposed* |
 
-### Audio rules (**Built**, kept for every new sound)
+### Audio rules (**Implemented**, kept for every new sound; rule 1 is **Tested** by `test_slice.gd`'s muted and unmuted replay)
 
 1. **Sound never decides game state.** Gameplay sends signals and the audio code listens; a muted or missing sound changes nothing that happens. A test runs the same fight muted and unmuted and checks the end state is identical.
 2. **Exactly one sound per event.** Held buttons and repeated states never re-trigger a sound.
@@ -555,7 +555,7 @@ The whole game uses one melody, the **shop waltz** (the slice's loop), arranged 
 | **Renderer** | **Forward+** on Vulkan (MoltenVK on macOS) since A5, unchanged for export. v1.0 chose GL Compatibility for the web; the A5 shaders and A6 GPU particles made Forward+ the renderer, and the web target was dropped (`CHANGE-BRIEF.md` §5) |
 | **Targets** | macOS: a release export is built and runs headless (**Implemented**, A10, `evidence/a10/export/`); playing the exported build is **Human decision pending**. Windows: *Proposed*. Web: dropped. |
 | **Display** | 640×360 viewport, `canvas_items` stretch mode, 1280×720 default window |
-| **Input** | Keyboard and gamepad. Actions are registered in code by an autoload (`game/controls.gd`), so all bindings are in one readable file. Planned: player 2 bindings and rebinding. |
+| **Input** | Keyboard and gamepad. Actions are registered in code by an autoload (`game/controls.gd`), so all bindings are in one readable file. Proposed: player 2 bindings and rebinding. |
 | **Simulation** | Fixed 60 Hz physics step; the whole fight runs inside `_physics_process` |
 
 ### Architecture

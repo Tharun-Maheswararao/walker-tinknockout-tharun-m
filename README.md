@@ -157,7 +157,7 @@ Known `ERROR:` lines, all present before A10: "N resources still in use at exit"
 | `--export-release` **without** templates | exit 1, "No export template found", as predicted | `evidence/a10/export/export-release-no-templates.log` |
 | Templates installed | `Godot_v4.7.2-stable_export_templates.tpz`, 1,281,349,702 bytes, SHA-512 matches the release's `SHA512-SUMS.txt` | TEST-REPORT.md A10 |
 | `--export-release` with templates, first try | refused: universal/arm64 needs ETC2/ASTC; fixed in `project.godot` (brief revision 2) | `export-release-v1-etc2-astc-off.log` |
-| `--export-release` from `2c48f55` | exit 0: `TinKnockout.zip`, 66,655,976 bytes, universal (x86_64 + arm64), ad-hoc signed | `export-release-final.log`, `app-inspection.txt` |
+| `--export-release` from `2c48f55` | exit 0: `TinKnockout.zip`, 66,655,976 bytes, universal (x86_64 + arm64), ad-hoc signed | `export-release-final.log`, `app-inspection-final.txt` (`app-inspection.txt` covers the earlier `734b59d` zip) |
 | Exported binary, headless 300 frames | exit 0, no script errors | `exported-headless-run-final.log` |
 | **HUMAN CHECK: play the exported app** (a round, the save kept after relaunch, `--print-fps`) | **not done yet** | to be recorded in TEST-REPORT.md A10 |
 
@@ -211,9 +211,9 @@ My own contributions are under the **MIT License**, Copyright (c) 2026 Tharun Ma
 
 ## Films
 
-**A10, Film 1: godot-walkthrough** (what the finished game does). Not made yet; link, filename and SHA-256 to be added.
+**A10, Film 1: godot-walkthrough** (what the finished game does). Rendered 2026-12-18 by a Claude film session; narration approved by me as drafted. `claude-liam-walker-tinknockout-tharun-m-a10-walkthrough.mp4`, 6:43, 3840×2160, 30 fps · SHA-256 `f5712bf9cf53229deb5d5a9afa3964ff1268f2a1613331c1d14b62f68e4d169b`. Upload link to be added after I watch it. Records: `youtube/claude-liam-walker-tinknockout-tharun-m-a10-walkthrough/`.
 
-**A10, Film 2: godot-gdd** (why it is specified that way, the pitch ledger, the five capacities). Not made yet; link, filename and SHA-256 to be added.
+**A10, Film 2: godot-gdd** (why it is specified that way, the pitch ledger, the five capacities). Rendered 2026-12-18 by a Claude film session; narration approved by me as is on 2026-12-17. It shows `GDD.md` as of `e29ac3c`; the next documents commit fixes the stale v1.0 header, renderer and pause row and the leftover **Built** marks that the film points out. `claude-liam-walker-tinknockout-tharun-m-a10-gdd.mp4`, 12:24, 3840×2160, 30 fps · SHA-256 `abb76fc417c3d3f5e68fcfd923b9683aac5e24345996e8c5b20b4f0b8a9f8698`. Upload link to be added after I watch it. Records: `youtube/claude-liam-walker-tinknockout-tharun-m-a10-gdd/`.
 
 Earlier films:
 - **A2:** [claude-liam-walker-tinknockout-tharun-m-gamedev.mp4](https://drive.google.com/file/d/1vp5DGYY0RXe-cttXE4endf4W7YCuIrck/view?usp=sharing) (Google Drive, 4K, 6:46), SHA-256 `8c6c491bb59df135f083786f04832c0b68c3f74a2b47c13303581a1e86edeb83`, shows `64c037a`. Reel: `youtube/claude-liam-walker-tinknockout-tharun-m-gamedev/`.

@@ -1272,7 +1272,7 @@ Save rules: `CHANGE-BRIEF.md` §3, written before any save code (`ba996e7`), plu
 | Templates | `Godot_v4.7.2-stable_export_templates.tpz` from the 4.7.2 release page; 1,281,349,702 bytes; SHA-512 `ca4d71c4…cb84079` matches `SHA512-SUMS.txt`; installed to `~/Library/Application Support/Godot/export_templates/4.7.2.stable/` (Tharun approved the download) | — | |
 | Release, first try with templates | same | refused: ETC2/ASTC must be enabled for universal/arm64. **Not predicted** (revision 2) | `export-release-v1-etc2-astc-off.log` |
 | Release, final, from `2c48f55` | same | exit 0. `TinKnockout.zip`, 66,655,976 bytes, SHA-256 `f60de182f51fd13a9f852b282596525abe459f19d5623afa2b8b56b29bcf9ed0` | `export-release-final.log`, `TinKnockout-final.zip.sha256` |
-| The app | `file`, `codesign -dv` | `walker-tinknockout.app`, universal (x86_64 + arm64), ad-hoc signed with the hardened runtime, not notarized | `app-inspection.txt` |
+| The app | `file`, `codesign -dv` | `walker-tinknockout.app`, universal (x86_64 + arm64), ad-hoc signed with the hardened runtime, not notarized | `app-inspection-final.txt` (final zip `f60de182…`; `app-inspection.txt` covers the earlier `734b59d` zip) |
 | Exported binary, headless | `walker-tinknockout --headless --quit-after 300` | exit 0, no script errors | `exported-headless-run-final.log` |
 
 **Pack listing, read file by file** (predicted failure 4):
