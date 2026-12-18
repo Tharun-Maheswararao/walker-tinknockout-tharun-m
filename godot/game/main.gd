@@ -42,6 +42,9 @@ var save: SaveStore      # A10: Bolt's fastest win (game/save_store.gd, CHANGE-B
 var fight_ticks := 0     # A10: unpaused FIGHT ticks this round (the best time's clock)
 var last_win_s = null    # A10: Bolt's time this round if he won it (null otherwise)
 var last_win_new_best := false
+var menus                # A10: title and pause menus (ui/menus.gd), keyboard only
+var in_prop_room := false  # A10 Run 4: the 3D prop room is open instead of the fight
+var quit_hook: Callable  # tests set this so Quit does not end the test process
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
@@ -117,6 +120,17 @@ func _ready() -> void:
 	hud = preload("res://ui/hud.gd").new()
 	hud.game = self
 	add_child(hud)
+	menus = preload("res://ui/menus.gd").new()
+	menus.name = "Menus"
+	menus.game = self
+	add_child(menus)
+	menus.start_pressed.connect(start_fight)
+	menus.prop_room_pressed.connect(open_prop_room)
+	menus.quit_pressed.connect(request_quit)
+	menus.resume_pressed.connect(func(): set_paused(false))
+	menus.restart_pressed.connect(restart_round)
+	menus.title_pressed.connect(quit_to_title)
+	round_changed.connect(func(_s): menus.refresh())
 	_reset_fighters()
 	_set_round(R.TITLE)
 	music.title()
@@ -174,13 +188,51 @@ func _unhandled_input(event: InputEvent) -> void:
 	elif event.is_action_pressed("debug_ai"):
 		ai_overlay.visible = not ai_overlay.visible
 	elif event.is_action_pressed("pause") and round_state == R.FIGHT:
-		paused = not paused
-		music.set_paused(paused)
-	elif round_state == R.TITLE and event.is_action_pressed("confirm"):
-		_set_round(R.INTRO)
+		set_paused(not paused)
+	elif round_state == R.TITLE and not in_prop_room and menus.focused() == "" and event.is_action_pressed("confirm"):
+		# Fallback only when no menu button has focus. A Button fires on key RELEASE, so
+		# this press handler ran first and started a fight even with Quit focused
+		# (test_menus.gd, Run 3).
+		start_fight()
 	elif round_state == R.KO and (event.is_action_pressed("rematch") or event.is_action_pressed("confirm")):
 		_reset_fighters()
 		_set_round(R.INTRO)
+	elif round_state == R.KO and event.is_action_pressed("pause"):
+		quit_to_title()   # A10: Esc on the KO screen goes back to the title menu
+
+# ---- A10 front door (ui/menus.gd calls these; the keys above call some of them too)
+
+## Pause flag and the pause menu together: the flag still does the freezing.
+func set_paused(v: bool) -> void:
+	if round_state != R.FIGHT:
+		v = false
+	paused = v
+	music.set_paused(paused)
+	menus.refresh()
+
+func start_fight() -> void:
+	if round_state == R.TITLE:
+		_set_round(R.INTRO)
+
+func restart_round() -> void:
+	set_paused(false)
+	_reset_fighters()
+	_set_round(R.INTRO)
+
+func quit_to_title() -> void:
+	set_paused(false)
+	_reset_fighters()
+	_set_round(R.TITLE)
+	music.title()
+
+func open_prop_room() -> void:
+	push_warning("prop room: added in A10 Run 4")
+
+func request_quit() -> void:
+	if quit_hook.is_valid():
+		quit_hook.call()
+	else:
+		get_tree().quit()
 
 func _physics_process(dt: float) -> void:
 	round_t += dt

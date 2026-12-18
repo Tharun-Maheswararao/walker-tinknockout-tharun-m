@@ -2,47 +2,43 @@
 
 Each run rewrites the "Latest run" section and adds one line to the log at the bottom. The next run starts by reading this file and rerunning every command listed under "Tests to rerun".
 
-## Latest run: Run 2, persistence (2026-12-17)
+## Latest run: Run 3, the front door (2026-12-17)
 
 - **Who:** Claude (Opus 5.5), interactive desktop session.
-- **Files added:** `godot/game/save_store.gd` (`class_name SaveStore`), `godot/tests/test_save_store.gd`, `godot/tests/test_save_isolation.gd` (all with `.uid`), `evidence/a10/save/json-float-roundtrip.txt`, `evidence/a10/run2/`.
+- **Files added:** `godot/ui/menus.gd`, `godot/tests/test_menus.gd` (with `.uid`), `evidence/a10/run3/`, `evidence/a10/audit/restart_carryover_v3_menu.log` and `_v4_menu.log`.
 - **Files changed:**
-  - `godot/game/main.gd`: `save`, `fight_ticks`, `last_win_s`, `save_path()`, `best_text()`, `_record_result()`, and `fight_ticks` reset on FIGHT.
-  - `godot/ui/hud.gd`: the best time on the title, the time or "NEW BEST!" on KO, and a save warning line.
-  - `scripts/run-all-checks.sh`: a real-HOME isolation run, plus a check for stray save files.
-  - `CHANGE-BRIEF.md`: revision 1, committed `1abb64c`.
+  - `godot/game/main.gd`: `menus`, `in_prop_room`, `quit_hook`, `set_paused()`, `start_fight()`, `restart_round()`, `quit_to_title()`, `open_prop_room()` (a stub until Run 4), and `request_quit()`; Esc on the KO screen goes to the title; the title Enter fallback is gated on menu focus.
+  - `godot/ui/hud.gd`: the title, pause and KO text moved around the menus.
+  - `godot/audit/restart_carryover.gd`: a MENU run through the real pause menu.
 
 ### Tests to rerun
 
 ```bash
 godot --headless --path godot --import
 ./scripts/run-all-checks.sh
-HOME="$PWD/../scratch-home" ./scripts/run-test.sh test_save_store.gd 60
-./scripts/run-test.sh test_save_isolation.gd 60
-HOME="$PWD/../scratch-home" ./scripts/run-test.sh test_save_isolation.gd 60
+HOME="$PWD/../scratch-home" timeout 120 godot --headless --fixed-fps 60 --path godot --script res://audit/restart_carryover.gd
+HOME="$PWD/../scratch-home" timeout 120 godot --headless --fixed-fps 60 --path godot --script res://audit/helpless_in_sight.gd
 ```
 
-### Real results (`evidence/a10/run2/SUMMARY.txt`)
+### Real results (`evidence/a10/run3/SUMMARY.txt`)
 
-- run-all-checks: 33 runs, 0 unexpected; no save file written under the scratch HOME by any suite.
-- `test_save_store`: 42/0. The groups: RT 8, MI 3, CO 13, NV 5, UW 3, GM 10.
-- `test_save_isolation`: 4/0 with the real HOME and 5/0 with the scratch HOME. The real save file was absent before and after.
-- ERROR lines: only "N resources still in use at exit". The `WARNING: SaveStore: ...` lines in `test_save_store`'s log are the expected warnings of the corrupt, newer and unwritable cases.
-- **Failures on the way, all fixed:**
-  - My test's `write()` helper did not create subfolders, so 14 checks failed.
-  - The real bug: the default 15-digit JSON did not round-trip a time. Even full precision is off by one unit in the last place for 8.5% of tick times in Godot 4.7.2, so equal times now use a 1e-6 s tolerance.
-  - The real brain blocked the isolation test's jab (R2), so that test now uses a stand-in brain.
+- run-all-checks: 32 runs, 0 unexpected; no stray save file. ERROR lines: "N resources still in use at exit" (19 runs) and `Parameter "material" is null` (2 runs), both as at the baseline.
+- `test_menus`: 30/0. Groups: F 7 (focus set in code at launch; six buttons with `accessibility_name`), T 7, P 14, K 2. Predicted failure 1 did not occur: after Resume, focus is released and Left moves Bolt 36.7 px in 20 ticks.
+- Audit 1 through the real menu (v4) matches the direct reset: `retreating` true and `combo` 1 carried; a tick-0 rewind; attacks jab@68, cutlass@113, jab@158.
+- **Failures on the way, fixed:**
+  - The real bug: the title Enter fallback acted on the key press, before the focused button's release, so Enter on Quit started a fight (`evidence/a10/run3/quit-fallback-bug.md`).
+  - My audit's v3 recorded one round-1 tick as the new round's tick 0 (`restart_carryover_v3_menu.log`); v4 marks the start after the restart.
 
 ### The next run may rely on
 
-- `main.save` is a `SaveStore`. Its path is `""` under `--script`, `-- --save-path=<p>` if given, or `user://tin_knockout_save.json` otherwise.
-- Tests inject a path with `main.save = SaveStore.new(p); main.save.load_save()`.
-- `main.best_text()` is the one string for the best time.
+- `main.menus.buttons[<name>]`: StartButton, PropRoomButton, QuitButton, ResumeButton, RestartButton, TitleButton.
+- `main.menus.refresh(focus_name)` re-shows the right menu, focusing `focus_name`. `main.menus.focused()` returns the focused button's name.
+- `in_prop_room` already hides the title menu; Run 4 must set it and call `menus.refresh("PropRoomButton")` on return.
 
 ### Unverified
 
-- HUMAN CHECK still to do: quit, relaunch and confirm the best time, in the editor run and later in the exported build.
-- The isolation test has only seen the real save file absent. Rerun it after Tharun's first real win, so it compares an existing file's MD5 and modified time.
+- HUMAN CHECK: the menus' look at 1280×720 (a headless run draws nothing), and play by keyboard alone in a window.
+- Screen reader: not tried (optional; Godot's support is experimental).
 
 ---
 
@@ -51,3 +47,4 @@ HOME="$PWD/../scratch-home" ./scripts/run-test.sh test_save_isolation.gd 60
 - Run 0 (2026-12-17): baseline, 31 runs green; CLAUDE.md updated for A10.
 - Run 1 (2026-12-17): two audits; carry-over across rounds confirmed; low-wind Rivet ignores a defenceless Bolt for 97 ticks.
 - Run 2 (2026-12-17): SaveStore + main/HUD hookup; save 42/0, isolation 4/0 and 5/0; JSON float round-trip bug found and fixed.
+- Run 3 (2026-12-17): title + pause menus; test_menus 30/0; Enter-on-Quit bug found and fixed; audit 1 rerun through the real menu.

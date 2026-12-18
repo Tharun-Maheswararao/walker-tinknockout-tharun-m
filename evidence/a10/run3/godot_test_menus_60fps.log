@@ -1,0 +1,53 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+test_menus: start, play, pause and quit by keyboard alone
+
+T title menu
+  PASS  T at launch the title menu is visible
+  PASS  F focus is on Start fight when the scene starts, set in code: 'StartButton'
+  PASS  F StartButton carries accessibility_name 'Start fight'
+  PASS  F PropRoomButton carries accessibility_name 'Prop room'
+  PASS  F QuitButton carries accessibility_name 'Quit'
+  PASS  F ResumeButton carries accessibility_name 'Resume'
+  PASS  F RestartButton carries accessibility_name 'Restart round'
+  PASS  F TitleButton carries accessibility_name 'Quit to title'
+  PASS  T Down moves focus to Prop room: 'PropRoomButton'
+  PASS  T Down again: Quit: 'QuitButton'
+  PASS  T Up twice: back on Start fight: 'StartButton'
+  PASS  T Enter on Start fight starts the round (INTRO) and hides the menu
+  PASS  T focus is released when the menu hides: ''
+
+P pause menu
+  PASS  P Esc in FIGHT pauses and shows the pause menu
+  PASS  P focus is on Resume: 'ResumeButton'
+  PASS  P while paused, holding Left does not move Bolt (x 200.0)
+  PASS  P Down: Restart round: 'RestartButton'
+  PASS  P Down: Quit to title: 'TitleButton'
+  PASS  P Enter on Resume: unpaused, menu hidden, still FIGHT
+  PASS  P focus is released after Resume: ''
+  PASS  P after Resume, Left moves Bolt again: x 200.0 -> 163.3
+  PASS  P Esc twice: paused, then resumed by Esc; menu hidden, no focus
+
+P restart round, quit to title
+  PASS  P Restart round: back to INTRO, unpaused
+  PASS  P the restart reset the fighters: Bolt hp 100, x 200 / 440
+  PASS  P the new round's fight clock starts again (0 ticks)
+  PASS  P Quit to title: TITLE, title menu shown
+  PASS  P focus is back on Start fight: 'StartButton'
+
+K KO screen
+  PASS  K KO reached; no menu over the KO screen
+  PASS  K Esc on the KO screen goes to the title, focus on Start fight
+
+T quit
+  PASS  T Enter on Quit asks main to quit (intercepted: 1 call)
+  group T  7 passed, 0 failed
+  group F  7 passed, 0 failed
+  group P  14 passed, 0 failed
+  group K  2 passed, 0 failed
+
+30 checks, 0 failed
+WARNING: 26 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 6 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)

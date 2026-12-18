@@ -43,11 +43,10 @@ func _draw_hud() -> void:
 		pane.draw_rect(Rect2(0, 0, 640, 360), Color(0, 0, 0, 0.45))
 		_center("TIN KNOCKOUT", 130, 44)
 		_center("tin toys fight after closing time", 160, 13, Color.WHITE)
-		_center("ENTER to start", 210, 16, Color.WHITE)
-		_center(game.best_text(), 236, 13, Color("#ffd27a"))
+		_center(game.best_text(), 266, 13, Color("#ffd27a"))   # A10: the menu (ui/menus.gd) sits at y 176-244
 		_save_warning()
 		_center("A/D move   J jab   K cutlass   L pop-gun   I block   S rewind (hold)", 300, 11, Color(1, 1, 1, 0.8))
-		_center("Esc pause   M music   N effects   F1 hitboxes", 318, 11, Color(1, 1, 1, 0.8))
+		_center("Up/Down + Enter choose   Esc pause   M music   N effects   F1 hitboxes", 318, 11, Color(1, 1, 1, 0.8))
 		_mutes()
 		return
 	_bar(16, 220, b.hp / Fighter.MAX_HP, Color("#E8C35A"), false)
@@ -74,12 +73,12 @@ func _draw_hud() -> void:
 				_center("FIGHT!", 150, 36)
 			if game.paused:
 				pane.draw_rect(Rect2(0, 0, 640, 360), Color(0, 0.05, 0.12, 0.55))
-				_center("PAUSED", 160, 36, Color.WHITE)
-				_center("Esc to resume", 186, 13, Color.WHITE)
+				_center("PAUSED", 132, 36, Color.WHITE)
+				_center("Esc to resume   Up/Down + Enter to choose", 238, 11, Color.WHITE)   # A10: pause menu at y 150-218
 		game.R.KO:
 			_center("K.O.", 140, 56)
 			_center(("BOLT" if game.winner == b else "RIVET") + " WINS", 172, 18, Color.WHITE)
-			_center("R - rematch", 198, 13, Color.WHITE)
+			_center("R / Enter - rematch     Esc - title", 198, 13, Color.WHITE)
 			if game.last_win_s != null:
 				_center(("NEW BEST!  %.2f s" if game.last_win_new_best else "Time %.2f s") % game.last_win_s
 					+ ("" if game.last_win_new_best else "   (" + game.best_text() + ")"), 222, 13, Color("#ffd27a"))

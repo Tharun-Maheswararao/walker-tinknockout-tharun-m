@@ -16,9 +16,9 @@ extends "res://tests/a9_harness.gd"
 ##              jab), then the REAL R key -> INTRO -> FIGHT (main.gd:139-141).
 ##   RESTART    round 1 = R1's setup (Rivet at 26 wind jabs and starts retreating),
 ##              then, mid-fight at think 60, the reset the pause menu's "Restart
-##              round" is planned to call (_reset_fighters() + INTRO). No menu exists
-##              at a9, so this run calls that path directly; rerun once the menu
-##              exists, driving it with keys.
+##              round" calls (_reset_fighters() + INTRO), called directly.
+##   MENU       (added in Run 3) the same, through the real pause menu by keys:
+##              Esc, Down, Enter.
 ## A control run, FRESH2, must equal FRESH tick for tick, or the audit is broken.
 ##
 ## Output: the brain's carried fields at the new round's first think, the first
@@ -51,8 +51,9 @@ func _initialize() -> void:
 		print("SETUP PROBLEM: two fresh runs differ; the audit cannot compare anything")
 	var rem = await run_rematch()
 	var res = await run_restart()
+	var menu = await run_restart(true)
 	print("\n%-8s | carried at first think of the new round              | first diff vs FRESH | first attack" % "run")
-	for row in [["FRESH", fresh_a], ["FRESH2", fresh_b], ["REMATCH", rem], ["RESTART", res]]:
+	for row in [["FRESH", fresh_a], ["FRESH2", fresh_b], ["REMATCH", rem], ["RESTART", res], ["MENU", menu]]:
 		var r: Dictionary = row[1]
 		var d := first_diff(fresh_a.trace, r.trace)
 		var dtxt := "none in %d ticks" % N if d < 0 else "tick %d: %s vs %s" % [d, r.trace[d], fresh_a.trace[d]]
@@ -147,7 +148,15 @@ func run_rematch() -> Dictionary:
 	await done(main)
 	return {"trace": tr, "carried": carried}
 
-func run_restart() -> Dictionary:
+func key(code: int, down: bool) -> void:
+	var k := InputEventKey.new()
+	k.keycode = code as Key
+	k.physical_keycode = code as Key
+	k.pressed = down
+	Input.parse_input_event(k)
+
+## MENU (A10 Run 3): the same restart, through the real pause menu: Esc, Down, Enter.
+func run_restart(by_menu := false) -> Dictionary:
 	var b = await boot()
 	var main = b[0]; var lg = b[1]; var spy = b[2]
 	main._set_round(main.R.INTRO)
@@ -159,9 +168,22 @@ func run_restart() -> Dictionary:
 		await physics_frame
 		f += 1
 	print("RESTART at think %d: Rivet wind %.1f, state %s" % [spy.seen.size(), main.rivet.wind, Fighter.POSE[main.rivet.state]])
+	if by_menu:
+		for code in [KEY_ESCAPE, KEY_DOWN, KEY_ENTER]:
+			key(code, true)
+			await physics_frame
+			key(code, false)
+			await physics_frame
+			await process_frame
+		if main.round_state != main.R.INTRO:
+			problems += 1
+			print("SETUP PROBLEM: the pause menu did not restart the round (state %d)" % main.round_state)
+	else:
+		main._reset_fighters()        # what "Restart round" calls (main.restart_round)
+		main._set_round(main.R.INTRO)
+	# the new round starts AFTER the restart: in the menu path one more round-1 tick
+	# runs between Esc being parsed and the pause taking effect (v3 counted it)
 	var start: int = spy.seen.size()
-	main._reset_fighters()            # what "Restart round" is planned to call
-	main._set_round(main.R.INTRO)
 	var carried := snapshot(spy.inner)
 	fixture(lg, start)
 	var tr = await record(lg, spy, start)
