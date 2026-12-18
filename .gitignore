@@ -12,6 +12,7 @@ __pycache__/
 *.mov
 exports/
 builds/
+build/
 film/capture/
 film/media/
 
