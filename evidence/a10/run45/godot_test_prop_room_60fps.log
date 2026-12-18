@@ -1,0 +1,27 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+test_prop_room: the winding key falls onto the toy box and rests there
+  physics engine setting: DEFAULT
+  PASS  focus on Prop room after Down: 'PropRoomButton'
+  PASS  Enter opens the prop room and hides the title menu
+  PASS  round stays TITLE and no button keeps focus
+  PASS  the A3 room (castle, toy boxes, key) is inside, unchanged
+      first drop: clearance -0.0014 m (lowest during the fall -0.0014), speed 0.0001 m/s, spin 0.0002 rad/s, sleeping true, on lid true
+  PASS  the key rests ON the lid: clearance -0.0014 m within 0.02 m
+  PASS  it never sank more than 0.03 m into the lid while falling (-0.0014 m)
+  PASS  its centre is over the lid's footprint (it did not slide off)
+  PASS  it has come to rest (speed 0.0001, spin 0.0002)
+  PASS  Space lifts the key back up to drop it again (y 1.60)
+      second drop: clearance -0.0014 m (lowest during the fall -0.0014), speed 0.0001 m/s, spin 0.0002 rad/s, sleeping true, on lid true
+  PASS  the second drop rests on the lid too (clearance -0.0014)
+  PASS  both drops rest at the same height (-0.0014 vs -0.0014)
+  PASS  Esc goes back to the title menu
+  PASS  focus returns to Prop room: 'PropRoomButton'
+  PASS  the room is freed
+  PASS  Up, Enter: a fight starts as usual after the room
+
+15 checks, 0 failed
+WARNING: 4 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 2 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)

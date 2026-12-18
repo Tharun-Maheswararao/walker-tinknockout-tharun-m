@@ -44,6 +44,7 @@ var last_win_s = null    # A10: Bolt's time this round if he won it (null otherw
 var last_win_new_best := false
 var menus                # A10: title and pause menus (ui/menus.gd), keyboard only
 var in_prop_room := false  # A10 Run 4: the 3D prop room is open instead of the fight
+var frame_overlay        # A10 Run 5: F3 frame data (ui/frame_data_overlay.gd), read-only
 var quit_hook: Callable  # tests set this so Quit does not end the test process
 
 func _ready() -> void:
@@ -94,6 +95,10 @@ func _ready() -> void:
 	ai_overlay.name = "AIDebugOverlay"
 	ai_overlay.brain = brain
 	add_child(ai_overlay)
+	frame_overlay = preload("res://ui/frame_data_overlay.gd").new()
+	frame_overlay.name = "FrameDataOverlay"
+	frame_overlay.game = self
+	add_child(frame_overlay)
 	for a in OS.get_cmdline_user_args():
 		if a.begins_with("--scenario="):
 			scenario = a.get_slice("=", 1)
@@ -177,6 +182,12 @@ func _set_round(s: int) -> void:
 	round_changed.emit(s)
 
 func _unhandled_input(event: InputEvent) -> void:
+	if in_prop_room:          # A10 Run 4: Space drops the key again, Esc goes back
+		if event.is_action_pressed("pause"):
+			close_prop_room()
+		elif event.is_action_pressed("confirm"):
+			prop_room.drop_key()
+		return
 	if event.is_action_pressed("mute_music"):
 		var b := AudioServer.get_bus_index(&"Music")
 		AudioServer.set_bus_mute(b, not AudioServer.is_bus_mute(b))
@@ -187,6 +198,8 @@ func _unhandled_input(event: InputEvent) -> void:
 		show_boxes = not show_boxes
 	elif event.is_action_pressed("debug_ai"):
 		ai_overlay.visible = not ai_overlay.visible
+	elif event.is_action_pressed("debug_frames"):
+		frame_overlay.visible = not frame_overlay.visible
 	elif event.is_action_pressed("pause") and round_state == R.FIGHT:
 		set_paused(not paused)
 	elif round_state == R.TITLE and not in_prop_room and menus.focused() == "" and event.is_action_pressed("confirm"):
@@ -225,8 +238,40 @@ func quit_to_title() -> void:
 	_set_round(R.TITLE)
 	music.title()
 
+## A10 Run 4: the 3D prop room, shown through a SubViewport with its own 3D world
+## over the whole 2D game. Round state stays TITLE; Esc closes it (_unhandled_input).
+var prop_layer: CanvasLayer
+var prop_room    # prop_room/prop_room_play.gd
+
 func open_prop_room() -> void:
-	push_warning("prop room: added in A10 Run 4")
+	if round_state != R.TITLE or in_prop_room:
+		return
+	in_prop_room = true
+	prop_layer = CanvasLayer.new()
+	prop_layer.name = "PropRoomLayer"
+	prop_layer.layer = 9          # under the HUD (10), which draws the room's help line
+	var box := SubViewportContainer.new()
+	box.stretch = true
+	box.size = Vector2(640, 360)
+	box.focus_mode = Control.FOCUS_NONE
+	var vp := SubViewport.new()
+	vp.own_world_3d = true
+	vp.size = Vector2i(640, 360)
+	prop_room = preload("res://prop_room/prop_room_play.tscn").instantiate()
+	vp.add_child(prop_room)
+	box.add_child(vp)
+	prop_layer.add_child(box)
+	add_child(prop_layer)
+	menus.refresh()
+
+func close_prop_room() -> void:
+	if not in_prop_room:
+		return
+	in_prop_room = false
+	prop_layer.queue_free()
+	prop_layer = null
+	prop_room = null
+	menus.refresh("PropRoomButton")
 
 func request_quit() -> void:
 	if quit_hook.is_valid():

@@ -39,6 +39,10 @@ func _draw_hud() -> void:
 		return
 	var b: Fighter = game.bolt
 	var r: Fighter = game.rivet
+	if game.in_prop_room:     # A10 Run 4: the 3D prop room covers the game
+		_center("PROP ROOM  (Assignment 3 props)", 26, 16)
+		_center("SPACE drop the key again     ESC back to the title", 350, 11, Color.WHITE)
+		return
 	if game.round_state == game.R.TITLE:
 		pane.draw_rect(Rect2(0, 0, 640, 360), Color(0, 0, 0, 0.45))
 		_center("TIN KNOCKOUT", 130, 44)
@@ -46,7 +50,7 @@ func _draw_hud() -> void:
 		_center(game.best_text(), 266, 13, Color("#ffd27a"))   # A10: the menu (ui/menus.gd) sits at y 176-244
 		_save_warning()
 		_center("A/D move   J jab   K cutlass   L pop-gun   I block   S rewind (hold)", 300, 11, Color(1, 1, 1, 0.8))
-		_center("Up/Down + Enter choose   Esc pause   M music   N effects   F1 hitboxes", 318, 11, Color(1, 1, 1, 0.8))
+		_center("Up/Down + Enter choose   Esc pause   M music   N effects   F1 hitboxes   F2 AI   F3 frames", 318, 11, Color(1, 1, 1, 0.8))
 		_mutes()
 		return
 	_bar(16, 220, b.hp / Fighter.MAX_HP, Color("#E8C35A"), false)
