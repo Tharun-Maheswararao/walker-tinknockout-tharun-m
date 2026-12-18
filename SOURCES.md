@@ -305,3 +305,63 @@ Seeds use a CPU `torch.Generator`, so the latent noise is reproducible. On anoth
 **`teach/REPORT.md`** is Tharun's text, written from Claude's facts sheet (`evidence/a9/report-facts.md`, `e7f5c39`).
 
 - **Formatting by Claude (2026-12-12):** restored the heading marks, bullet and numbered lists, the four tables (the paste had turned them into tab-separated lines) and the paragraph breaks. No words changed, and no code formatting was added.
+
+---
+
+## Assignment 10 — the final project
+
+**No new model, asset or third-party content was added in A10:**
+- **The menus, the best-time text and the F3 overlay** use Godot's `Button` and `CanvasLayer` nodes and the engine's built-in fallback font. No images.
+- **The prop room's key drop** reuses the A3 props, unchanged: the castle, the winding key `.glb` and the toy box. The A5 toy-box material and the Poly Haven metal-plate textures (CC0) are also reused.
+- **No addon** was used.
+
+**Tools (A10):**
+
+| Tool | Version | Licence | Used for |
+|---|---|---|---|
+| Godot Engine | 4.7.2.stable.official.ed1daf0bf | MIT | the game, headless tests, the export |
+| Godot export templates | 4.7.2.stable, `Godot_v4.7.2-stable_export_templates.tpz`, SHA-512 checked against the release's `SHA512-SUMS.txt` | MIT | `--export-release` for macOS. Downloaded and installed with Tharun's approval (2026-12-17); not in the repository |
+| Claude Code | desktop app, model Claude Opus 5.5 (`claude-opus-5-5`) | Anthropic terms, through Northeastern access | every agent run (below) |
+| `codesign`, `file`, `shasum`, `unzip` | macOS 15.6.1 system tools | Apple | inspecting the export |
+| Python 3, the shell | system | PSF / GPL | mechanical edits, scratch probes, log checks |
+
+**How the agent runs were made:** one interactive Claude Code session, not `claude -p`. Each run followed `CHANGE-BRIEF.md` §9 and ended by rewriting `HANDOFF.md`, and Claude committed between runs on Tharun's instruction. The handout's suggested `claude -p` scoping was not used. So **no `session-N.jsonl` files exist**; the session's own transcript is the record.
+
+**Who did what (A10):**
+- **Tharun (me):**
+  - **Decisions, in chat, 2026-12-17:**
+    - the export target, macOS, and downloading the templates;
+    - the persisted datum, Bolt's fastest win;
+    - Claude drafts the brief, I edit it; then "commit it as is under my name";
+    - of the unbuilt pitch items, build the frame-data overlay only;
+    - build the small 3D interaction, and link it from the title;
+    - after reading the audits: reset the retreat only, keeping the combo carry-over (revision 1A), and punish a defenceless Bolt in reach (revision 1B).
+  - **Approved:** the brief, as drafted (`ba996e7`, under my name); the template download.
+  - **Still to do, and to be recorded in my own words:** every A10 human check (TEST-REPORT.md A10-4 to A10-13); confirming or rejecting brief revisions 1C, 1D, 2 and 3; the open question about Rivet stepping in; the FRICTIONAL "In my words" lines and the five Supervisory Capacities; watching and uploading both films; any playtesters' names.
+- **Claude Code (Opus 5.5):**
+  - **Drafted:** `CHANGE-BRIEF.md` (approved as is) and its revisions 1–3 (recorded as Claude's, for me to confirm).
+  - **Wrote:**
+    - `scripts/run-all-checks.sh`;
+    - both audits in `godot/audit/`;
+    - `save_store.gd`, `menus.gd`, `frame_data_overlay.gd`, `prop_room_play.gd` and `.tscn`;
+    - the changes in `main.gd`, `hud.gd`, `controls.gd` and `rivet_brain.gd`;
+    - the six new tests;
+    - `export_presets.cfg`;
+    - the ETC2/ASTC setting.
+  - **Ran:** every run, check, mutation and probe; the exports; the clean-clone rehearsal.
+  - **Drafted these documents:** HANDOFF.md (each run), the A10 sections of README, TEST-REPORT, this file and FRICTIONAL (facts only), PERFORMANCE.md, LICENSE, GDD.md v2.0's status labels, and SUBMISSION.md.
+  - **Caught and fixed its own mistakes:** the audit instruments (three times), `test_a10_round_rules` v1, the "in front of him" wording, and the baseline run count. Each is listed in TEST-REPORT.md A10-14 and A10-1.
+- **Playtesters and feedback:** none yet. Name anyone who plays it here, with what they said.
+
+**Labor-separation disclosure (A10).** The syllabus's exact wording was not available in this checkout. Tharun should check this against the syllabus before submitting.
+
+| Walker stage | Human (Tharun) | AI (Claude Code) | Stage reached in A10 |
+|---|---|---|---|
+| Game brief | made the decisions; approved the draft unedited | drafted the brief and revisions | done (`ba996e7`, revisions 1–3) |
+| Build | chose what to build and the audit responses | wrote all code and tests | done (`2c48f55`) |
+| Playtest | **owes** the full session and play against Rivet | ran scripted routes only (not playtests) | **not yet done** |
+| Inspect | chose the responses to the audits | ran audits, probes and mutations; found five revisions' causes | done for automated checks; human look checks owed |
+| Revise | decided revisions 1A and 1B | implemented them; recorded 1C, 1D, 2, 3 | done; 1C, 1D, 2 and 3 await confirmation |
+| Export | approved the template download | built and inspected the export | release built; playing it is owed |
+
+**The five Supervisory Capacities** are Tharun's to name in FRICTIONAL.md, with one moment each. Claude listed **candidate moments with their citations** there, for Tharun to choose from or replace. None is claimed as his until he writes it.

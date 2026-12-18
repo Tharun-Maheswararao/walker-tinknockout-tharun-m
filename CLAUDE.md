@@ -15,7 +15,7 @@
   - `_simulate` steps Bolt, then Rivet (`main.gd:180-182`). So a condition that becomes true during tick N is first seen by the brain on tick N+1 (`CHANGE-BRIEF.md` §4).
 - **Rivet's brain:** `godot/fighter/rivet_brain.gd`, the A9 utility AI (7 actions scored in [0, 1] from `godot/ai/utility_curves.gd`, seeded RNG 4242 breaks ties within 0.02). Created once in `_ready` and not recreated on rematch; `_reset_fighters()` sets `pop_cd = 1.5` and calls `reseed()`. Read-only telemetry: `scores`, `choice`, `ties_broken`. Named scenarios: `godot/ai/scenarios.gd` (`-- --scenario=<name>`).
 - **Test seam:** most tests that load `main.tscn` replace `main.brain` before FIGHT; `test_slice.gd`'s muted/unmuted replay and the A9 rule tests run the real brain.
-- **Debug input:** actions are registered in code (`godot/game/controls.gd:5-19` keys, `:20-25` pad). F1 is `debug_boxes` (`:18`, toggled `main.gd:132-133`, drawn `:261`). F9 and F10 are raw-key debug tools (`godot/game/debug_capture.gd:18`, `debug_vsync.gd:9`). F2 is `debug_ai` (A9 overlay). F3 is free; the A10 brief assigns it to `debug_frames` (frame-data overlay).
+- **Debug input:** actions are registered in code (`godot/game/controls.gd:5-19` keys, `:20-25` pad). F1 is `debug_boxes` (`:18`, toggled `main.gd:132-133`, drawn `:261`). F9 and F10 are raw-key debug tools (`godot/game/debug_capture.gd:18`, `debug_vsync.gd:9`). F2 is `debug_ai` (A9 overlay). F3 is `debug_frames` (A10 frame-data overlay, `godot/ui/frame_data_overlay.gd`).
 - **A5–A7 presentation still live:** the A7 rig and clips (`fighter.gd:88-119`, `_apply_pose` `:305-330`, `_sync_clips` `:350-369`; clips in `godot/animations/`). The A6 impact bursts and wind steam (`main.gd:228-238`, `:69-70`, `godot/effects/steam_mount.gd`). The A5 tint driver (`godot/fighter/rewind_tint_driver.gd`).
 
 ### Checks, always through the wrapper, from the repository root
@@ -25,9 +25,9 @@
 - Log: `logs/<project-basename>_<test>_<n>fps.log` (`:12`).
 - Timeout 120 s by default (`:13`). Exits 1 if the log contains `SHADER ERROR`, `SCRIPT ERROR` or `Failed loading resource` (`:15`).
 - A missing test file still exits 0, so read the count line, not only the exit code.
-- After cloning, run `godot --headless --path godot --import` once (`README.md:120`).
+- After cloning, run `godot --headless --path godot --import` once (README.md, "Run").
 
-**Everything at once:** `./scripts/run-all-checks.sh [summary-file]` runs every check below (game, benchmarks, both teach projects) with `HOME=../scratch-home`, and prints one line per run with exit code, the test's count line and the text of every `ERROR:` line. A10 baseline: 31 runs, 0 unexpected (`evidence/a10/baseline/SUMMARY.txt`). Known, pre-existing ERROR lines: "N resources still in use at exit" (exit-time leak notice) and `Parameter "material" is null` from the headless dummy renderer after `check_props3d.gd` and `test_materials.gd`.
+**Everything at once:** `./scripts/run-all-checks.sh [summary-file]` runs every check below (game, benchmarks, both teach projects) with `HOME=../scratch-home`, and prints one line per run with exit code, the test's count line and the text of every `ERROR:` line. A10 baseline: 27 runs, 0 unexpected (`evidence/a10/baseline/SUMMARY.txt`); at `2c48f55`: 34 runs, 0 unexpected, also in a clean clone (`evidence/a10/clean-clone-rehearsal/`). Known, pre-existing ERROR lines: "N resources still in use at exit" (exit-time leak notice) and `Parameter "material" is null` from the headless dummy renderer after `check_props3d.gd` and `test_materials.gd`.
 
 **The game:**
 

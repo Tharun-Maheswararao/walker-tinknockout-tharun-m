@@ -1,0 +1,22 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+cost_ai: WARMUP 60, FRAMES 300, fixed rate from the wrapper; headless (dummy renderer); 1 agent
+empty        frame wall 0.0022 ms ± 0.0006 (median 0.0020, p95 0.0030)
+game_frozen  frame wall 0.0240 ms ± 0.0013 (median 0.0240, p95 0.0260)
+game_frozen  think 0.0001 ms ± 0.0003 (median 0.0000, p95 0.0010, max 0.0010) over 300 thinks; round FIGHT
+game_ai      frame wall 0.0368 ms ± 0.0320 (median 0.0320, p95 0.0420)
+game_ai      think 0.0058 ms ± 0.0007 (median 0.0060, p95 0.0070, max 0.0110) over 300 thinks; round FIGHT
+             choices while timed: { "advance": 107, "jab": 4, "idle": 103, "cutlass": 1, "retreat": 84, "rewind": 1 }
+
+-- reading
+think timer resolution: 1 us (Time.get_ticks_usec), so each think reading is +/- 0.001 ms
+think: utility AI 0.0058 ms, do-nothing brain 0.0001 ms (the instrument), AI minus instrument 0.0057 ms per agent per frame
+budget (predicted): < 0.10 ms per agent per frame -> measured 0.0058 ms: WITHIN the prediction
+frame wall: game_ai - game_frozen +0.0127 ms (larger spread 0.0320): WITHIN the spread: these two cases read the same
+frame wall: game_frozen - empty +0.0218 ms
+
+cost_ai done, 0 setup problems
+WARNING: 22 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 8 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)

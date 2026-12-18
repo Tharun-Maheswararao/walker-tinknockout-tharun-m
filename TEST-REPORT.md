@@ -1115,3 +1115,236 @@ Each is set out in `teach/REPORT.md` §4.
 - **`godot/audio/sfx.gd:16`** (pre-A9) names a variable `log`, which shadows a built-in. It is outside this change.
 - **No tryout**, so nothing here shows whether the teaching works for a learner (A9-6d).
 - **Agent prompts:** the CLAUDE.md prompt is in `prompts/a9/step1-claude-md.txt`. The rest of A9's agent work ran in the interactive Claude Code session, with each step's plan and results in `evidence/a9/`.
+
+---
+
+# Assignment 10 — the final project: from brief to export
+
+*Drafted by Claude from the logs and commits named in each section. Every HUMAN CHECK below is Tharun's to do and record in his own words; none has been done yet, and none is filled in by Claude.*
+
+**Environment for every A10 result:**
+- **Revision:** game source `2c48f55` (the last commit that changes `godot/`, `teach/` or `scripts/`). Later commits change documents and evidence only.
+- **Engine:** Godot 4.7.2.stable.official.ed1daf0bf, headless, `--fixed-fps`, through `scripts/run-test.sh` (unchanged) and `scripts/run-all-checks.sh`.
+- **Renderer:** Forward+ on Vulkan (MoltenVK), unchanged from A5 to A10. The teaching projects use Compatibility.
+- **OS and machine:** macOS 15.6.1, Apple M4, 16 GB. **Date:** 2026-12-17.
+- **User data:** every run uses `HOME=../scratch-home`, except the one run of `test_save_isolation.gd` that checks the real folder on purpose.
+
+**The change** (`CHANGE-BRIEF.md`, committed first as `ba996e7`, plus revisions 1–3): the A9 utility AI audited in the finished game and given two rules; a saved best time; title and pause menus; a 3D key drop in the prop room; the F3 frame-data overlay; a macOS export. The run commits, in order: `e305253` baseline, `1c59e47` audits, `1abb64c` brief revision 1, `4461933` save, `217da20` menus, `1b1dcc7` prop room and overlay, `92c2bba` and `734b59d` export, `2c48f55` brain changes.
+
+## A10-1. Baseline, before and after
+
+| | Revision | Runs | Unexpected | Evidence |
+|---|---|---|---|---|
+| Before any A10 change | `ba996e7` | 27 | 0 | `evidence/a10/baseline/SUMMARY.txt` |
+| After every A10 change | `2c48f55` | 34: the 27, plus 6 new A10 checks, plus the real-HOME isolation run | 0 | `evidence/a10/run7/SUMMARY.txt` |
+
+*Correction:* CLAUDE.md and HANDOFF.md said "31 runs" for the baseline until this report; the summary file holds 27. Claude miscounted, and found it while writing this section.
+
+Every count from A2 to A9 is unchanged: test_slice 25, rewind_tint 50 at 30, 60 and 144, materials 55, impact config 136 and state 44, steam config 33 and state 37, a7_pins 49 at 60 and 30, a7_structure 57 at 60 and 30, a7_edges 70, the read-backs 58 and 26, legacy_pin 27, a9_rules 40. No existing test or expected value was changed. The only `ERROR:` lines are the two known ones (CLAUDE.md): "N resources still in use at exit", and `Parameter "material" is null` from the dummy renderer after `check_props3d.gd` and `test_materials.gd`.
+
+## A10-2. Clean clone (rehearsal on the local repository)
+
+**Done on 2026-12-17 from a local clone, before the tag exists.** The required check, `git clone --branch a10 <GitHub URL> ../a10-check`, can only run after the tag is pushed. It is still owed, and its result goes here.
+
+Steps (`evidence/a10/clean-clone-rehearsal/`):
+
+```bash
+git clone --no-hardlinks walker-tinknockout-tharun-m a10-rehearsal && cd a10-rehearsal && git checkout 2c48f55
+godot --version                                   # 4.7.2.stable.official.ed1daf0bf
+godot --headless --path godot --import            # exit 0, 2.7 s, no ERROR or WARNING lines
+git status --short                                # empty
+./scripts/run-all-checks.sh                       # 34 runs, unexpected results: 0
+timeout 120 godot --headless --path godot --quit-after 120   # exit 0
+```
+
+| Check | Result | File |
+|---|---|---|
+| Import | exit 0 | `import.log` |
+| `git status --short` after import | **empty**: every `.uid` and `.import` file is committed | `status-after-import.txt` |
+| Every documented check | 34 runs, 0 unexpected; the same counts as A10-1 | `run-all-checks.txt` |
+| Short main-scene run | exit 0; only the exit-time leak notice | `quit-after.log` |
+| `git status --short` after the checks | 33 new log files, all untracked: 27 `logs/godot_*`, 3 `logs/solution_*`, 3 `logs/starter_*` | `status-after-checks.txt` |
+
+**Against the brief's prediction (§7):** the import created nothing that shows in `git status`, as predicted. After the checks, I predicted that `teach/*/.godot/` would appear and that the 32 tracked logs would show as modified. Both were wrong. `teach/*/.gitignore` already ignores `.godot/`, and the current wrapper names its logs `<project>_<test>_<n>fps.log`. Those names differ from the 32 tracked logs (`test_*`, from the A5–A7 wrapper), so the runs add new untracked logs and leave the tracked ones alone.
+
+## A10-3. Teaching package (A9's `teach/`)
+
+In the rehearsal clone, and in every A10 run: `test_ex1_considerations.gd` 7/0, `test_ex2_selection.gd` 7/0 and `test_ex3_debug_boundary.gd` 5/0 pass on `teach/solution`. On `teach/starter` they fail on assertions (6, 5 and 3 failed, exit 1), with no `SCRIPT ERROR` (`ERROR lines 0`). Nothing under `teach/` changed in A10.
+
+## A10-4. Renderer
+
+- **Shipped on:** Forward+ (Vulkan/MoltenVK), the same as A5–A9. No renderer switch, so the A5 and A6 look checks keep their verdicts.
+- **One change the export forced:** `textures/vram_compression/import_etc2_astc=true` in `godot/project.godot` (brief revision 2). Without it, `--export-release` refused a universal/arm64 build (`evidence/a10/export/export-release-v1-etc2-astc-off.log`). Re-importing changed the four Poly Haven metal-plate `.import` files, the toy box's textures (`reimport-etc2-astc.log`).
+- **After that change:** every suite was rerun, including `test_materials` 55/0 and `check_props3d` PASS (`evidence/a10/run6/SUMMARY.txt`).
+- **HUMAN CHECK owed (Tharun):** the toy box's look in the prop room, in the editor and in the exported build, against A5's controlled-values verdict (A5-4). A headless run cannot show a texture.
+
+## A10-5. The game-AI element in the finished game
+
+**Tests, in their time mode** (every one is frame-counted, so all run at fixed 60; the A7 pins and structure also at 30, as in A7):
+
+| Test | What it reads | Result |
+|---|---|---|
+| `test_a9_utility_rules.gd` 60 | R1–R5 through the real loop; the overlay leaves the fight unchanged (B2) | 40/0 |
+| `test_rivet_legacy_pin.gd` 60 | the A9 re-pin | 27/0 |
+| `test_a10_round_rules.gd` 60 (new) | N1: a KO rematch and a menu restart both start with `retreating` false and the 0.6 s guard; R6: cornered at wind 20 and at 10, Rivet jabs the EMPTY Bolt inside the EMPTY window; R6 out of reach: unchanged | 17/0 on the A10 brain; **4 failed on the a9 brain** (`evidence/a10/run7/test_a10_round_rules_on_a9_brain_v2.log`), so it can fail |
+| `cost_ai.gd` 60 | think cost | 0.0056–0.0058 ms ([PERFORMANCE.md](PERFORMANCE.md)) |
+
+The test contract (`CHANGE-BRIEF.md` §2): these read only `intent`, `state`, `state_t`, `wind`, `hp`, positions and the telemetry `scores`, `choice`, `ties_broken`. Bolt is moved only by `Input.parse_input_event` key events.
+
+**My audits** (`godot/audit/`, written by Claude in Run 1 before any game change; full write-up in `evidence/a10/audit/SUMMARY.md`):
+
+1. **`restart_carryover.gd`**: a new round compared with round 1.
+   - **Before (a9 brain):** a KO rematch, a restart and a menu restart all kept `retreating` true and `combo` 1. Rivet rewound at full wind on tick 0, and attacked jab@68, cutlass@113, jab@158, against a fresh launch's jab@66, jab@111, cutlass@156.
+   - **After (revision 1A, `new_round()`):** all three start with `retreating` false and cooldown 0.600. They match a fresh launch tick for tick until tick 111. There the combo carry-over, which A9 specified, gives cutlass instead of jab (`restart_carryover_v6_after_fix.log`).
+2. **`helpless_in_sight.gd`**: Bolt EMPTY in front of Rivet.
+   - **a9 brain:** at wind 100 or 40, Rivet stands idle for 11 ticks (the opening guard), then hits on tick 40. At wind 20 he retreats and rewinds for the whole 97-tick window, but Bolt is at least 144 px away the whole time, out of reach. Cornered at the wall, 44 px apart, at wind 20 and 10: he rewinds through all 97 ticks and never hits (`helpless_in_sight_v3_a9_brain.log`).
+   - **A10 brain (revision 1B, R6):** cornered at wind 20, he jabs on tick 35 and hits on tick 40. At wind 10, he rewinds to at least 12, then hits on tick 42. The out-of-reach case is unchanged, by design (`helpless_in_sight_v4_after_fix.log`).
+   - **Correction:** Run 1's write-up said Rivet ignored Bolt "in front of him". In fact Bolt was out of reach. This is recorded in brief revision 3 and in the audit's SUMMARY.
+
+**HUMAN CHECK owed (Tharun): play against Rivet and try to break him.** What to try:
+- go EMPTY next to him at low wind and see whether he punishes it;
+- go EMPTY just out of his reach (the open question in brief revision 3);
+- back off to rewind and see whether he chases;
+- block at the edge of jab range;
+- restart from the pause menu mid-retreat;
+- win once, and say whether R6 feels fair.
+
+## A10-6. Persistence
+
+Save rules: `CHANGE-BRIEF.md` §3, written before any save code (`ba996e7`), plus revision 1 C and D. Code: `godot/game/save_store.gd`. Every test uses a temporary path under `OS.get_temp_dir()` or the scratch HOME.
+
+| Group in `test_save_store.gd` (42/0) | What it shows |
+|---|---|
+| RT, round trip (8) | first win saved as `{"best_win_s": 42.5, "version": 1}`; no `.tmp` left; a second store (a relaunch) reads it; a slower win changes nothing; a faster one replaces it; unknown keys kept |
+| MI, missing (3) | no warning; the first best creates the folder; an empty path saves nothing |
+| CO, corrupt (13) | 11 bad files (garbage, an array, no version, a string, fraction or zero version, a string, negative, too-big or missing best, an empty file): each loads as corrupt with a warning and no best, and the load leaves the file untouched; a corrupt reload keeps the live best; a new best moves the bad bytes to `.corrupt` |
+| NV, newer (5) | version 2: read-only, warned, best not taken from it; a win is still a best for the session; **the file is byte-for-byte unchanged**; version is read first (a v3 file with invalid v1 fields reads as newer, not corrupt) and is not overwritten either |
+| UW, unwritable (3) | folder cannot be created, or the rename fails: best kept in memory, warned, `.tmp` removed |
+| GM, in the game (10) | under `--script` the path is empty; HUD text "No best yet" and "Fastest win: 0.12 s"; a 7-tick win is 7/60 s; equalling the stored best after a relaunch is not a new best, one tick faster is; 90 paused frames add nothing; a Rivet win and a `--scenario` win write nothing |
+
+**Isolation from the real save, on macOS** (`test_save_isolation.gd`):
+- With the real HOME (4/0): the save path is empty under `--script`, and after a Bolt win the real file `~/Library/Application Support/Godot/app_userdata/walker-tinknockout/tin_knockout_save.json` is unchanged. It was absent before and after, so this compared absence with absence. **To rerun after Tharun's first real win,** so that the test compares an existing file.
+- With the scratch HOME (5/0): also checks that `user://` is not the real folder.
+- `run-all-checks.sh` lists the scratch user folder after every full run: no save file was written by any suite, in any A10 run or the rehearsal.
+- **How the HOME override was verified** (Run 0, macOS 15.6.1): with `HOME="$PWD/../scratch-home"`, `OS.get_user_data_dir()` printed the scratch path, and Godot's own `logs/godot.log` moved there too.
+
+**A real bug found by a probe** (`evidence/a10/save/json-float-roundtrip.txt`): Godot 4.7.2's JSON number parse is one unit in the last place off for 18,393 of 215,999 tick times. Equalling the best after a relaunch therefore counted as a new best. Fix: write at full precision, and treat times within 1e-6 s as equal (revision 1D). The GM relaunch check pins it.
+
+**HUMAN CHECK owed (Tharun):** win a round, quit, relaunch, and confirm the title shows the same best. Then win slower and confirm it does not change.
+
+## A10-7. The front door (menus)
+
+`test_menus.gd` 30/0, driven only by key events:
+- focus is on Start fight when the scene starts (set in code);
+- all six buttons carry their `accessibility_name`;
+- Up/Down move focus; Enter starts the round and releases focus;
+- Esc pauses with Resume focused, and while paused, Left does not move Bolt;
+- Resume releases focus, and Left then moves Bolt from x 200 to 163.3. **Predicted failure 1 did not happen;**
+- Restart round resets the fighters and the fight clock; Quit to title returns focus to Start fight;
+- Esc on the KO screen goes to the title;
+- Enter on Quit asks main to quit, through a test hook, so the test process does not exit.
+
+**Inspect → revise (found by this test):** "Enter on Quit asks main to quit" failed with 0 calls while focus was on QuitButton. A `Button` fires on key release, but the A2 fallback "Enter on the title starts the round" acted on the press, so the press started a fight before the release reached Quit. The fallback now acts only when no button has focus (`evidence/a10/run3/quit-fallback-bug.md`).
+
+**Screen reader:** not tried.
+
+**HUMAN CHECK owed (Tharun):** in a window, keyboard only: start, play, pause, resume, restart, quit to title, quit.
+
+## A10-8. The prop room (3D interaction)
+
+`test_prop_room.gd` 15/0. The key is a `RigidBody3D` (0.3 kg, continuous collision) dropped from 1.6 m. It comes to rest on the toy box's lid. **Clearance** between its lowest box corner and the lid's top: **−0.0014 m** on both drops (within 0.02 m). Its centre is over the lid; it has stopped (speed 0.0001, spin 0.0002); it never sank more than 0.03 m. Esc returns to the title with focus on Prop room.
+- **Mutation** (`evidence/a10/run45/mutation_no_toybox_collider.log`): with the toy box's collider removed, the key falls to the floor (clearance −0.7514 m) and 3 checks fail. A plain "on the lid" check on the centre's x alone would still have passed. That is why clearance is measured.
+- **HUMAN CHECK owed (Tharun):** it reads as resting and does not jitter.
+
+## A10-9. The F3 frame-data overlay
+
+`test_frame_overlay.gd` 6/0. Hidden by default; F3 shows it.
+- The same 360-tick fight (7 hits, Rivet moving) is **identical** with the overlay on and off. **Predicted failure 6 did not happen.**
+- Read through the overlay, a whiffed jab has 5/6/10 ticks of startup/active/recovery, and a cutlass 9/7/18. Both match `fighter.gd`.
+- **HUMAN CHECK owed (Tharun):** the text is readable in play.
+
+## A10-10. Export
+
+| Step | Command | Result | Evidence |
+|---|---|---|---|
+| Pack, no templates | `godot --headless --path godot --export-pack "macOS" ../build/pack/game.zip` (at `92c2bba`) | exit 0; 169 files, 6,669,083 bytes | `export-pack.log`, `pack-listing.txt` |
+| Release, no templates | `godot --headless --path godot --export-release "macOS" ../build/macos/TinKnockout.zip` | exit 1, "No export template found" for `4.7.2.stable/macos.zip`; no app written. **As predicted** (§7) | `export-release-no-templates.log` |
+| Templates | `Godot_v4.7.2-stable_export_templates.tpz` from the 4.7.2 release page; 1,281,349,702 bytes; SHA-512 `ca4d71c4…cb84079` matches `SHA512-SUMS.txt`; installed to `~/Library/Application Support/Godot/export_templates/4.7.2.stable/` (Tharun approved the download) | — | |
+| Release, first try with templates | same | refused: ETC2/ASTC must be enabled for universal/arm64. **Not predicted** (revision 2) | `export-release-v1-etc2-astc-off.log` |
+| Release, final, from `2c48f55` | same | exit 0. `TinKnockout.zip`, 66,655,976 bytes, SHA-256 `f60de182f51fd13a9f852b282596525abe459f19d5623afa2b8b56b29bcf9ed0` | `export-release-final.log`, `TinKnockout-final.zip.sha256` |
+| The app | `file`, `codesign -dv` | `walker-tinknockout.app`, universal (x86_64 + arm64), ad-hoc signed with the hardened runtime, not notarized | `app-inspection.txt` |
+| Exported binary, headless | `walker-tinknockout --headless --quit-after 300` | exit 0, no script errors | `exported-headless-run-final.log` |
+
+**Pack listing, read file by file** (predicted failure 4):
+- **Nothing ships from** `tests/`, `tools/`, `previews/` or `audit/`, and no `.md` file ships.
+- **Ships but does nothing in a release build:** `game/debug_capture.gd` and `game/debug_vsync.gd`. `main.gd` adds them only when `OS.is_debug_build()`.
+- **Ships on purpose:** `hint_experiment/` and its shader (an A5 layer), the prop room, every A7 clip, A6 effect scene and A5 shader, the fighters' 22 poses, 6 sounds, the music, and the metal-plate textures.
+- **Listing date:** the pack was made before the ETC2/ASTC change and Run 7. The final release's contents were not listed separately.
+
+**Served how:** not served. It is a native macOS app: unzip, then open `walker-tinknockout.app`.
+
+**HUMAN CHECK owed (Tharun), which decides the claimed state:**
+- unzip `build/macos/TinKnockout.zip`;
+- open the app (right-click → Open, because it is not notarized);
+- play a full round;
+- win, quit, relaunch, and confirm the best time;
+- run it once from Terminal with `--print-fps` and note the FPS (pitch item 4).
+
+Until then the claim is **export-ready on this Mac only, with my play of the export pending**.
+
+## A10-11. Frame budget
+
+Both cost scripts on the final build, against their a6 and a9 numbers: [PERFORMANCE.md](PERFORMANCE.md).
+- Effects: within the noise, as in A6.
+- AI: 0.0057 ms against 0.0054 ms per think, inside the timer's resolution, and about 17 times under the 0.10 ms budget.
+
+## A10-12. Pitch ledger
+
+Five A8 "will exist" items: delivered 1 (the macOS export; its frame rate is pending), changed 1 (the overlay delivered, the input buffer dropped), dropped 3 (the Fighter scene and training room, the cutlass/block/hurt animations, the AnimationTree comparison). Details and evidence are in the [README](README.md#pitch-ledger-a8-pitchproject-briefmd-will-exist); FRICTIONAL.md has an entry for each change and drop.
+
+## A10-13. The whole game, and my playtest
+
+**HUMAN CHECK owed (Tharun): one full session from launch to end,** in a window, with sound. Record what you see of each layer:
+- **A2:** the art, the sounds and the waltz;
+- **A3:** the props in the prop room;
+- **A5:** the rewind tint and the toy box's material;
+- **A6:** the bursts and the steam;
+- **A7:** the jab and key animations;
+- **A9:** Rivet's AI, with F2;
+- **A10:** the menus, the best time and F3.
+
+Record anything that looked wrong, and anything other players said, in their actual words. A scripted route is not a playtest, and nothing here replaces this one.
+
+## A10-14. Inspect → revise cycles (each driven by an observation)
+
+1. **Audit 1 → round reset.** The trace showed a rematched Rivet rewinding at full wind on tick 0 (`restart_carryover_v2.log`). Tharun chose "reset the retreat only" (revision 1A), and `new_round()` was added.
+2. **Audit 2 → R6, then a correction.** The trace showed Rivet rewinding through a 97-tick EMPTY window. Tharun chose "punish if in reach" (revision 1B). Building the test showed the original case was out of reach, so a cornered case was added, and the write-up was corrected (revision 3).
+3. **`test_menus` → the Enter fallback.** Enter on Quit started a fight (A10-7).
+4. **A probe → equal times.** The JSON round trip broke ties after a relaunch (A10-6).
+5. **The export → ETC2/ASTC.** The release export refused until the setting was on (A10-4).
+
+Each of my own instruments was also wrong at least once, and was fixed before its result was used. Audit 1's Spy hid `pop_cd` and later `new_round()`. Audit 2 tapped a key on tick 0. `test_a10_round_rules` v1 let the a9 brain pass by jabbing after the window. Details are in `evidence/a10/audit/SUMMARY.md`.
+
+## A10-15. Predicted failures (`CHANGE-BRIEF.md` §8): outcomes
+
+| # | Prediction | Outcome |
+|---|---|---|
+| 1 | A focused button eats Bolt's arrows after Resume | **Did not happen:** Left moves Bolt 36.7 px after Resume (`test_menus` P) |
+| 2 | An older suite writes a best time | **Did not happen:** no save file under the scratch HOME after any full run; the real file is unchanged (`test_save_isolation` I2) |
+| 3 | A newer-version file is overwritten | **Did not happen:** the version-2 file is byte-for-byte unchanged after a best (`test_save_store` NV) |
+| 4 | The pack ships tests or misses a needed file | **Partly checked:** the listing ships no tests, tools, previews or audits; whether anything needed is missing waits on playing the export |
+| 5 | The key falls through or into the toy box | **Did not happen:** clearance −0.0014 m; the mutation without a collider fails 3 checks |
+| 6 | The overlay changes the fight | **Did not happen:** identical 360-tick trace on and off |
+
+Two things went wrong that §8 did not predict: the Enter fallback (A10-7) and ETC2/ASTC (A10-4).
+
+## A10-16. Honest limitations
+
+- **No human check of A10 is done yet:** play against Rivet, quit and relaunch, keyboard-only menus, the prop room's look, the overlay's readability, the full session, playing the export and its FPS. Until they are, every A10 claim about feel, look or the export running in play is unverified.
+- **The clean clone of the pushed tag** has not been run; only the local rehearsal has (A10-2).
+- **Export:** one Mac, one macOS version. No Intel Mac, no other machine, no quarantined download, no notarization.
+- **The isolation test** has so far compared absence with absence on the real save path.
+- **Headless runs draw nothing,** so no test here judges a colour, a texture, an overlay's readability or whether the key looks at rest.
+- **Screen reader:** not tried; accessible names are set, but announcing them is unverified.
+- **The A10 brain** answers only what the audits found. A low-wind Rivet still does not step in toward a defenceless Bolt just out of reach (an open decision).
+- **Leak notices at exit** ("ObjectDB instances leaked", "resources still in use") appear in most logs, as before A10; no result depends on them.

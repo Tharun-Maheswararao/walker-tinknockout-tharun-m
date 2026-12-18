@@ -12,7 +12,14 @@
 | **Engine** | Godot 4.7.2 (GDScript, GL Compatibility renderer) |
 | **Repository** | [github.com/Tharun-Maheswararao/walker-tinknockout-tharun-m](https://github.com/Tharun-Maheswararao/walker-tinknockout-tharun-m) |
 
-> **How to read this document.** This is the design for the whole game I want to build in this class. Part of it already runs: the Assignment 2 slice (Bolt vs Rivet in the goldfish bowl) and the Assignment 3 props. Those parts are marked **Built**, and their numbers are copied from the code (`godot/fighter/fighter.gd`). Everything else is marked *Planned*, and its numbers are starting values that playtests will tune.
+> **How to read this document.** This is the design for the whole game I want to build in this class. Version 1.0 (2026-10-19) marked what ran as **Built** and the rest as *Planned*. Version 2.0 (2026-12-17, Assignment 10) replaces those two marks with four labels:
+>
+> - *Proposed*: designed here, not in the game. Its numbers are starting values that playtests would tune.
+> - **Implemented**: in the game at tag `a10`, but no automated test checks it. Seen in play, or not at all.
+> - **Tested**: in the game, and a named automated check covers it. That shows the rule holds for the cases tested, not that it feels right.
+> - **Human decision pending**: needs a decision or a judgement from me (Tharun) that no check can make.
+>
+> Numbers for implemented features are copied from the code (`godot/fighter/fighter.gd`). The [status table](#status-at-a10) lists every feature with an ID, and the evidence for its label. Labels were drafted by Claude from the tests at `2c48f55`; I have not yet reviewed them.
 
 ## Contents
 
@@ -26,8 +33,56 @@
 8. [Graphics and Styling](#8-graphics-and-styling)
 9. [Music and Sound Effects](#9-music-and-sound-effects)
 10. [Technical Description](#10-technical-description)
+- [Status at A10](#status-at-a10): every feature with its label and evidence
 
 ---
+
+## Status at A10
+
+At tag `a10`, game source `2c48f55`, Godot 4.7.2, Forward+, macOS 15.6.1. The labels are explained under "How to read this document". Each label is checked against the evidence in its row. *Proposed* features keep their section in the body; they are grouped here.
+
+| ID | Feature | Status | Evidence |
+|---|---|---|---|
+| F01 | Title menu: Start fight, Prop room, Quit; keyboard only, focus set on start; accessible names | **Tested** | `test_menus.gd` 30/0 |
+| F02 | Pause menu: Resume, Restart round, Quit to title; the existing pause flag freezes the fight; music muffles | **Tested** | `test_menus.gd`, `test_slice.gd` |
+| F03 | Round intro (bell, 1.3 s control lock) | **Implemented** | every fight test passes through it; no test pins the 1.3 s |
+| F04 | Fight: walk with facing, jab, cutlass, cork pop-gun, rewind, EMPTY stall, hitstop | **Tested** | `test_a7_pins.gd` P1–P9 (60 and 30), `test_slice.gd` |
+| F05 | Block (front only, 20 % chip) | **Implemented** | no dedicated test |
+| F06 | Arena bounds and the 44 px body gap | **Implemented** | no dedicated test |
+| F07 | K.O., one round, rematch (R / Enter), Esc to the title | **Tested** | `test_slice.gd`, `test_a10_round_rules.gd` N1, `test_menus.gd` |
+| F08 | Rivet's utility AI, R1–R5 (A9) | **Tested** | `test_a9_utility_rules.gd` 40/0, `test_rivet_legacy_pin.gd` 27/0 |
+| F09 | A new round resets Rivet's retreat and restores the 0.6 s opening guard (A10, after audit 1) | **Tested** | `test_a10_round_rules.gd` N1; `evidence/a10/audit/` |
+| F10 | R6: Rivet jabs a defenceless Bolt in reach (A10, after audit 2) | **Tested** | `test_a10_round_rules.gd` R6; it fails 4 checks on the A9 brain |
+| F11 | Low-wind Rivet steps in toward a defenceless Bolt just out of reach | **Human decision pending** | `CHANGE-BRIEF.md` revision 3; not built |
+| F12 | Rivet is fair and fun to fight | **Human decision pending** | my play check, `TEST-REPORT.md` A10 |
+| F13 | Best time saved across restarts, under versioned save rules | **Tested** | `test_save_store.gd` 42/0 (round trip, missing, corrupt, newer, unwritable); `test_save_isolation.gd` |
+| F14 | Quit, relaunch, best time still shown | **Human decision pending** | my check |
+| F15 | Prop room: the A3 props with static collision; the winding key drops onto the toy box and rests on the lid | **Tested** | `test_prop_room.gd` 15/0, clearance −0.0014 m |
+| F16 | The key reads as resting, without jitter; the toy box's look after ETC2/ASTC | **Human decision pending** | my look check |
+| F17 | F3 frame-data overlay, read-only | **Tested** | `test_frame_overlay.gd` 6/0 |
+| F18 | Overlay text readable | **Human decision pending** | my look check |
+| F19 | F2 AI overlay, read-only (A9) | **Tested** | `test_a9_utility_rules.gd` B2: the fight ends identically with it on |
+| F19b | F1 hitboxes, M / N mute keys | **Implemented** | no dedicated test |
+| F20 | Generated art, 11 poses per fighter, runtime flip | **Tested** (flip), **Implemented** (art) | `test_slice.gd`; A2 human check |
+| F21 | 6 sound effects, one per event; waltz that slows, muffles and stops | **Tested** | `test_slice.gd`; seam `tools/edit/check_seam.py` |
+| F22 | A3 Blender props import at size | **Tested** | `check_props3d.gd` |
+| F23 | A5 rewind-tint shader and painted-tin material | **Tested** (values); look is A5's human check | `test_rewind_tint.gd` (30, 60, 144), `test_materials.gd` |
+| F24 | A6 impact bursts and wind steam | **Tested** (config and state); look is A6's human check | `test_impact_effect_*`, `test_wind_steam_*` |
+| F25 | A7 jab and winding-key clips wired to actions | **Tested** | `test_a7_pins.gd`, `test_a7_structure.gd`, `test_a7_edges.gd`, the two read-back tests |
+| F26 | macOS release export, Forward+ | **Implemented** | `evidence/a10/export/`: built, universal, headless smoke run; playing it is pending |
+| F27 | Frame rate of the export on the Apple M4 | **Human decision pending** | `PERFORMANCE.md` §3 |
+| F28 | Main menu with five modes, night map, story panels, VS card, victory, "Wound down", ending | *Proposed* | §3 |
+| F29 | Best of 3 bouts, shop clock, sudden death, double K.O., Spring Steel mode | *Proposed* | §3, §7.5 |
+| F30 | Hop, Overwind, Wind-Up Specials | *Proposed* | §7.3 |
+| F31 | Toy-box spawner, pickups, hazards | *Proposed* | §4, §7.3 |
+| F32 | Five more opponents and arenas, their music, the remaining sounds | *Proposed* | §5, §7.4, §9 |
+| F33 | Versus, Workbench, rebinding, player 2 | *Proposed* | §3, §10 |
+| F34 | Every *Proposed* number (costs, timers, damage for unbuilt features) | **Human decision pending** | untuned; no playtest yet |
+
+**Pitch items not built** (A8 "will exist"): a reusable `Fighter.tscn` and training room, animated cutlass/block/hurt, the input buffer, and the `AnimationTree` comparison were dropped. Reasons are in the [README's pitch ledger](README.md#pitch-ledger-a8-pitchproject-briefmd-will-exist).
+
+---
+
 
 ## 1. Name of the Game
 
@@ -126,16 +181,16 @@ Night map (10 s) → two story panels (20 s) → VS card (5 s) → three rounds 
 
 ### Asset list
 
-| Category | Built (in the repository) | Planned for the full game |
+| Category | In the repository at `a10` (**Implemented** unless marked) | *Proposed* for the full game |
 |---|---|---|
 | **Fighter art** | Bolt: 1 reference + 11 poses, one static image per state. Rivet: the same 11 poses recoloured. Stored at 3× game size with `anchors.json` (feet, hands, key). | 5 more fighters × 11 poses = 55 images, plus one reference each |
 | **2D props** | Tin cutlass, cork pop-gun, cork, winding key (Bolt and Rivet colours) (Figure 3) | Tin mallet, tin shield, spring-dart pistol, dart, oil can, Golden Key |
 | **Environments** | The goldfish bowl on the shop counter (one 768×432 painted background) | 5 more arenas, each with 2–3 parallax layers |
-| **3D props** | Sunken-castle ornament, winding key, toy box (`.glb`, built in Blender in Assignment 3) (Figure 4) | Rendered to 2D sprites at the fight camera's angle so they sit in the 2D arenas |
+| **3D props** | Sunken-castle ornament, winding key, toy box (`.glb`, built in Blender in Assignment 3) (Figure 4). Since A10 they are a playable **Prop room** from the title menu: the key is a `RigidBody3D` that drops onto the toy box and rests on its lid (**Tested**, `test_prop_room.gd`; whether it looks at rest is **Human decision pending**) | Rendered to 2D sprites at the fight camera's angle so they sit in the 2D arenas |
 | **Sound effects** | 6: round bell, jab clang, cutlass shing, cork pop, rewind ratchet click, spring-empty *wrrr-clunk* | About 20 more (Section 9) |
 | **Music** | 1 seamless waltz loop | Title theme, 6 arena loops, win and lose stings |
-| **UI** | Code-drawn HUD: bars, dials, labels, pause and mute icons | Menus, night map, VS cards, story panels, shop clock, medal icons |
-| **VFX** | Hit spark, 0.07 s hitstop, screen shake, 5° camera roll on a knockdown | Spring "sproing" coil, oil drips, rain on glass, toy-box confetti |
+| **UI** | Code-drawn HUD: bars, dials, labels, pause and mute icons. A10: title and pause menus built from `Button` nodes with accessible names (**Tested**, `test_menus.gd`), the best time, the F2 AI overlay (A9) and the F3 frame-data overlay (**Tested**, `test_frame_overlay.gd`; readability **Human decision pending**) | Menus, night map, VS cards, story panels, shop clock, medal icons |
+| **VFX** | Hit spark, 0.07 s hitstop, screen shake, 5° camera roll on a knockdown. A5: the rewind-tint shader and the painted-tin material (**Tested**, `test_rewind_tint.gd`, `test_materials.gd`). A6: impact bursts and wind steam (**Tested**, `test_impact_effect_*`, `test_wind_steam_*`). A7: the jab and winding-key clips (**Tested**, `test_a7_*`, the read-back tests) | Spring "sproing" coil, oil drips, rain on glass, toy-box confetti |
 | **Story** | 7-panel storyboard (design reference) | About 16 story panels across six nights and the ending |
 
 ![The four 2D weapon and prop sprites](design/gdd/props-2d.png)
@@ -175,7 +230,9 @@ Every fighter is a wind-up tin toy with a key on its back, so every fighter play
 
 Bolt's twin from the same factory box, repainted copper and verdigris years ago. Rivet thinks Bolt's plan is a fairy tale and works as the Ringmaster's doorman. He is the Night 1 opponent and the tutorial.
 
-**Built pattern AI** (`fighter/rivet_brain.gd`, no randomness, so tests replay identically): walk in to about 64 px, then jab, jab, cutlass with 0.75 s between attacks; fire a cork from more than 230 px away when he has over 50 wind (not in the first 1.5 s of a round, then every 2.8 s at most); block every other jab or cutlass startup he sees within 90 px. When his wind drops **below 25** he walks away and rewinds until he is back to 90. That retreat is the lesson of Night 1: **punish the opponent who stops to wind.**
+**AI since A9: a utility AI** (`fighter/rivet_brain.gd`), **Tested** (`test_a9_utility_rules.gd` R1–R5, `test_a10_round_rules.gd` R6 and the round reset). Every physics tick it scores seven actions in [0, 1] (retreat, rewind, block, pop, advance, jab, cutlass) and does the best. Scores within 0.02 count as tied, and a `RandomNumberGenerator` seeded 4242 breaks the tie, so a fight still replays identically (this revised v1.0's "no randomness", in the A9 brief). A10 added two rules after an audit: every new round clears his retreat and restores a 0.6 s opening guard, and when Bolt is EMPTY within reach Rivet jabs instead of retreating (R6). Whether a low-wind Rivet should also step in toward a defenceless Bolt just out of reach is **Human decision pending** (`CHANGE-BRIEF.md` revision 3). Whether he is fair and fun to fight is **Human decision pending** too: that is my play check.
+
+*The v1.0 pattern AI, replaced in A9 (`4b084b0`), kept for the record:* (`fighter/rivet_brain.gd`, no randomness, so tests replay identically): walk in to about 64 px, then jab, jab, cutlass with 0.75 s between attacks; fire a cork from more than 230 px away when he has over 50 wind (not in the first 1.5 s of a round, then every 2.8 s at most); block every other jab or cutlass startup he sees within 90 px. When his wind drops **below 25** he walks away and rewinds until he is back to 90. That retreat is the lesson of Night 1: **punish the opponent who stops to wind.**
 
 ### The opponents
 
@@ -495,8 +552,8 @@ The whole game uses one melody, the **shop waltz** (the slice's loop), arranged 
 | | |
 |---|---|
 | **Engine** | Godot **4.7.2** stable, GDScript only, no plugins, no .NET |
-| **Renderer** | GL Compatibility, so it runs on integrated GPUs and can be exported to the web |
-| **Targets** | macOS (development machine: Apple M4, macOS 15.6) and Windows. Web export is a stretch goal. |
+| **Renderer** | **Forward+** on Vulkan (MoltenVK on macOS) since A5, unchanged for export. v1.0 chose GL Compatibility for the web; the A5 shaders and A6 GPU particles made Forward+ the renderer, and the web target was dropped (`CHANGE-BRIEF.md` §5) |
+| **Targets** | macOS: a release export is built and runs headless (**Implemented**, A10, `evidence/a10/export/`); playing the exported build is **Human decision pending**. Windows: *Proposed*. Web: dropped. |
 | **Display** | 640×360 viewport, `canvas_items` stretch mode, 1280×720 default window |
 | **Input** | Keyboard and gamepad. Actions are registered in code by an autoload (`game/controls.gd`), so all bindings are in one readable file. Planned: player 2 bindings and rebinding. |
 | **Simulation** | Fixed 60 Hz physics step; the whole fight runs inside `_physics_process` |
@@ -525,21 +582,27 @@ The whole game uses one melody, the **shop waltz** (the slice's loop), arranged 
 | **Arena scenes** | One scene per arena: parallax background layers, floor height and bounds, one hazard node with its warning timer, and a toy-box spawner. |
 | **Brain interface** | `think(dt)` fills `intent`, as Rivet's brain already does. One deterministic pattern brain per opponent, with a difficulty setting that changes reaction delay, not rules. |
 | **Story and nights** | `nights.json` lists each night's arena, opponent, panels and unlocks; one small scene shows the panels; the night map reads the save file. |
-| **Save** | `user://save.json`: medals, unlocks, trial results, options |
+| **Save** | *Proposed*: medals, unlocks, trial results, options. **Tested** at A10: one value, Bolt's fastest win, in `user://tin_knockout_save.json`, with versioned save rules (`CHANGE-BRIEF.md` §3; `test_save_store.gd`, `test_save_isolation.gd`). Quit, relaunch and confirm is **Human decision pending** (my check) |
 | **Versus** | Player 2 input set (second keyboard half or second gamepad), character and arena select |
 
 ### Project layout
 
 ```
 godot/
-  project.godot          640x360, GL Compatibility, main scene = game/main.tscn
-  game/                  main.gd, main.tscn, controls.gd (input autoload)
-  fighter/               fighter.gd, rivet_brain.gd, cork.gd
+  project.godot          640x360, Forward+, main scene = game/main.tscn
+  export_presets.cfg     the macOS preset (A10)
+  game/                  main.gd, main.tscn, controls.gd (input autoload), save_store.gd (A10)
+  fighter/               fighter.gd, rivet_brain.gd, cork.gd, rewind_tint_driver.gd
+  ai/                    utility_curves.gd, scenarios.gd (A9)
+  animations/            the A7 clips
+  effects/               the A6 effect scenes
+  shaders/               the A5 shaders (hand-written)
   audio/                 sfx.gd, music.gd   (buses in default_bus_layout.tres)
-  ui/                    hud.gd
-  assets/                fighters/ env/ props/ props3d/ sfx/ music/
-  prop_room/             prop_room.tscn     (Assignment 3 props)
-  tests/                 test_slice.gd, check_props3d.gd
+  ui/                    hud.gd, menus.gd, ai_debug_overlay.gd, frame_data_overlay.gd
+  assets/                fighters/ env/ props/ props3d/ sfx/ music/ textures/
+  prop_room/             prop_room.tscn (A3 props), prop_room_play.tscn (A10 key drop)
+  audit/                 the A10 audits
+  tests/                 every check (README.md lists them with their time modes)
   tools/                 film capture and prop render scripts
 tools/                   gen/ edit/ blender/ gdd/   (generation, edits, 3D, this GDD)
 ```
@@ -548,7 +611,8 @@ tools/                   gen/ edit/ blender/ gdd/   (generation, edits, 3D, this
 
 - **`tests/test_slice.gd`**: 25 headless checks that drive the real input path, including one jab = one hit = one sound, a held jab is one attack, rewinding plays one click per 10 wind and none once full, EMPTY plays its sound once, facing follows input, and a muted run ends in the same state as an unmuted one. Result at `64c037a`: **25 checks, 0 failed** (TEST-REPORT.md).
 - **`tests/check_props3d.gd`**: checks that the three 3D props import, match their planned size, stand on the floor and stay within their triangle budgets. Result: **PASS (0 failing)**.
-- Because the AI has no randomness, every new opponent gets a scripted replay test. Every new fighter also gets a frame-data test that compares its costs and timings with its FighterData file.
+- **At `a10`:** 34 runs, every one as expected, through `scripts/run-all-checks.sh` (`TEST-REPORT.md`, Assignment 10).
+- Because the AI's only randomness is a seeded tie-break, every new opponent gets a scripted replay test. Every new fighter also gets a frame-data test that compares its costs and timings with its FighterData file.
 
 ```bash
 godot --headless --path godot --script res://tests/test_slice.gd
@@ -565,7 +629,7 @@ godot --headless --path godot --script res://tests/test_slice.gd
 
 ### Performance targets
 
-A steady 60 fps on an integrated GPU at 1280×720, with all six arenas under 150 MB of memory. With two fighters, at most a few projectiles and one hazard on screen, this has a lot of headroom. Both numbers are targets, not measurements yet.
+A steady 60 fps on an integrated GPU at 1280×720, with all six arenas under 150 MB of memory. With two fighters, at most a few projectiles and one hazard on screen, this has a lot of headroom. Both numbers are targets, not measurements yet. A10 measured the CPU cost headless only: the AI's think is 0.0057 ms per frame, and the effects are within the noise (`PERFORMANCE.md`). The frame rate on screen is not measured yet (**Human decision pending**: my `--print-fps` run of the exported build).
 
 ### Scope and priorities
 
@@ -580,7 +644,7 @@ A steady 60 fps on an integrated GPU at 1280×720, with all six arenas under 150
 | Risk | What could go wrong | Plan |
 |---|---|---|
 | **Character consistency** | The image model drew a different diver for every seed until the process was fixed (predicted failure F1, confirmed in Assignment 2) | Use the same process for every new fighter: one accepted reference, img2img at 0.6 strength with one seed, recolours where possible. Budget one day per fighter. |
-| **Fair AI** | Pattern opponents can feel either cheap or brainless | Every opponent has a visible tell; no randomness, so problems can be reproduced; at least two outside playtesters per night |
+| **Fair AI** | Pattern opponents can feel either cheap or brainless | Every opponent has a visible tell; only seeded randomness, so problems can be reproduced; at least two outside playtesters per night |
 | **Scope** | Six fighters and six arenas is a lot for one semester | P0 alone (three nights) is a finished game |
 | **Readability** | Low-contrast fighters on busy backgrounds (Bolt's helmet vs the pink castle is 1.02:1) | Measure contrast before generating; add a rim light; move scenery out of the fighters' height band |
 | **Licences** | SDXL-Turbo, MusicGen and AudioLDM 2 allow non-commercial use only | Fine for coursework. Any public release would need new art and audio from permissively licensed tools or made by hand. |

@@ -1,84 +1,240 @@
 # walker-tinknockout-tharun-m — Tin Knockout
 
-Tin wind-up toys box in a glass bowl in a toy shop after closing. You play **Bolt**, a tin deep-sea-diver toy. Every punch, cutlass swing and cork-gun shot unwinds your spring, and rewinding leaves you open.
+Tin wind-up toys box in a glass bowl in a toy shop after closing. You play **Bolt**, a tin deep-sea-diver toy, against **Rivet**, a toy run by a utility AI. Every punch, cutlass swing and cork-gun shot unwinds your spring, and rewinding leaves you open.
 
-This repository is the **CSYE 7270 Assignment 2 asset slice**: generated art, sound effects and music, proven together in one small playable Godot scene.
+This is the **CSYE 7270 final project (Assignment 10, tag `a10`)**: one game built in one repository from Assignment 2 on, tagged `a3` to `a9`, finished here with a title and pause menu, a saved best time, a small 3D prop-room interaction, a frame-data overlay and a macOS export.
 
-- **Started from:** an empty Godot 4.7 project. Patterns (viewport, input-driven tests, capture contract) come from my Assignment 1, [walker-jumpman-tharun-m @ bb63748](https://github.com/Tharun-Maheswararao/walker-jumpman-tharun-m), which extends [nikbearbrown/walker-jumpman @ 9387542](https://github.com/nikbearbrown/walker-jumpman). No game code was reused. See [SOURCES.md](SOURCES.md).
-- **Engine:** Godot 4.7.2.stable, Forward+ on Vulkan (MoltenVK on macOS) from Assignment 5 on; Assignments 2 and 3 used GL Compatibility. Tested on macOS 15.6, Apple M4.
+- **Name:** Tin Knockout (repository `walker-tinknockout-tharun-m`).
+- **Started from:** an empty Godot 4.7 project. Patterns (viewport, input-driven tests, capture contract) come from my Assignment 1, [walker-jumpman-tharun-m @ bb63748](https://github.com/Tharun-Maheswararao/walker-jumpman-tharun-m), which extends [nikbearbrown/walker-jumpman @ 9387542](https://github.com/nikbearbrown/walker-jumpman). No code from either was reused, and neither carries a licence file. See [SOURCES.md](SOURCES.md).
+- **Credits:** art generated with SDXL-Turbo (Stability AI), sound effects with AudioLDM 2 (CVSSP), music with MusicGen (Meta AI), all run locally. Metal-plate textures by Rob Tuytel (Poly Haven, CC0). Code, tests and documents written by Claude Code (Claude Opus 5.5) at my direction, with my decisions, checks and play. Who did what: [SOURCES.md](SOURCES.md).
+- **Engine and renderer:** Godot **4.7.2.stable.official.ed1daf0bf**, **Forward+** on Vulkan (MoltenVK on macOS), unchanged for export. Assignments 2 and 3 used GL Compatibility; the switch to Forward+ was in Assignment 5. Tested on macOS 15.6.1, Apple M4.
 
 ## Run
 
+You need Godot 4.7.2 on your `PATH` as `godot`.
+
 ```bash
 git clone https://github.com/Tharun-Maheswararao/walker-tinknockout-tharun-m.git
-cd walker-tinknockout-tharun-m
-godot --path godot          # or open godot/project.godot in the Godot editor and press F5
 ```
+```bash
+cd walker-tinknockout-tharun-m
+```
+```bash
+godot --headless --path godot --import
+```
+```bash
+godot --path godot
+```
+
+Or open `godot/project.godot` in the Godot editor and press F5. The game opens on the title menu with **Start fight** focused: press Enter.
+
+A short headless run of the main scene, as in the clean-clone check:
+
+```bash
+timeout 120 godot --headless --path godot --quit-after 120
+```
+
+**The exported build** (macOS, universal, ad-hoc signed, not notarized) is not in GitHub; see [State claimed](#state-claimed-and-its-evidence).
 
 ## Controls
 
-| Key | Action | Pad |
-|---|---|---|
-| Enter / Space | start | A |
-| A / D or ← / → | walk (Bolt turns to face the way he walks) | D-pad |
-| J | jab (12 wind) | X |
-| K | tin cutlass (22 wind) | Y |
-| L | cork pop-gun (30 wind) | B |
-| I or ↑ (hold) | block (in front only) | RB |
-| S or ↓ (hold) | rewind the spring (one click = 10 wind) | LB |
-| Esc / P | pause (music muffles) | Start |
-| **M** | **mute / unmute music** | |
-| **N** | **mute / unmute effects** | |
-| R | rematch after K.O. | Back |
-| F1 | show hurtboxes (green) and hitboxes (red) | |
-| **F2** | **show / hide Rivet's AI debug overlay (A9): every action's utility score, the choice in gold** | |
-| F9 | (debug builds) A5 in-engine tint captures | |
-| **F10** | **(debug builds) toggle vsync, for the A6 GPU-price FPS comparison** | |
+Keyboard alone is enough for everything. The pad column is from Assignment 2.
 
-## What the slice demonstrates
+| Where | Key | Action | Pad |
+|---|---|---|---|
+| Title menu | ↑ / ↓ (or Tab), Enter or Space | choose **Start fight**, **Prop room** or **Quit** | |
+| Fight | A / D or ← / → | walk (Bolt turns to face the way he walks) | D-pad |
+| Fight | J | jab (12 wind) | X |
+| Fight | K | tin cutlass (22 wind) | Y |
+| Fight | L | cork pop-gun (30 wind) | B |
+| Fight | I or ↑ (hold) | block (in front only) | RB |
+| Fight | S or ↓ (hold) | rewind the spring (one click = 10 wind) | LB |
+| Fight | Esc / P | pause: menu with **Resume**, **Restart round**, **Quit to title** (↑ / ↓, Enter); Esc resumes | Start |
+| K.O. screen | R or Enter | rematch | Back |
+| K.O. screen | Esc | back to the title menu | |
+| Prop room | Space | drop the winding key onto the toy box again | |
+| Prop room | Esc | back to the title menu | |
+| Anywhere in a fight | M / N | mute / unmute music / effects | |
+| Anywhere in a fight | F1 | hurtboxes (green) and hitboxes (red) | |
+| Anywhere in a fight | F2 | Rivet's AI overlay (A9): every action's utility score, the choice in gold | |
+| Anywhere in a fight | **F3** | **frame-data overlay (A10):** each fighter's state, ticks in it, attack phase (startup / active / recovery with its tick count), wind and hitstop | |
+| Debug builds only | F9 / F10 | A5 tint captures / vsync toggle (A6) | |
+
+Every menu button carries an `accessibility_name` and `accessibility_description`. No screen reader was tried.
+
+**Your best time:** a win against Rivet records Bolt's fastest win (unpaused fight time, bell to K.O.). The title and K.O. screens show it. It lives in `~/Library/Application Support/Godot/app_userdata/walker-tinknockout/tin_knockout_save.json` on macOS. The save rules are in [CHANGE-BRIEF.md](CHANGE-BRIEF.md) §3.
+
+## What is in the finished build
+
+Each earlier layer is still in the one build, working together:
+
+| Layer (assignment) | Where it is in the game |
+|---|---|
+| Generated art and sound (A2) | Bolt's and Rivet's 11 poses, the toy-shop background and props; 6 sound effects and the waltz, which slows below 25 % spring and muffles on pause |
+| Blender assets (A3) | the castle, winding key and toy box, in the **Prop room** (title menu) |
+| GDD and a 3D interaction with physics (A4) | [GDD.md](GDD.md), now with status labels; in the prop room the key is a `RigidBody3D` that drops onto the toy box's lid and rests there (A10) |
+| A shader and a material (A5) | the rewind tint on either fighter while he rewinds (`godot/shaders/rewind_tint.gdshader`), and the painted-tin material (`painted_tin.gdshader`) on the prop-room toy box |
+| Particle effects (A6) | impact bursts on every hit and wind steam from both keys |
+| Animation wired to player actions (A7) | the jab's body clip and the winding key's cycle |
+| Game AI (A9) | Rivet's utility brain, in every fight; seen with F2 |
+| Front door, save, overlay, export (A10) | title and pause menus, best time, F3, macOS preset |
+
+No layer was removed. Two A8 pitch items were not built; see the ledger below.
+
+## Tests
+
+Run from the repository root, through the course wrapper `scripts/run-test.sh <test> <fps|realtime> [timeout]`. It exits 1 if the log has `SCRIPT ERROR`, `SHADER ERROR` or `Failed loading resource`. A missing test file still exits 0, so read the count line too. Every test is frame-counted and runs in fixed-fps mode; none uses `realtime`. Every run that can touch the save gets a scratch HOME, so the real save folder is never used:
+
+```bash
+mkdir -p ../scratch-home
+```
+
+**Everything at once** (34 runs; it prints one line per run with its exit code, count line and every `ERROR:` text, and exits with the number of unexpected results):
+
+```bash
+./scripts/run-all-checks.sh
+```
+
+**One at a time.** Each line runs the same check `run-all-checks.sh` runs; expected counts are from the last full run (TEST-REPORT.md, "Assignment 10").
+
+| Command | Time mode | Expected |
+|---|---|---|
+| `HOME="$PWD/../scratch-home" ./scripts/run-test.sh test_slice.gd 60` | 60 fps | 25 checks, 0 failed |
+| `HOME="$PWD/../scratch-home" ./scripts/run-test.sh check_props3d.gd 60` | 60 | RESULT: PASS (0 failing) |
+| `HOME="$PWD/../scratch-home" ./scripts/run-test.sh test_rewind_tint.gd 30` (also `60`, `144`) | 30, 60, 144 | 50 checks, 0 failed |
+| `HOME="$PWD/../scratch-home" ./scripts/run-test.sh test_materials.gd 60` | 60 | 55 checks, 0 failed |
+| `HOME="$PWD/../scratch-home" ./scripts/run-test.sh test_impact_effect_config.gd 60` | 60 | 136 checks, 0 failed |
+| `HOME="$PWD/../scratch-home" ./scripts/run-test.sh test_impact_effect_state.gd 60` | 60 | 44 checks, 0 failed |
+| `HOME="$PWD/../scratch-home" ./scripts/run-test.sh test_wind_steam_config.gd 60` | 60 | 33 checks, 0 failed |
+| `HOME="$PWD/../scratch-home" ./scripts/run-test.sh test_wind_steam_state.gd 60` | 60 | 37 checks, 0 failed |
+| `HOME="$PWD/../scratch-home" ./scripts/run-test.sh test_a7_pins.gd 60` (also `30`) | 60, 30 | 49 checks, 0 failed |
+| `HOME="$PWD/../scratch-home" ./scripts/run-test.sh test_a7_structure.gd 60` (also `30`) | 60, 30 | 57 checks, 0 failed |
+| `HOME="$PWD/../scratch-home" ./scripts/run-test.sh test_a7_edges.gd 60` | 60 | 70 checks, 0 failed |
+| `HOME="$PWD/../scratch-home" ./scripts/run-test.sh test_jab_action_readback.gd 60` | 60 | 58 checks, 0 failed |
+| `HOME="$PWD/../scratch-home" ./scripts/run-test.sh test_wind_key_cycle_readback.gd 60` | 60 | 26 checks, 0 failed |
+| `HOME="$PWD/../scratch-home" ./scripts/run-test.sh test_rivet_legacy_pin.gd 60` | 60 | 27 checks, 0 failed |
+| `HOME="$PWD/../scratch-home" ./scripts/run-test.sh test_a9_utility_rules.gd 60` | 60 | 40 checks, 0 failed |
+| `HOME="$PWD/../scratch-home" ./scripts/run-test.sh test_a10_round_rules.gd 60` | 60 | 17 checks, 0 failed |
+| `HOME="$PWD/../scratch-home" ./scripts/run-test.sh test_save_store.gd 60` | 60 | 42 checks, 0 failed |
+| `HOME="$PWD/../scratch-home" ./scripts/run-test.sh test_save_isolation.gd 60` | 60 | 5 checks, 0 failed |
+| `./scripts/run-test.sh test_save_isolation.gd 60` (real HOME, on purpose: it checks the real save is untouched) | 60 | 4 checks, 0 failed |
+| `HOME="$PWD/../scratch-home" ./scripts/run-test.sh test_menus.gd 60` | 60 | 30 checks, 0 failed |
+| `HOME="$PWD/../scratch-home" ./scripts/run-test.sh test_prop_room.gd 60` | 60 | 15 checks, 0 failed |
+| `HOME="$PWD/../scratch-home" ./scripts/run-test.sh test_frame_overlay.gd 60` | 60 | 6 checks, 0 failed |
+| `HOME="$PWD/../scratch-home" ./scripts/run-test.sh cost_effects.gd 60 300` | 60 | cost_effects done, 0 setup problems ([PERFORMANCE.md](PERFORMANCE.md)) |
+| `HOME="$PWD/../scratch-home" ./scripts/run-test.sh cost_ai.gd 60 300` | 60 | cost_ai done, 0 setup problems ([PERFORMANCE.md](PERFORMANCE.md)) |
+
+**The A9 teaching projects** (`teach/`). Each check must PASS on the solution and FAIL on an assertion on the starter:
+
+| Command | Expected |
+|---|---|
+| `GODOT_PROJECT=teach/solution ./scripts/run-test.sh test_ex1_considerations.gd 60` | 7 checks, 0 failed |
+| `GODOT_PROJECT=teach/starter ./scripts/run-test.sh test_ex1_considerations.gd 60` | 7 checks, 6 failed (exit 1) |
+| `GODOT_PROJECT=teach/solution ./scripts/run-test.sh test_ex2_selection.gd 60` | 7 checks, 0 failed |
+| `GODOT_PROJECT=teach/starter ./scripts/run-test.sh test_ex2_selection.gd 60` | 7 checks, 5 failed (exit 1) |
+| `GODOT_PROJECT=teach/solution ./scripts/run-test.sh test_ex3_debug_boundary.gd 60` | 5 checks, 0 failed |
+| `GODOT_PROJECT=teach/starter ./scripts/run-test.sh test_ex3_debug_boundary.gd 60` | 5 checks, 3 failed (exit 1) |
+
+**The two audits** (A10, `godot/audit/`). They print traces, not pass/fail:
+
+```bash
+HOME="$PWD/../scratch-home" timeout 120 godot --headless --fixed-fps 60 --path godot --script res://audit/restart_carryover.gd
+```
+```bash
+HOME="$PWD/../scratch-home" timeout 120 godot --headless --fixed-fps 60 --path godot --script res://audit/helpless_in_sight.gd
+```
+
+Known `ERROR:` lines, all present before A10: "N resources still in use at exit" (an exit-time leak notice) and `Parameter "material" is null` from the headless dummy renderer after `check_props3d.gd` and `test_materials.gd`.
+
+## State claimed and its evidence
+
+**Export-ready on this Mac only:** macOS, an Apple M4 on macOS 15.6.1, with the official 4.7.2 templates. **One part is still open: my own play of the exported build** (HUMAN CHECK, below).
+
+| Step | Result | Evidence |
+|---|---|---|
+| Preset `macOS` committed, tests excluded, no credentials | `godot/export_presets.cfg`; excludes `tests/*, tools/*, previews/*, audit/*, *.md` | the file; `.godot/export_credentials.cfg` is not in the repository |
+| `--export-pack` (no templates needed) | exit 0, 169 files, 6.2 MB, nothing from tests/tools/previews/audit | `evidence/a10/export/export-pack.log`, `pack-listing.txt` |
+| `--export-release` **without** templates | exit 1, "No export template found", as predicted | `evidence/a10/export/export-release-no-templates.log` |
+| Templates installed | `Godot_v4.7.2-stable_export_templates.tpz`, 1,281,349,702 bytes, SHA-512 matches the release's `SHA512-SUMS.txt` | TEST-REPORT.md A10 |
+| `--export-release` with templates, first try | refused: universal/arm64 needs ETC2/ASTC; fixed in `project.godot` (brief revision 2) | `export-release-v1-etc2-astc-off.log` |
+| `--export-release` from `2c48f55` | exit 0: `TinKnockout.zip`, 66,655,976 bytes, universal (x86_64 + arm64), ad-hoc signed | `export-release-final.log`, `app-inspection.txt` |
+| Exported binary, headless 300 frames | exit 0, no script errors | `exported-headless-run-final.log` |
+| **HUMAN CHECK: play the exported app** (a round, the save kept after relaunch, `--print-fps`) | **not done yet** | to be recorded in TEST-REPORT.md A10 |
+
+**Export package:** `TinKnockout.zip`, SHA-256 `f60de182f51fd13a9f852b282596525abe459f19d5623afa2b8b56b29bcf9ed0`, built from `2c48f55`. It is not in GitHub (course rule on export packages).
+
+**What this does not show:** that the build runs on another Mac, an Intel Mac, or with Gatekeeper's quarantine flag set by a download.
+
+## Pitch ledger (A8 `pitch/PROJECT-BRIEF.md`, "Will exist")
+
+| # | Will exist (A8) | Outcome | Evidence or reason |
+|---|---|---|---|
+| 1 | `Fighter.tscn` usable without `main.gd`, and the training room scene | **Dropped** | A9's utility AI took that time; Fighter is still built in code. FRICTIONAL.md A10 |
+| 2 | Animated cutlass, block and hurt, each with an edge suite and a tuning entry | **Dropped** | only the jab is animated (A7). FRICTIONAL.md A10 |
+| 3 | An input buffer (with its own pins), and the frame-data overlay | **Changed**: overlay delivered, buffer dropped | F3 overlay, `godot/ui/frame_data_overlay.gd`; `test_frame_overlay.gd` 6/0 (the fight is identical with it on and off). The buffer would change `fighter.gd` timings that 196 pinned checks depend on. FRICTIONAL.md A10 |
+| 4 | A macOS desktop export, with its frame rate measured on the Apple M4 | **Delivered, frame rate pending** | the export above; the frame-rate measurement is a HUMAN CHECK still to do (PERFORMANCE.md §3) |
+| 5 | An `AnimationTree` comparison on the cutlass, kept or dropped on evidence | **Dropped** | depends on item 2 |
+
+Counts: delivered 1, changed 1, dropped 3. This matches the brief's prediction (§6).
+
+## Documents
+
+| File | Contents |
+|---|---|
+| [CHANGE-BRIEF.md](CHANGE-BRIEF.md) | the A10 brief (committed before the first run) and its dated revisions |
+| [HANDOFF.md](HANDOFF.md) | the last run's handoff: files, commands, results, what is unverified |
+| [CLAUDE.md](CLAUDE.md) | agent context; imports the brief |
+| [GDD.md](GDD.md) ([PDF](GDD.pdf), A4 version) | game design document, with A10 status labels |
+| [TEST-REPORT.md](TEST-REPORT.md) | every assignment's results; "Assignment 10" at the end |
+| [PERFORMANCE.md](PERFORMANCE.md) | A6 and A9 cost scripts on the final build |
+| [FRICTIONAL.md](FRICTIONAL.md) | design log, and the five Supervisory Capacities |
+| [SOURCES.md](SOURCES.md) | models, assets, tools, who did what, labor-separation disclosure |
+| [SUBMISSION.md](SUBMISSION.md) | Canvas submission |
+| [LICENSE](LICENSE) | licences |
+| `evidence/a10/` | baseline, audits, run logs, save, export, perf |
+| [ASSET-LOG.md](ASSET-LOG.md), [CONCEPT.md](CONCEPT.md), [STORYBOARD.md](STORYBOARD.md), [CHARACTER-SHEET.md](CHARACTER-SHEET.md), [TUNING.md](TUNING.md) | earlier assignments' design records |
+
+## Known limitations
+
+1. **Export state:** checked on one Mac only, and my play of the exported build is still owed (above).
+2. **Rivet** is one utility-AI agent with fixed weights. With low wind he still does not step in toward a defenceless Bolt who is just out of reach; that is an open question in brief revision 3, not built.
+3. **One opponent, one round format:** no other toys, no pickups, no story nights (the GDD marks them proposed).
+4. **The sound effects and music** were picked by Claude's signal analysis, not by ear (A2).
+5. **Two pitch items** (Fighter scene, more animations) and the input buffer were dropped.
+6. **Headless tests draw nothing,** so no test judges a colour, an overlay's readability, or whether the prop-room key looks at rest. Those are human checks (TEST-REPORT.md A10).
+7. **No screen reader was tried.** The menu buttons carry accessible names, but whether a screen reader announces them is unverified.
+8. **The save is one number** (best time); no settings are saved.
+
+## License
+
+My own contributions are under the **MIT License**, Copyright (c) 2026 Tharun Maheswararao. `teach/` has its own licence file (MIT code, CC BY 4.0 text). The generated art, sound and music keep their models' non-commercial terms, and the Poly Haven textures are CC0. The full terms are in [LICENSE](LICENSE).
+
+## Films
+
+**A10, Film 1: godot-walkthrough** (what the finished game does). Not made yet; link, filename and SHA-256 to be added.
+
+**A10, Film 2: godot-gdd** (why it is specified that way, the pitch ledger, the five capacities). Not made yet; link, filename and SHA-256 to be added.
+
+Earlier films:
+- **A2:** [claude-liam-walker-tinknockout-tharun-m-gamedev.mp4](https://drive.google.com/file/d/1vp5DGYY0RXe-cttXE4endf4W7YCuIrck/view?usp=sharing) (Google Drive, 4K, 6:46), SHA-256 `8c6c491bb59df135f083786f04832c0b68c3f74a2b47c13303581a1e86edeb83`, shows `64c037a`. Reel: `youtube/claude-liam-walker-tinknockout-tharun-m-gamedev/`.
+- A3 to A9 films are listed in their sections below.
+
+---
+
+# History: what each assignment added
+
+The sections below are kept from each assignment's tag. Their commands still work. Where they describe controls or a start screen, the table above is current.
+
+## Assignment 2 — the asset slice (tag `a2`)
+
+The slice proved generated art, sound effects and music together in one small playable scene:
 
 - **Character:** 11 generated static poses, one per state, swapped on state change, flipped at runtime for left-facing, and anchored to a 50×106 hurtbox. Rivet is a palette swap.
 - **Environment:** a generated toy-shop / glass-bowl background, plus generated props (key, cutlass, pop-gun, cork).
 - **Sound:** 6 generated event sounds (bell, jab, cutlass, pop, rewind click, spring-empty). Each fires once per event from gameplay signals. Gameplay never calls audio.
 - **Music:** a generated waltz loop. It slows below 25 % spring, muffles on pause, and stops on K.O.
 - **Readable muted:** spring dials, state labels, distinct poses, hit sparks, hitstop and K.O. text.
-
-## Tests
-
-```bash
-godot --headless --path godot --script res://tests/test_slice.gd   # 25 checks
-python tools/edit/check_seam.py                                     # music loop seam
-```
-
-## Documents
-
-| File | Contents |
-|---|---|
-| [GDD.md](GDD.md) ([PDF](GDD.pdf)) | game design document for the full game; figures in `design/gdd/`, PDF built by `tools/gdd/build_pdf.py` |
-| [CONCEPT.md](CONCEPT.md) | concept, core loop, pillars, art and audio direction |
-| [STORYBOARD.md](STORYBOARD.md) | 7 panels |
-| [CHARACTER-SHEET.md](CHARACTER-SHEET.md) | the character spec |
-| [CHANGE-BRIEF.md](CHANGE-BRIEF.md) | plan and predictions (committed before generation) |
-| [ASSET-LOG.md](ASSET-LOG.md) | every generation: prompt, seed, outcome, edits |
-| [SOURCES.md](SOURCES.md) | models, licenses, who did what |
-| [TEST-REPORT.md](TEST-REPORT.md) | results |
-| [FRICTIONAL.md](FRICTIONAL.md) | design log |
-| [SUBMISSION.md](SUBMISSION.md) | Canvas submission |
-
-## Known limitations
-
-1. The sound effects and music were picked by Claude's signal analysis, not by ear (see SOURCES / TEST-REPORT).
-2. The background shows the bowl from outside.
-3. Rivet followed a fixed priority pattern up to Assignment 8. Since Assignment 9 he runs a utility AI (see below).
-4. Bolt's eyes are hand-painted on every pose.
-5. Bolt's yellow helmet has low luminance contrast against the pink castle at his start position.
-6. Only one round; there are no weapon pickups yet.
-
-## Film
-
-**Final film:** [claude-liam-walker-tinknockout-tharun-m-gamedev.mp4](https://drive.google.com/file/d/1vp5DGYY0RXe-cttXE4endf4W7YCuIrck/view?usp=sharing) (Google Drive, 4K, 6:46). SHA-256 `8c6c491bb59df135f083786f04832c0b68c3f74a2b47c13303581a1e86edeb83`. Shows source revision `64c037a`. The MP4 is kept out of GitHub; the reel's beat sheet, evidence ledger and QC records are in `youtube/claude-liam-walker-tinknockout-tharun-m-gamedev/`.
-
----
+- **Music seam check:** `python tools/edit/check_seam.py`.
 
 ## Assignment 3 — three 3D props (tag `a3`)
 

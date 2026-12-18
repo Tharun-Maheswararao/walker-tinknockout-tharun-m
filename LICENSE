@@ -1,0 +1,55 @@
+Licensing for Tin Knockout (walker-tinknockout-tharun-m)
+
+This repository holds several kinds of material, under different terms.
+
+1. My own contributions: MIT License (full text below)
+   The game's GDScript, scenes, shaders, tests, audits, tools and scripts, and
+   the project's documents, written by me or by Claude Code at my direction
+   (see SOURCES.md for who wrote what).
+
+   Starting point: an empty Godot 4.7 project. Only patterns (not code) were
+   borrowed from walker-jumpman-tharun-m and nikbearbrown/walker-jumpman, which
+   carry no licence file; nothing from them is relicensed here.
+
+2. teach/: its own licence file, teach/LICENSE
+   MIT for the starter and solution code, CC BY 4.0 for the tutorial, debugging
+   guide and report.
+
+3. Generated assets: the generating model's terms, NOT the MIT License
+   - Art (sprites, background, props; godot/assets/): generated with SDXL-Turbo,
+     Stability AI Non-Commercial Research Community License.
+   - Sound effects: generated with AudioLDM 2, CC BY-NC-SA 4.0.
+   - Music: generated with MusicGen-small, CC BY-NC 4.0.
+   These terms are non-commercial. Every model, version and prompt is listed in
+   SOURCES.md and ASSET-LOG.md.
+
+4. Third-party assets
+   - Poly Haven "Metal Plate" textures by Rob Tuytel, CC0
+     (godot/assets/textures/metal_plate/ATTRIBUTION.md).
+   - Godot Engine, MIT (Copyright (c) 2014-present Godot Engine contributors;
+     Copyright (c) 2007-2014 Juan Linietsky, Ariel Manzur). The engine is not
+     included in the repository; the exported build bundles it.
+
+--------------------------------------------------------------------------------
+
+MIT License
+
+Copyright (c) 2026 Tharun Maheswararao
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
