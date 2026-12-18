@@ -1,0 +1,20 @@
+[kokoro] beat-B00.mp3  17.54s  voice=am_onyx
+[kokoro] beat-B01.mp3  20.89s  voice=am_onyx
+[kokoro] beat-B02.mp3  19.93s  voice=am_onyx
+[kokoro] beat-B03.mp3  36.60s  voice=am_onyx
+[kokoro] beat-B04.mp3  18.84s  voice=am_onyx
+[kokoro] beat-B05.mp3  22.66s  voice=am_onyx
+[kokoro] beat-B06.mp3  38.14s  voice=am_onyx
+[kokoro] beat-B07.mp3  18.15s  voice=am_onyx
+[kokoro] beat-B08.mp3  29.39s  voice=am_onyx
+[kokoro] beat-B09.mp3  18.92s  voice=am_onyx
+[kokoro] beat-B10.mp3  10.35s  voice=am_onyx
+[kokoro] beat-B11.mp3  31.48s  voice=am_onyx
+[kokoro] beat-B12.mp3  29.65s  voice=am_onyx
+[kokoro] beat-B13.mp3  26.40s  voice=am_onyx
+[kokoro] beat-B14.mp3  16.06s  voice=am_onyx
+[kokoro] beat-B15.mp3  29.03s  voice=am_onyx
+[kokoro] beat-B16.mp3  14.04s  voice=am_onyx
+[kokoro] beat-B17.mp3  3.73s  voice=am_onyx
+[kokoro] 18 beat(s) generated · cost $0.00 · durations are GROUND TRUTH, same as generate_audio.py
+.venv/bin/python3 runtime/scripts/generate_audio_kokoro.py $R  357.59s user 2.67s system 448% cpu 1:20.25 total

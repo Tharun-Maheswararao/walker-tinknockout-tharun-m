@@ -1,0 +1,31 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+Vulkan 1.2.334 - Forward+ - Using Device #0: Apple - Apple M4
+
+Movie Maker mode enabled, recording movie in 3840×2160 @ 60 FPS...
+WARNING: SaveStore: save file /Users/tharunmaheswararao/Documents/csye7270/scratch-home-film1/savecases/corrupt/tin_knockout_save.json is damaged (not valid JSON (line 0: Expected '}')); playing with no best until a new one is set
+     at: push_warning (core/variant/variant_utility.cpp:1033)
+     GDScript backtrace (most recent call first):
+         [0] _fail (res://game/save_store.gd:147)
+         [1] _corrupt (res://game/save_store.gd:142)
+         [2] load_save (res://game/save_store.gd:57)
+         [3] _ready (res://game/main.gd:106)
+FILM case title_only args { "film_case": "title_only", "film_log": "/Users/tharunmaheswararao/Documents/csye7270/walker-tinknockout-tharun-m/youtube/claude-liam-walker-tinknockout-tharun-m-a10-walkthrough/evidence/runs/capture/save_corrupt", "save-path": "/Users/tharunmaheswararao/Documents/csye7270/scratch-home-film1/savecases/corrupt/tin_knockout_save.json" }
+FILM user_data_dir /Users/tharunmaheswararao/Documents/csye7270/scratch-home-film1/Library/Application Support/Godot/app_userdata/walker-tinknockout
+FILM save path /Users/tharunmaheswararao/Documents/csye7270/scratch-home-film1/savecases/corrupt/tin_knockout_save.json exists true best <null> warning 'save file /Users/tharunmaheswararao/Documents/csye7270/scratch-home-film1/savecases/corrupt/tin_knockout_save.json is damaged (not valid JSON (line 0: Expected '}')); playing with no best until a new one is set'
+FILM title text: No best yet
+EVENT tick 2 frame 2 fight_f -1: WINDOW focus in
+EVENT tick 241 frame 240 fight_f -1: title reads 'No best yet'; save warning 'save file /Users/tharunmaheswararao/Documents/csye7270/scratch-home-film1/savecases/corrupt/tin_knockout_save.json is damaged (not valid JSON (line 0: Expected '}')); playing with no best until a new one is set'; read_only false
+EVENT tick 305 frame 304 fight_f -1: Quit focused; pressing Enter (a real quit)
+EVENT tick 305 frame 304 fight_f -1: guard: foreign mouse motion events 0; foreign modifier keys 0; driver key events not seen by _input 0
+FILM title_only: PASS  at tick 305 frame 304
+WARNING: 4 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 2 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)
+--------------------------------------------------------------------------------
+Done recording movie at path: /private/tmp/claude-501/s/459297457493/scratchpad/frames/save_corrupt/frame.png
+308 frames at 60 FPS (movie length: 00:00:05:08), recorded in 00:03:55 (2% of real-time speed).
+CPU render time: 0.02 seconds (average: 0.06 ms/frame)
+GPU render time: 0.68 seconds (average: 2.21 ms/frame)
+Encoding time: 220.27 seconds (average: 715.16 ms/frame)
+--------------------------------------------------------------------------------

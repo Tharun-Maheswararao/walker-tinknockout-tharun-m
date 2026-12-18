@@ -1,0 +1,5 @@
+EVENT tick 0 frame 0 fight_f -1: WINDOW focus in
+EVENT tick 114 frame 114 fight_f -1: WINDOW focus out (OS window focus left the game)
+EVENT tick 241 frame 240 fight_f -1: title reads 'No best yet'; save warning 'save file version 2 is newer than this game's 1; it will not be overwritten'; read_only true
+EVENT tick 305 frame 304 fight_f -1: Quit focused; pressing Enter (a real quit)
+EVENT tick 305 frame 304 fight_f -1: guard: foreign mouse motion events 0; driver key events not seen by _input 0

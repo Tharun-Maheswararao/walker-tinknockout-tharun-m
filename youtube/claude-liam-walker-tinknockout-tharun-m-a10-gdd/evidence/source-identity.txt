@@ -1,0 +1,8 @@
+# Source identity, 2026-12-18 12:03 EST
+$ git rev-parse HEAD 2c48f55
+e29ac3c9e57a1ecc7c842fb64cc05ae88ccd2eb6
+2c48f55e03de8f9592d28b08fd913cf72e32f5c3
+$ git diff --stat 2c48f55 HEAD -- godot teach scripts   (empty = unchanged)
+$ git status --short -- godot teach scripts GDD.md   (empty = clean)
+$ git archive 2c48f55 godot | shasum -a 256   (the capture copy)
+873ac08cf3bc4daf1ac8c4b1dfed7caf59c7643e2e6c789d17c3207dcdd2e4a8  -

@@ -1,0 +1,7 @@
+take restart
+png frames 1252 (first index 0)
+decoded (width,height,frames) 3840,2160,1252
+wav duration 20.866667
+mp4 /Users/tharunmaheswararao/Documents/csye7270/walker-tinknockout-tharun-m/youtube/claude-liam-walker-tinknockout-tharun-m-a10-walkthrough/capture/restart-4k60.mp4
+sha256 e92c2422ed4bc91c5ca6068c32a31b961d57bd1388e55d628e0cd45f43353a20
+bytes 13941554

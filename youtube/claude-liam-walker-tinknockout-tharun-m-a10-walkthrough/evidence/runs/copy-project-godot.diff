@@ -1,0 +1,8 @@
+19a20
+> FilmDriver="*res://film_a10_play.gd"
+25,26c26,27
+< window/size/window_width_override=1280
+< window/size/window_height_override=720
+---
+> window/size/window_width_override=3840
+> window/size/window_height_override=2160

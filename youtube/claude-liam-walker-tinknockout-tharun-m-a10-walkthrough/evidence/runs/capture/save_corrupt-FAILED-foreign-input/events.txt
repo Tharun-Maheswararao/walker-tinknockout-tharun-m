@@ -1,0 +1,4 @@
+EVENT tick 0 frame 0 fight_f -1: WINDOW focus in
+EVENT tick 12 frame 12 fight_f -1: WINDOW focus out (OS window focus left the game)
+EVENT tick 127 frame 127 fight_f -1: FOREIGN INPUT, not sent by the driver: InputEventKey CapsLock
+EVENT tick 127 frame 127 fight_f -1: guard: foreign mouse motion events 0; driver key events not seen by _input 0

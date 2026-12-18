@@ -1,0 +1,83 @@
+exit 0
+png frames: 240
+ERROR: 2 resources still in use at exit (run with --verbose for details).
+Movie Maker mode enabled, recording movie in 3840×2160 @ 60 FPS...
+Done recording movie at path: /private/tmp/claude-501/s/459297457493/scratchpad/frames/export/frame.png
+240 frames at 60 FPS (movie length: 00:00:04:00), recorded in 00:02:55 (2% of real-time speed).
+take export
+png frames 240 (first index 0)
+decoded (width,height,frames) 3840,2160,240
+wav duration 4.000000
+mp4 /Users/tharunmaheswararao/Documents/csye7270/walker-tinknockout-tharun-m/youtube/claude-liam-walker-tinknockout-tharun-m-a10-walkthrough/capture/export-4k60.mp4
+sha256 b6b4536ea48a22b92ba2c21d4d60e9ba7b7f3146ea2678a9bf9388766f06f33f
+bytes 923494
+exit 0
+png frames: 1252
+Movie Maker mode enabled, recording movie in 3840×2160 @ 60 FPS...
+FILM case restart args { "film_case": "restart", "film_log": "/Users/tharunmaheswararao/Documents/csye7270/walker-tinknockout-tharun-m/youtube/claude-liam-walker-tinknockout-tharun-m-a10-walkthrough/evidence/runs/capture/restart" }
+FILM user_data_dir /Users/tharunmaheswararao/Documents/csye7270/scratch-home-film1/Library/Application Support/Godot/app_userdata/walker-tinknockout
+FILM save path user://tin_knockout_save.json exists true best 14.8333333333333 warning ''
+FILM title text: Fastest win: 14.83 s
+FILM restart: PASS  at tick 1249 frame 1248
+Done recording movie at path: /private/tmp/claude-501/s/459297457493/scratchpad/frames/restart/frame.png
+1252 frames at 60 FPS (movie length: 00:00:20:52), recorded in 00:18:10 (1% of real-time speed).
+take restart
+png frames 1252 (first index 0)
+decoded (width,height,frames) 3840,2160,1252
+wav duration 20.866667
+mp4 /Users/tharunmaheswararao/Documents/csye7270/walker-tinknockout-tharun-m/youtube/claude-liam-walker-tinknockout-tharun-m-a10-walkthrough/capture/restart-4k60.mp4
+sha256 e92c2422ed4bc91c5ca6068c32a31b961d57bd1388e55d628e0cd45f43353a20
+bytes 13941554
+exit 0
+png frames: 308
+Movie Maker mode enabled, recording movie in 3840×2160 @ 60 FPS...
+FILM case title_only args { "film_case": "title_only", "film_log": "/Users/tharunmaheswararao/Documents/csye7270/walker-tinknockout-tharun-m/youtube/claude-liam-walker-tinknockout-tharun-m-a10-walkthrough/evidence/runs/capture/save_corrupt", "save-path": "/Users/tharunmaheswararao/Documents/csye7270/scratch-home-film1/savecases/corrupt/tin_knockout_save.json" }
+FILM user_data_dir /Users/tharunmaheswararao/Documents/csye7270/scratch-home-film1/Library/Application Support/Godot/app_userdata/walker-tinknockout
+FILM save path /Users/tharunmaheswararao/Documents/csye7270/scratch-home-film1/savecases/corrupt/tin_knockout_save.json exists true best <null> warning 'save file /Users/tharunmaheswararao/Documents/csye7270/scratch-home-film1/savecases/corrupt/tin_knockout_save.json is damaged (not valid JSON (line 0: Expected '}')); playing with no best until a new one is set'
+FILM title text: No best yet
+FILM title_only: PASS  at tick 305 frame 304
+Done recording movie at path: /private/tmp/claude-501/s/459297457493/scratchpad/frames/save_corrupt/frame.png
+308 frames at 60 FPS (movie length: 00:00:05:08), recorded in 00:03:55 (2% of real-time speed).
+take save_corrupt
+png frames 308 (first index 0)
+decoded (width,height,frames) 3840,2160,308
+wav duration 5.133333
+mp4 /Users/tharunmaheswararao/Documents/csye7270/walker-tinknockout-tharun-m/youtube/claude-liam-walker-tinknockout-tharun-m-a10-walkthrough/capture/save_corrupt-4k60.mp4
+sha256 f5033744d6950e3fb83b401cff1fccc51ae79b7f2bb823da3c57854efac187bb
+bytes 2102608
+exit 0
+png frames: 2170
+Movie Maker mode enabled, recording movie in 3840×2160 @ 60 FPS...
+FILM case main args { "film_case": "main", "film_log": "/Users/tharunmaheswararao/Documents/csye7270/walker-tinknockout-tharun-m/youtube/claude-liam-walker-tinknockout-tharun-m-a10-walkthrough/evidence/runs/capture/main2", "film_open_pops": "1", "film_push_to": "0", "film_reach": "64", "film_f3_on": "300", "film_f3_off": "760", "film_pause_at": "450", "film_f2_off": "440" }
+FILM user_data_dir /Users/tharunmaheswararao/Documents/csye7270/scratch-home-film1/Library/Application Support/Godot/app_userdata/walker-tinknockout
+FILM save path user://tin_knockout_save.json exists false best <null> warning ''
+FILM title text: No best yet
+FILM main: PASS  at tick 2167 frame 2166
+Done recording movie at path: /private/tmp/claude-501/s/459297457493/scratchpad/frames/main2/frame.png
+2170 frames at 60 FPS (movie length: 00:00:36:10), recorded in 00:28:27 (2% of real-time speed).
+take main2
+png frames 2170 (first index 0)
+decoded (width,height,frames) 3840,2160,2170
+wav duration 36.166667
+mp4 /Users/tharunmaheswararao/Documents/csye7270/walker-tinknockout-tharun-m/youtube/claude-liam-walker-tinknockout-tharun-m-a10-walkthrough/capture/main2-4k60.mp4
+sha256 ed6e7d9c3c465f00efac0061ae2e17983815b87ac7704b414abc118445d85aee
+bytes 29373602
+exit 0
+png frames: 308
+Movie Maker mode enabled, recording movie in 3840×2160 @ 60 FPS...
+FILM case relaunch args { "film_case": "relaunch", "film_log": "/Users/tharunmaheswararao/Documents/csye7270/walker-tinknockout-tharun-m/youtube/claude-liam-walker-tinknockout-tharun-m-a10-walkthrough/evidence/runs/capture/relaunch2" }
+FILM user_data_dir /Users/tharunmaheswararao/Documents/csye7270/scratch-home-film1/Library/Application Support/Godot/app_userdata/walker-tinknockout
+FILM save path user://tin_knockout_save.json exists true best 14.8333333333333 warning ''
+FILM title text: Fastest win: 14.83 s
+FILM relaunch: PASS  at tick 305 frame 304
+Done recording movie at path: /private/tmp/claude-501/s/459297457493/scratchpad/frames/relaunch2/frame.png
+308 frames at 60 FPS (movie length: 00:00:05:08), recorded in 00:03:52 (2% of real-time speed).
+take relaunch2
+png frames 308 (first index 0)
+decoded (width,height,frames) 3840,2160,308
+wav duration 5.133333
+mp4 /Users/tharunmaheswararao/Documents/csye7270/walker-tinknockout-tharun-m/youtube/claude-liam-walker-tinknockout-tharun-m-a10-walkthrough/capture/relaunch2-4k60.mp4
+sha256 fa75a80797fb7728bb09d8c1718bba6145bfef9b1fc973e6fbe25b5baa353175
+bytes 1974340
+main2's save is byte-identical to main's
+FINAL DONE

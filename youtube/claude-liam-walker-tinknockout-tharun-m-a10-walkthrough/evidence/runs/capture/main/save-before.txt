@@ -1,0 +1,6 @@
+before main: 2026-12-17T22:13:35-05:00
+total 0
+drwxr-xr-x@ 4 tharunmaheswararao  staff  128 Dec 17 22:06 .
+drwxr-xr-x@ 3 tharunmaheswararao  staff   96 Dec 17 22:05 ..
+drwxr-xr-x@ 7 tharunmaheswararao  staff  224 Dec 17 22:12 logs
+drwxr-xr-x@ 2 tharunmaheswararao  staff   64 Dec 17 22:05 objectdb_snapshots

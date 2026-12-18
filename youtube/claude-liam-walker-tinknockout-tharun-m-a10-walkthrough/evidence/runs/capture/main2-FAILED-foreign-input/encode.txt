@@ -1,0 +1,7 @@
+take main2
+png frames 5 (first index 0)
+decoded (width,height,frames) 3840,2160,5
+wav duration 0.083333
+mp4 /Users/tharunmaheswararao/Documents/csye7270/walker-tinknockout-tharun-m/youtube/claude-liam-walker-tinknockout-tharun-m-a10-walkthrough/capture/main2-4k60.mp4
+sha256 a5861c9a28bc8bf926c60995e3fcdeac488dc9661480ddd9a66ddb9689c60bb5
+bytes 361824

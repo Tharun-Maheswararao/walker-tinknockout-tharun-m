@@ -1,0 +1,45 @@
+{
+  "status": "PASS",
+  "game": "walker-tinknockout-tharun-m (Tin Knockout)",
+  "implemented_features": 37,
+  "planned_features": 6,
+  "evidence_intervals": 40,
+  "captures": {
+    "main2": {
+      "width": 3840,
+      "height": 2160,
+      "duration_s": 36.166667
+    },
+    "relaunch2": {
+      "width": 3840,
+      "height": 2160,
+      "duration_s": 5.133333
+    },
+    "restart": {
+      "width": 3840,
+      "height": 2160,
+      "duration_s": 20.866667
+    },
+    "extras": {
+      "width": 3840,
+      "height": 2160,
+      "duration_s": 29.4
+    },
+    "save_corrupt": {
+      "width": 3840,
+      "height": 2160,
+      "duration_s": 5.133333
+    },
+    "save_newer": {
+      "width": 3840,
+      "height": 2160,
+      "duration_s": 5.133333
+    },
+    "export": {
+      "width": 3840,
+      "height": 2160,
+      "duration_s": 4.0
+    }
+  },
+  "scope": "Structural/media evidence only; visual truth, inventory completeness, native render provenance and final-film QC still require review."
+}

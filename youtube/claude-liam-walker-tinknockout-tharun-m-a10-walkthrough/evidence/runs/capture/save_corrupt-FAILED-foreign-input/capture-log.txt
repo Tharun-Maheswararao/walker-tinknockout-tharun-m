@@ -1,0 +1,31 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+Vulkan 1.2.334 - Forward+ - Using Device #0: Apple - Apple M4
+
+Movie Maker mode enabled, recording movie in 3840×2160 @ 60 FPS...
+WARNING: SaveStore: save file /Users/tharunmaheswararao/Documents/csye7270/scratch-home-film1/savecases/corrupt/tin_knockout_save.json is damaged (not valid JSON (line 0: Expected '}')); playing with no best until a new one is set
+     at: push_warning (core/variant/variant_utility.cpp:1033)
+     GDScript backtrace (most recent call first):
+         [0] _fail (res://game/save_store.gd:147)
+         [1] _corrupt (res://game/save_store.gd:142)
+         [2] load_save (res://game/save_store.gd:57)
+         [3] _ready (res://game/main.gd:106)
+EVENT tick 0 frame 0 fight_f -1: WINDOW focus in
+FILM case title_only args { "film_case": "title_only", "film_log": "/Users/tharunmaheswararao/Documents/csye7270/walker-tinknockout-tharun-m/youtube/claude-liam-walker-tinknockout-tharun-m-a10-walkthrough/evidence/runs/capture/save_corrupt", "save-path": "/Users/tharunmaheswararao/Documents/csye7270/scratch-home-film1/savecases/corrupt/tin_knockout_save.json" }
+FILM user_data_dir /Users/tharunmaheswararao/Documents/csye7270/scratch-home-film1/Library/Application Support/Godot/app_userdata/walker-tinknockout
+FILM save path /Users/tharunmaheswararao/Documents/csye7270/scratch-home-film1/savecases/corrupt/tin_knockout_save.json exists true best <null> warning 'save file /Users/tharunmaheswararao/Documents/csye7270/scratch-home-film1/savecases/corrupt/tin_knockout_save.json is damaged (not valid JSON (line 0: Expected '}')); playing with no best until a new one is set'
+FILM title text: No best yet
+EVENT tick 12 frame 12 fight_f -1: WINDOW focus out (OS window focus left the game)
+EVENT tick 127 frame 127 fight_f -1: FOREIGN INPUT, not sent by the driver: InputEventKey CapsLock
+EVENT tick 127 frame 127 fight_f -1: guard: foreign mouse motion events 0; driver key events not seen by _input 0
+FILM title_only: FAIL foreign input: InputEventKey CapsLock at tick 127 frame 127
+WARNING: 4 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 2 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)
+--------------------------------------------------------------------------------
+Done recording movie at path: /private/tmp/claude-501/s/459297457493/scratchpad/frames/save_corrupt/frame.png
+12 frames at 60 FPS (movie length: 00:00:00:12), recorded in 00:01:53 (0% of real-time speed).
+CPU render time: 0.01 seconds (average: 0.79 ms/frame)
+GPU render time: 0.29 seconds (average: 24.11 ms/frame)
+Encoding time: 106.09 seconds (average: 8840.48 ms/frame)
+--------------------------------------------------------------------------------

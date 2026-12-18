@@ -1,0 +1,7 @@
+EVENT tick 4 frame 4 fight_f -1: WINDOW focus in
+EVENT tick 95 frame 94 fight_f -1: round 1 INTRO
+EVENT tick 110 frame 110 fight_f -1: WINDOW focus out (OS window focus left the game)
+EVENT tick 110 frame 110 fight_f -1: FOREIGN mouse motion (first; counted, not fatal): Mouse motion at position ((922.1164, 255.6614)) with velocity ((0.0, 0.0))
+EVENT tick 117 frame 116 fight_f -1: F2: Rivet AI overlay on
+EVENT tick 177 frame 177 fight_f 6: FOREIGN INPUT, not sent by the driver: InputEventKey CapsLock
+EVENT tick 177 frame 177 fight_f 6: guard: foreign mouse motion events 2; driver key events not seen by _input 0

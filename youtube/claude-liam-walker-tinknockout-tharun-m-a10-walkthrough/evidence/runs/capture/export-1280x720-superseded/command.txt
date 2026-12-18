@@ -1,0 +1,5 @@
+zip: f60de182f51fd13a9f852b282596525abe459f19d5623afa2b8b56b29bcf9ed0  /Users/tharunmaheswararao/Documents/csye7270/walker-tinknockout-tharun-m/build/macos/TinKnockout.zip
+binary: 23e5dc1b88a4f225a3e1e6b868d80b61a9a4238d8cfd1bd10b23b3e7bc74ee6d  /private/tmp/claude-501/s/459297457493/scratchpad/export-f60de182/walker-tinknockout.app/Contents/MacOS/walker-tinknockout
+pck: bce703397c04deee81ce8cba70606587669d54dcc3b7be45dfd216185b7601f0  /private/tmp/claude-501/s/459297457493/scratchpad/export-f60de182/walker-tinknockout.app/Contents/Resources/walker-tinknockout.pck
+command (no input is sent; no driver; the app runs as exported):
+env HOME=/Users/tharunmaheswararao/Documents/csye7270/scratch-home-film1 /private/tmp/claude-501/s/459297457493/scratchpad/export-f60de182/walker-tinknockout.app/Contents/MacOS/walker-tinknockout --resolution 3840x2160 --disable-vsync --always-on-top --write-movie /private/tmp/claude-501/s/459297457493/scratchpad/frames/export/frame.png --fixed-fps 60 --quit-after 240 

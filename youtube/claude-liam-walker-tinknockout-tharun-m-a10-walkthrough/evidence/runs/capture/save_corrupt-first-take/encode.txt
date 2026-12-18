@@ -1,0 +1,7 @@
+take save_corrupt
+png frames 308 (first index 0)
+decoded (width,height,frames) 3840,2160,308
+wav duration 5.133333
+mp4 /Users/tharunmaheswararao/Documents/csye7270/walker-tinknockout-tharun-m/youtube/claude-liam-walker-tinknockout-tharun-m-a10-walkthrough/capture/save_corrupt-4k60.mp4
+sha256 f5033744d6950e3fb83b401cff1fccc51ae79b7f2bb823da3c57854efac187bb
+bytes 2102608

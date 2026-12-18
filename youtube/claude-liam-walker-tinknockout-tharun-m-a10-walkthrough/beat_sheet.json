@@ -1,0 +1,1406 @@
+{
+  "metadata": {
+    "title": "Tin Knockout, Final Walkthrough",
+    "slug": "claude-liam-walker-tinknockout-tharun-m-a10-walkthrough",
+    "topic": "WALKER · FINAL PROJECT · ASSIGNMENT 10",
+    "kind": "godot-walkthrough",
+    "playlist": "Walker",
+    "brand": "claude-liam",
+    "audience": "CSYE 7270 reviewers and Walker users",
+    "register": "Teardown",
+    "engine": "kokoro",
+    "voice": "am_onyx",
+    "voice_kokoro": "am_onyx",
+    "palette": "claude",
+    "style_preset": "claude",
+    "aspect_ratio": "16:9",
+    "captions": false,
+    "channel_title": "@NikBearBrown",
+    "channel": "@NikBearBrown",
+    "presenter": "Liam (in for Bear)",
+    "persona": "Liam (in for Bear)",
+    "episode_id": "walker-tinknockout-tharun-m-a10-walkthrough",
+    "mode": "walker",
+    "game": {
+      "name": "walker-tinknockout-tharun-m",
+      "revision": "2c48f55",
+      "godot_path": "godot",
+      "engine_version": "4.7.2.stable.official.ed1daf0bf",
+      "renderer": "Forward+ (Vulkan/MoltenVK)",
+      "build_id": "873ac08cf3bc4daf1ac8c4b1dfed7caf59c7643e2e6c789d17c3207dcdd2e4a8"
+    },
+    "student": "Tharun Maheswararao",
+    "course": "CSYE 7270 Fall 2026 · Assignment 10",
+    "narration_author": "Claude (AI-written v2, 2026-12-18); approved as drafted by Tharun 2026-12-18 (\"Approve as drafted\", in the Film 1 Claude Code session); all four ⟨TH⟩ defaults stand; the rendered film is not yet watched by Tharun",
+    "note": "Walker-mode godot-waikthrough film of the finished game. Game shown: source 2c48f55. Movie Maker captures with scripted input (Input.parse_input_event only, an autoload driver added to a git-archive copy) and one capture of the exported app with no input. B00 is an illustrative reconstruction.",
+    "build": {
+      "at": "2026-12-18T16:48:51",
+      "cut": "master",
+      "filled": 18,
+      "of": 18,
+      "slates": [],
+      "skin_warnings": []
+    },
+    "fps": 30
+  },
+  "beats": [
+    {
+      "beat_id": "B00",
+      "act": "ASK",
+      "role_note": "COLD OPEN / walker B00 — ClaudeComposerAsk. Illustrative reconstruction, not a transcript.",
+      "narration_text": "Hola, this is Liam, in for Bear. Today, the final project of Tin Knockout, Tharun Maheswararao's game about tin wind-up toys boxing in an empty goldfish bowl. Assignment ten asks for the finished game, played from launch to quit. The prompt on screen is an illustrative reconstruction, not a saved transcript.",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "remotion",
+        "motion": "type-on",
+        "show": [
+          {
+            "at": "0.10",
+            "event": "composer types the reconstructed Walker ask; output lines land"
+          }
+        ],
+        "remotion": {
+          "pattern": "ClaudeComposerAsk",
+          "props": {
+            "greeting": "Hola, Liam",
+            "topic": "WALKER · FINAL PROJECT · ASSIGNMENT 10",
+            "segment": "walker-tinknockout-tharun-m",
+            "command": "Please use Walker to convert my game design document about tin wind-up toys boxing in an empty goldfish bowl into a finished, playable Godot game: a title and pause menu, a saved best time, a 3D prop room, a frame-data overlay, and a macOS build.",
+            "runningText": "reading the brief…",
+            "output": [
+              "■ walker-tinknockout-tharun-m  ·  Godot 4.7.2  ·  Forward+  ·  2c48f55",
+              "  title + pause menus  ·  best time saved  ·  prop room  ·  F3  ·  macOS export",
+              "  RECONSTRUCTED PROMPT — illustrative, not a transcript"
+            ],
+            "durationSeconds": 17.536
+          },
+          "rendered": {
+            "out": "media/B00.mp4",
+            "at": "2026-12-18T21:03:15.523406+00:00"
+          }
+        }
+      },
+      "estimated_duration_s": 19.1,
+      "engine": "kokoro",
+      "voice": "am_onyx",
+      "actual_duration_s": 17.536,
+      "audio_file": "mp3/beat-B00.mp3",
+      "voice_duration_s": 17.536,
+      "render_duration_s": 17.566666666666666,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B00.mp4",
+        "filled_by": "remotion:ClaudeComposerAsk",
+        "at": "2026-12-18T16:48:51"
+      }
+    },
+    {
+      "beat_id": "B01",
+      "act": "BLUF",
+      "role_note": "walker B01 — what was built; the correction is the export claim: this Mac only.",
+      "narration_text": "Here's what got built. One round: you play Bolt, against Rivet, a toy run by a utility AI. A title menu and a pause menu, keyboard only. Your fastest win, saved to disk. A prop room, where a winding key drops onto a toy box. A frame-data overlay on F3. And a Mac build. Careful with that last one. It's export-ready on this Mac only, and Tharun's own play of the exported build is still to come.",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "remotion",
+        "motion": "hold",
+        "show": [
+          {
+            "at": "0.10",
+            "event": "writer types the overview; \"everyone\" is struck and corrected to \"this Mac only\""
+          }
+        ],
+        "remotion": {
+          "pattern": "BrutalistHesitantWriter",
+          "props": {
+            "text": "Tin Knockout, finished:\none round against Rivet,\na best time that survives a restart,\na Mac build for everyone.",
+            "triggerWords": "everyone",
+            "replacementWords": "this Mac only",
+            "charMs": 10,
+            "mistakeRate": 2,
+            "hesitateBetween": 4,
+            "seed": "claude-liam-walker-tinknockout-tharun-m-a10-walkthrough",
+            "face": "serif",
+            "fontSize": 120,
+            "lineSpacing": 2.2,
+            "align": "left",
+            "ink": "#2b2118",
+            "durationSeconds": 20.885
+          },
+          "rendered": {
+            "out": "media/B01.mp4",
+            "at": "2026-12-18T21:44:03.713820+00:00"
+          }
+        }
+      },
+      "estimated_duration_s": 27.3,
+      "engine": "kokoro",
+      "voice": "am_onyx",
+      "lead_silence_s": 0.8,
+      "actual_duration_s": 20.885,
+      "audio_file": "mp3/beat-B01.mp3",
+      "voice_duration_s": 20.885,
+      "render_duration_s": 20.9,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B01.mp4",
+        "filled_by": "remotion:BrutalistHesitantWriter",
+        "at": "2026-12-18T16:48:51"
+      }
+    },
+    {
+      "beat_id": "B02",
+      "act": "SHOW",
+      "role_note": "Launch: the title with no best (scratch save folder), focus on Start fight.",
+      "narration_text": "Everything from here on is a real run of the game, at source revision two c four eight f five five, recorded at 4K with Godot's Movie Maker. A script presses the keys, so this is scripted input, not a playtest. The save folder is a scratch folder, empty at launch, so the title says: no best yet. Focus starts on Start fight, set in code, so the keyboard works from the first frame.",
+      "shot": {
+        "type": "STILL",
+        "source": "own",
+        "motion": "hold",
+        "treatment": "none",
+        "evidence_media": "media/B02.mp4",
+        "show": [
+          {
+            "at": "0.00",
+            "event": "REAL SPEED · launch: title, Start fight focused, \"No best yet\": main2 frames 0-150"
+          }
+        ],
+        "anchors": [],
+        "panel": {
+          "kind": "play",
+          "title": "Launch",
+          "take": "main2",
+          "segs": [
+            [
+              null,
+              "main2",
+              0,
+              150,
+              "REAL SPEED · launch: title, Start fight focused, \"No best yet\""
+            ]
+          ],
+          "caption": "MOVIE MAKER CAPTURE · SCRIPTED INPUT, not a playtest · game source 2c48f55 · 4K60 · scratch save folder"
+        },
+        "note": "Composite of real engine captures (Movie Maker, 4K60) and recorded files, built by _tools/make_media.py; labels name the provenance of every embedded image."
+      },
+      "estimated_duration_s": 27.4,
+      "engine": "kokoro",
+      "voice": "am_onyx",
+      "actual_duration_s": 19.925,
+      "audio_file": "mp3/beat-B02.mp3",
+      "voice_duration_s": 19.925,
+      "render_duration_s": 19.933333333333334,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B02.mp4",
+        "filled_by": "media",
+        "at": "2026-12-18T16:48:51"
+      }
+    },
+    {
+      "beat_id": "B03",
+      "act": "SHOW",
+      "role_note": "Prop room: A3 props, A5 painted tin, the A10 key drop; Esc back with focus kept.",
+      "narration_text": "Down, Enter: the prop room. These are the Blender props from assignment three: the sunken castle, the winding key, and the toy box, twice, in the two painted-tin materials from assignment five, fresh and worn. New in this build: a second key, as a rigid body. It drops from one point six metres onto the fresh box and comes to rest on the lid. Measured in this take, its lowest point sits one point four millimetres into the lid's top, inside the two-centimetre tolerance the test allows. Space drops it again: the same rest. The room renders at the game's own six-forty by three-sixty, which is why its edges step at 4K. Escape goes back, and focus lands on Prop room, where you left it.",
+      "shot": {
+        "type": "STILL",
+        "source": "own",
+        "motion": "hold",
+        "treatment": "none",
+        "evidence_media": "media/B03.mp4",
+        "show": [
+          {
+            "at": "0.00",
+            "event": "REAL SPEED · Down, Enter: the prop room: main2 frames 150-206"
+          },
+          {
+            "at": "drops",
+            "event": "REAL SPEED · the key falls and rests: bottom 0.7486 m, lid 0.75 m, asleep: main2 frames 206-366"
+          },
+          {
+            "at": "again",
+            "event": "REAL SPEED · Space: it drops again, the same rest: main2 frames 366-538"
+          },
+          {
+            "at": "escape",
+            "event": "REAL SPEED · Esc: the title, Prop room focused: main2 frames 538-602"
+          }
+        ],
+        "anchors": [
+          [
+            "drops",
+            "It drops from one point six metres"
+          ],
+          [
+            "again",
+            "Space drops it again"
+          ],
+          [
+            "escape",
+            "Escape goes back"
+          ]
+        ],
+        "panel": {
+          "kind": "play",
+          "title": "The Prop Room",
+          "take": "main2",
+          "segs": [
+            [
+              null,
+              "main2",
+              150,
+              206,
+              "REAL SPEED · Down, Enter: the prop room"
+            ],
+            [
+              "drops",
+              "main2",
+              206,
+              366,
+              "REAL SPEED · the key falls and rests: bottom 0.7486 m, lid 0.75 m, asleep"
+            ],
+            [
+              "again",
+              "main2",
+              366,
+              538,
+              "REAL SPEED · Space: it drops again, the same rest"
+            ],
+            [
+              "escape",
+              "main2",
+              538,
+              602,
+              "REAL SPEED · Esc: the title, Prop room focused"
+            ]
+          ],
+          "caption": "MOVIE MAKER CAPTURE · SCRIPTED INPUT, not a playtest · game source 2c48f55 · 4K60 · scratch save folder"
+        },
+        "note": "Composite of real engine captures (Movie Maker, 4K60) and recorded files, built by _tools/make_media.py; labels name the provenance of every embedded image.",
+        "cue_times": {
+          "drops": 13.17,
+          "again": 25.17,
+          "escape": 32.5
+        }
+      },
+      "estimated_duration_s": 43.5,
+      "engine": "kokoro",
+      "voice": "am_onyx",
+      "actual_duration_s": 36.602,
+      "audio_file": "mp3/beat-B03.mp3",
+      "voice_duration_s": 36.602,
+      "render_duration_s": 36.63333333333333,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B03.mp4",
+        "filled_by": "media",
+        "at": "2026-12-18T16:48:51"
+      }
+    },
+    {
+      "beat_id": "B04",
+      "act": "SHOW",
+      "role_note": "Start, F2 during the intro, the opening cork (A2 art and sound).",
+      "narration_text": "Up, Enter: Start fight. During the round intro, F2 turns on Rivet's overlay from assignment nine: seven actions, each scored between zero and one, the choice in gold. Bolt opens with the cork pop-gun. Thirty wind, ten damage, and it lands. Everything you see is the game's generated art from assignment two, and everything you hear, quietly, is its generated sound.",
+      "shot": {
+        "type": "STILL",
+        "source": "own",
+        "motion": "hold",
+        "treatment": "none",
+        "evidence_media": "media/B04.mp4",
+        "show": [
+          {
+            "at": "0.00",
+            "event": "REAL SPEED · Up, Enter: ROUND 1; F2 on during the intro: main2 frames 602-734"
+          },
+          {
+            "at": "cork",
+            "event": "REAL SPEED · Bolt's cork lands on tick 26: Rivet 100 to 90: main2 frames 734-780"
+          }
+        ],
+        "anchors": [
+          [
+            "cork",
+            "Bolt opens with the cork pop-gun"
+          ]
+        ],
+        "panel": {
+          "kind": "play",
+          "title": "Start Fight",
+          "take": "main2",
+          "segs": [
+            [
+              null,
+              "main2",
+              602,
+              734,
+              "REAL SPEED · Up, Enter: ROUND 1; F2 on during the intro"
+            ],
+            [
+              "cork",
+              "main2",
+              734,
+              780,
+              "REAL SPEED · Bolt's cork lands on tick 26: Rivet 100 to 90"
+            ]
+          ],
+          "caption": "MOVIE MAKER CAPTURE · SCRIPTED INPUT, not a playtest · game source 2c48f55 · 4K60 · scratch save folder"
+        },
+        "note": "Composite of real engine captures (Movie Maker, 4K60) and recorded files, built by _tools/make_media.py; labels name the provenance of every embedded image.",
+        "cue_times": {
+          "cork": 8.35
+        }
+      },
+      "estimated_duration_s": 23.3,
+      "engine": "kokoro",
+      "voice": "am_onyx",
+      "actual_duration_s": 18.837,
+      "audio_file": "mp3/beat-B04.mp3",
+      "voice_duration_s": 18.837,
+      "render_duration_s": 18.866666666666667,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B04.mp4",
+        "filled_by": "media",
+        "at": "2026-12-18T16:48:51"
+      }
+    },
+    {
+      "beat_id": "B05",
+      "act": "SHOW",
+      "role_note": "The core loop: spend wind; block, then punish recovery; A7 jab clip; A6 bursts.",
+      "narration_text": "Here's the core loop. Every move unwinds your spring. A jab costs twelve, the cutlass twenty-two, the pop-gun thirty, and even walking drains it. Rivet walks in and swings. Bolt holds block, then jabs while Rivet is still recovering, and it lands. That jab is the assignment seven clip: the body leans into the punch on a keyed track. Every hit throws an assignment six impact burst. Rivet keeps swinging, and keeps paying for it. Watch his spring dial.",
+      "shot": {
+        "type": "STILL",
+        "source": "own",
+        "motion": "hold",
+        "treatment": "none",
+        "evidence_media": "media/B05.mp4",
+        "show": [
+          {
+            "at": "0.00",
+            "event": "REAL SPEED · Rivet walks in and swings; Bolt blocks (tick 81): main2 frames 780-816"
+          },
+          {
+            "at": "clip",
+            "event": "REAL SPEED · Bolt's jab lands in Rivet's recovery (tick 99): main2 frames 816-844"
+          },
+          {
+            "at": "dial",
+            "event": "REAL SPEED · the same exchange four more times; Rivet 83 to 55: main2 frames 844-1009"
+          }
+        ],
+        "anchors": [
+          [
+            "clip",
+            "That jab is the assignment seven clip"
+          ],
+          [
+            "dial",
+            "Rivet keeps swinging"
+          ]
+        ],
+        "panel": {
+          "kind": "play",
+          "title": "The Core Loop",
+          "take": "main2",
+          "segs": [
+            [
+              null,
+              "main2",
+              780,
+              816,
+              "REAL SPEED · Rivet walks in and swings; Bolt blocks (tick 81)"
+            ],
+            [
+              "clip",
+              "main2",
+              816,
+              844,
+              "REAL SPEED · Bolt's jab lands in Rivet's recovery (tick 99)"
+            ],
+            [
+              "dial",
+              "main2",
+              844,
+              1009,
+              "REAL SPEED · the same exchange four more times; Rivet 83 to 55"
+            ]
+          ],
+          "caption": "MOVIE MAKER CAPTURE · SCRIPTED INPUT, not a playtest · game source 2c48f55 · 4K60 · scratch save folder"
+        },
+        "note": "Composite of real engine captures (Movie Maker, 4K60) and recorded files, built by _tools/make_media.py; labels name the provenance of every embedded image.",
+        "cue_times": {
+          "clip": 11.74,
+          "dial": 18.91
+        }
+      },
+      "estimated_duration_s": 28.9,
+      "engine": "kokoro",
+      "voice": "am_onyx",
+      "actual_duration_s": 22.656,
+      "audio_file": "mp3/beat-B05.mp3",
+      "voice_duration_s": 22.656,
+      "render_duration_s": 22.666666666666668,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B05.mp4",
+        "filled_by": "media",
+        "at": "2026-12-18T16:48:51"
+      }
+    },
+    {
+      "beat_id": "B06",
+      "act": "SHOW",
+      "role_note": "The failure: Bolt spends his last wind and stalls EMPTY in reach; R6 punishes it.",
+      "narration_text": "Now the failure. Rivet's spring drops under twenty-five, and his retreat rule switches on: the overlay says, retreating until wind ninety. Bolt has seven wind left, and spends it on one more jab anyway. It lands, but at zero wind a move ends in EMPTY: a stalled toy, defenceless, for one point six seconds. The F3 frame-data overlay, down in the corner, says it plainly: Bolt, empty. The A9 brain let that go. In this assignment's audit, a cornered Rivet with low wind rewound through the whole stall and never hit. So the new rule, R6: Bolt empty, in reach, and wind for one jab, and the jab scores point nine seven, over retreat. Rivet hits, for half again the damage, and knocks Bolt down.",
+      "shot": {
+        "type": "STILL",
+        "source": "own",
+        "motion": "hold",
+        "treatment": "none",
+        "evidence_media": "media/B06.mp4",
+        "show": [
+          {
+            "at": "0.00",
+            "event": "REAL SPEED · F3 on (tick 300); Rivet below 25 wind: retreating: main2 frames 1009-1051"
+          },
+          {
+            "at": "seven",
+            "event": "REAL SPEED · Bolt's last jab with 7 wind lands; he stalls EMPTY: main2 frames 1051-1083"
+          },
+          {
+            "at": "rule",
+            "event": "HELD FRAME · tick 370: Bolt EMPTY in reach; jab 0.97 over retreat: main2 frames 1084-1084"
+          },
+          {
+            "at": "hits",
+            "event": "REAL SPEED · the hit on tick 374: Bolt 90.4 to 79.9, knocked down: main2 frames 1084-1139"
+          }
+        ],
+        "anchors": [
+          [
+            "seven",
+            "Bolt has seven wind left"
+          ],
+          [
+            "rule",
+            "So the new rule, R6"
+          ],
+          [
+            "hits",
+            "Rivet hits, for half again"
+          ]
+        ],
+        "panel": {
+          "kind": "play",
+          "title": "Failure: EMPTY, and R6",
+          "take": "main2",
+          "segs": [
+            [
+              null,
+              "main2",
+              1009,
+              1051,
+              "REAL SPEED · F3 on (tick 300); Rivet below 25 wind: retreating"
+            ],
+            [
+              "seven",
+              "main2",
+              1051,
+              1083,
+              "REAL SPEED · Bolt's last jab with 7 wind lands; he stalls EMPTY"
+            ],
+            [
+              "rule",
+              "main2",
+              1084,
+              1084,
+              "HELD FRAME · tick 370: Bolt EMPTY in reach; jab 0.97 over retreat"
+            ],
+            [
+              "hits",
+              "main2",
+              1084,
+              1139,
+              "REAL SPEED · the hit on tick 374: Bolt 90.4 to 79.9, knocked down"
+            ]
+          ],
+          "caption": "MOVIE MAKER CAPTURE · SCRIPTED INPUT, not a playtest · game source 2c48f55 · 4K60 · scratch save folder"
+        },
+        "note": "Composite of real engine captures (Movie Maker, 4K60) and recorded files, built by _tools/make_media.py; labels name the provenance of every embedded image.",
+        "cue_times": {
+          "seven": 6.11,
+          "rule": 27.46,
+          "hits": 34.48
+        }
+      },
+      "estimated_duration_s": 43.5,
+      "engine": "kokoro",
+      "voice": "am_onyx",
+      "actual_duration_s": 38.138,
+      "audio_file": "mp3/beat-B06.mp3",
+      "voice_duration_s": 38.138,
+      "render_duration_s": 38.166666666666664,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B06.mp4",
+        "filled_by": "media",
+        "at": "2026-12-18T16:48:51"
+      }
+    },
+    {
+      "beat_id": "B07",
+      "act": "SHOW",
+      "role_note": "Pause menu by keyboard; F2 off first because its panel covers the banners.",
+      "narration_text": "One honest note first: Rivet's overlay sits right over the centre banners, so the script switches it off for the rest of this round. Escape: the pause menu. Resume, Restart round, Quit to title, with Resume focused. The game's own pause flag does the freezing; the menu only drives it. Enter, and the fight picks up on the next tick, as if nothing happened.",
+      "shot": {
+        "type": "STILL",
+        "source": "own",
+        "motion": "hold",
+        "treatment": "none",
+        "evidence_media": "media/B07.mp4",
+        "show": [
+          {
+            "at": "0.00",
+            "event": "REAL SPEED · F2 off on tick 440: its panel covers the centre banners: main2 frames 1134-1162"
+          },
+          {
+            "at": "escape",
+            "event": "REAL SPEED · Esc: PAUSED; Resume focused: main2 frames 1162-1278"
+          },
+          {
+            "at": "enter",
+            "event": "REAL SPEED · Enter: the fight picks up on the next tick: main2 frames 1278-1300"
+          }
+        ],
+        "anchors": [
+          [
+            "escape",
+            "Escape: the pause menu"
+          ],
+          [
+            "enter",
+            "Enter, and the fight picks up"
+          ]
+        ],
+        "panel": {
+          "kind": "play",
+          "title": "Pause Menu",
+          "take": "main2",
+          "segs": [
+            [
+              null,
+              "main2",
+              1134,
+              1162,
+              "REAL SPEED · F2 off on tick 440: its panel covers the centre banners"
+            ],
+            [
+              "escape",
+              "main2",
+              1162,
+              1278,
+              "REAL SPEED · Esc: PAUSED; Resume focused"
+            ],
+            [
+              "enter",
+              "main2",
+              1278,
+              1300,
+              "REAL SPEED · Enter: the fight picks up on the next tick"
+            ]
+          ],
+          "caption": "MOVIE MAKER CAPTURE · SCRIPTED INPUT, not a playtest · game source 2c48f55 · 4K60 · scratch save folder"
+        },
+        "note": "Composite of real engine captures (Movie Maker, 4K60) and recorded files, built by _tools/make_media.py; labels name the provenance of every embedded image.",
+        "cue_times": {
+          "escape": 6.51,
+          "enter": 13.88
+        }
+      },
+      "estimated_duration_s": 24.2,
+      "engine": "kokoro",
+      "voice": "am_onyx",
+      "actual_duration_s": 18.155,
+      "audio_file": "mp3/beat-B07.mp3",
+      "voice_duration_s": 18.155,
+      "render_duration_s": 18.166666666666668,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B07.mp4",
+        "filled_by": "media",
+        "at": "2026-12-18T16:48:51"
+      }
+    },
+    {
+      "beat_id": "B08",
+      "act": "SHOW",
+      "role_note": "Recovery is the core loop: rewind (A5 tint, A7 key clip, A6 steam), the cork on a rewinding Rivet, then block and jab to the end.",
+      "narration_text": "Recovery is the core loop again. At zero wind Bolt can't even walk; the only move is to rewind. Holding rewind turns the key, ten wind a click, and while he winds, the assignment five shader tints him, and leaves him open. Under twenty-five wind both toys vent steam from their keys, the other assignment six effect. Rivet backs off to rewind as well. So Bolt spends thirty on a cork, and it catches Rivet mid-rewind, for half again. Both wind back up. Rivet walks back in, and Bolt's block, then jab, decides it.",
+      "shot": {
+        "type": "STILL",
+        "source": "own",
+        "motion": "hold",
+        "treatment": "none",
+        "evidence_media": "media/B08.mp4",
+        "show": [
+          {
+            "at": "0.00",
+            "event": "REAL SPEED · Bolt rewinds at 0 wind: tint, key, steam; Rivet backs off: main2 frames 1300-1325"
+          },
+          {
+            "at": "cork",
+            "event": "REAL SPEED · the cork catches Rivet mid-rewind: 48 to 33: main2 frames 1325-1395"
+          },
+          {
+            "at": "back",
+            "event": "REAL SPEED · Rivet ends his rewind, walks back in; block, jab, block, jab: main2 frames 1439-1658"
+          }
+        ],
+        "anchors": [
+          [
+            "cork",
+            "So Bolt spends thirty on a cork"
+          ],
+          [
+            "back",
+            "Rivet walks back in"
+          ]
+        ],
+        "panel": {
+          "kind": "play",
+          "title": "Recovery",
+          "take": "main2",
+          "segs": [
+            [
+              null,
+              "main2",
+              1300,
+              1325,
+              "REAL SPEED · Bolt rewinds at 0 wind: tint, key, steam; Rivet backs off"
+            ],
+            [
+              "cork",
+              "main2",
+              1325,
+              1395,
+              "REAL SPEED · the cork catches Rivet mid-rewind: 48 to 33"
+            ],
+            [
+              "back",
+              "main2",
+              1439,
+              1658,
+              "REAL SPEED · Rivet ends his rewind, walks back in; block, jab, block, jab"
+            ]
+          ],
+          "caption": "MOVIE MAKER CAPTURE · SCRIPTED INPUT, not a playtest · game source 2c48f55 · 4K60 · scratch save folder"
+        },
+        "note": "Composite of real engine captures (Movie Maker, 4K60) and recorded files, built by _tools/make_media.py; labels name the provenance of every embedded image.",
+        "cue_times": {
+          "cork": 19.71,
+          "back": 25.65
+        }
+      },
+      "estimated_duration_s": 33.7,
+      "engine": "kokoro",
+      "voice": "am_onyx",
+      "actual_duration_s": 29.391,
+      "audio_file": "mp3/beat-B08.mp3",
+      "voice_duration_s": 29.391,
+      "render_duration_s": 29.4,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B08.mp4",
+        "filled_by": "media",
+        "at": "2026-12-18T16:48:51"
+      }
+    },
+    {
+      "beat_id": "B09",
+      "act": "SHOW",
+      "role_note": "The K.O., the new best written at the K.O. tick, the title best, a real quit.",
+      "narration_text": "Knockout. Fourteen point eight three seconds of fight time, and the pause doesn't count: the clock only runs on unpaused fight ticks. It's a new best, written at the knockout tick: a temporary file first, then renamed over the old one. Escape: the title now reads fastest win, fourteen point eight three. Down, down, Quit, Enter. That's a real quit; the game process ends there.",
+      "shot": {
+        "type": "STILL",
+        "source": "own",
+        "motion": "hold",
+        "treatment": "none",
+        "evidence_media": "media/B09.mp4",
+        "show": [
+          {
+            "at": "0.00",
+            "event": "REAL SPEED · K.O. on tick 889: BOLT WINS, NEW BEST! 14.83 s: main2 frames 1658-1808"
+          },
+          {
+            "at": "escape",
+            "event": "REAL SPEED · Esc: the title reads \"Fastest win: 14.83 s\": main2 frames 1892-1962"
+          },
+          {
+            "at": "quit",
+            "event": "REAL SPEED · Down, Down, Quit, Enter: the process ends (last frame): main2 frames 2106-2169"
+          }
+        ],
+        "anchors": [
+          [
+            "escape",
+            "Escape: the title now reads"
+          ],
+          [
+            "quit",
+            "Down, down, Quit, Enter"
+          ]
+        ],
+        "panel": {
+          "kind": "play",
+          "title": "K.O. and the Best Time",
+          "take": "main2",
+          "segs": [
+            [
+              null,
+              "main2",
+              1658,
+              1808,
+              "REAL SPEED · K.O. on tick 889: BOLT WINS, NEW BEST! 14.83 s"
+            ],
+            [
+              "escape",
+              "main2",
+              1892,
+              1962,
+              "REAL SPEED · Esc: the title reads \"Fastest win: 14.83 s\""
+            ],
+            [
+              "quit",
+              "main2",
+              2106,
+              2169,
+              "REAL SPEED · Down, Down, Quit, Enter: the process ends (last frame)"
+            ]
+          ],
+          "caption": "MOVIE MAKER CAPTURE · SCRIPTED INPUT, not a playtest · game source 2c48f55 · 4K60 · scratch save folder"
+        },
+        "note": "Composite of real engine captures (Movie Maker, 4K60) and recorded files, built by _tools/make_media.py; labels name the provenance of every embedded image.",
+        "cue_times": {
+          "escape": 11.64,
+          "quit": 14.84
+        }
+      },
+      "estimated_duration_s": 24.5,
+      "engine": "kokoro",
+      "voice": "am_onyx",
+      "actual_duration_s": 18.923,
+      "audio_file": "mp3/beat-B09.mp3",
+      "voice_duration_s": 18.923,
+      "render_duration_s": 18.933333333333334,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B09.mp4",
+        "filled_by": "media",
+        "at": "2026-12-18T16:48:51"
+      }
+    },
+    {
+      "beat_id": "B10",
+      "act": "SHOW",
+      "role_note": "Relaunch with the same scratch folder: the best survives.",
+      "narration_text": "Now launch it again, same scratch folder. The title reads the file back: fourteen point eight three. The file holds two fields: a version, which the game reads first, and the best time.",
+      "shot": {
+        "type": "STILL",
+        "source": "own",
+        "motion": "hold",
+        "treatment": "none",
+        "evidence_media": "media/B10.mp4",
+        "show": [
+          {
+            "at": "0.00",
+            "event": "REAL SPEED · a new launch, same scratch folder: \"Fastest win: 14.83 s\": relaunch2 frames 0-240"
+          }
+        ],
+        "anchors": [],
+        "panel": {
+          "kind": "play",
+          "title": "Relaunch",
+          "take": "relaunch2",
+          "segs": [
+            [
+              null,
+              "relaunch2",
+              0,
+              240,
+              "REAL SPEED · a new launch, same scratch folder: \"Fastest win: 14.83 s\""
+            ]
+          ],
+          "caption": "MOVIE MAKER CAPTURE · SCRIPTED INPUT, not a playtest · game source 2c48f55 · 4K60 · scratch save folder",
+          "files": [
+            "evidence/runs/capture/main2/save-after.txt"
+          ]
+        },
+        "note": "Composite of real engine captures (Movie Maker, 4K60) and recorded files, built by _tools/make_media.py; labels name the provenance of every embedded image."
+      },
+      "estimated_duration_s": 14.4,
+      "engine": "kokoro",
+      "voice": "am_onyx",
+      "actual_duration_s": 10.347,
+      "audio_file": "mp3/beat-B10.mp3",
+      "voice_duration_s": 10.347,
+      "render_duration_s": 10.366666666666667,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B10.mp4",
+        "filled_by": "media",
+        "at": "2026-12-18T16:48:51"
+      }
+    },
+    {
+      "beat_id": "B11",
+      "act": "SHOW",
+      "role_note": "Two bad save files, each launched once: corrupt and newer.",
+      "narration_text": "Two bad files, each launched once from the scratch folder. First, a file cut off mid-write. The title warns in orange, but the message prints the whole file path, so it runs off both edges of the screen. The full line, from the log, says the file is damaged, and you play with no best until you set a new one. The game stays playable, and the broken file is left alone until then. Second, a file from a newer version of the game. No best again, and a different warning: it will not be overwritten. Saving is off for the whole session, and after the launch the file is the same, byte for byte.",
+      "shot": {
+        "type": "STILL",
+        "source": "own",
+        "motion": "hold",
+        "treatment": "none",
+        "evidence_media": "media/B11.mp4",
+        "show": [
+          {
+            "at": "0.00",
+            "event": "REAL SPEED · a cut-off file: orange warning, no best: save_corrupt frames 0-240"
+          },
+          {
+            "at": "newer",
+            "event": "REAL SPEED · a version-2 file: warning, saving off: save_newer frames 0-240"
+          }
+        ],
+        "anchors": [
+          [
+            "newer",
+            "Second, a file from a newer version"
+          ]
+        ],
+        "panel": {
+          "kind": "play",
+          "title": "Two Bad Save Files",
+          "take": "save_corrupt",
+          "segs": [
+            [
+              null,
+              "save_corrupt",
+              0,
+              240,
+              "REAL SPEED · a cut-off file: orange warning, no best"
+            ],
+            [
+              "newer",
+              "save_newer",
+              0,
+              240,
+              "REAL SPEED · a version-2 file: warning, saving off"
+            ]
+          ],
+          "caption": "MOVIE MAKER CAPTURE · SCRIPTED INPUT, not a playtest · game source 2c48f55 · 4K60 · scratch save folder",
+          "files": [
+            "evidence/runs/savecases-before.txt",
+            "evidence/runs/capture/save_newer/savecase-file.txt"
+          ]
+        },
+        "note": "Composite of real engine captures (Movie Maker, 4K60) and recorded files, built by _tools/make_media.py; labels name the provenance of every embedded image.",
+        "cue_times": {
+          "newer": 19.96
+        }
+      },
+      "estimated_duration_s": 40.3,
+      "engine": "kokoro",
+      "voice": "am_onyx",
+      "actual_duration_s": 31.482,
+      "audio_file": "mp3/beat-B11.mp3",
+      "voice_duration_s": 31.482,
+      "render_duration_s": 31.5,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B11.mp4",
+        "filled_by": "media",
+        "at": "2026-12-18T16:48:51"
+      }
+    },
+    {
+      "beat_id": "B12",
+      "act": "SHOW",
+      "role_note": "The A10 round reset: Restart round clears the retreat and restores the guard.",
+      "narration_text": "One more rule from this assignment's audit. In this take Bolt only blocks, and Rivet spends himself down until he's retreating. Escape, Restart round. Before the fix, the A9 brain carried that retreat into the new round, and rewound at full wind on tick zero. Now every new round clears the retreat and restores the point six second opening guard, so Rivet walks straight in. One thing to notice: during the new intro the overlay still shows the old round's last scores. It only updates on Rivet's first think. Then Escape, Quit to title.",
+      "shot": {
+        "type": "STILL",
+        "source": "own",
+        "motion": "hold",
+        "treatment": "none",
+        "evidence_media": "media/B12.mp4",
+        "show": [
+          {
+            "at": "0.00",
+            "event": "REAL SPEED · Bolt only blocks until Rivet retreats (wind 13.1): restart frames 135-513"
+          },
+          {
+            "at": "restart",
+            "event": "REAL SPEED · Esc, Down, Restart round: restart frames 533-675"
+          },
+          {
+            "at": "walks",
+            "event": "REAL SPEED · FIGHT: retreating false, advance 0.50; Rivet walks in: restart frames 747-839"
+          },
+          {
+            "at": "notice",
+            "event": "REPLAY · real speed · the new intro: the overlay still shows the old scores: restart frames 675-747"
+          },
+          {
+            "at": "title",
+            "event": "REAL SPEED · paused (Esc at frame 899); Down, Down, Enter: Quit to title: restart frames 976-1088"
+          }
+        ],
+        "anchors": [
+          [
+            "restart",
+            "Escape, Restart round"
+          ],
+          [
+            "walks",
+            "so Rivet walks straight in"
+          ],
+          [
+            "notice",
+            "One thing to notice"
+          ],
+          [
+            "title",
+            "Then Escape, Quit to title"
+          ]
+        ],
+        "panel": {
+          "kind": "play",
+          "title": "Round Reset",
+          "take": "restart",
+          "segs": [
+            [
+              null,
+              "restart",
+              135,
+              513,
+              "REAL SPEED · Bolt only blocks until Rivet retreats (wind 13.1)"
+            ],
+            [
+              "restart",
+              "restart",
+              533,
+              675,
+              "REAL SPEED · Esc, Down, Restart round"
+            ],
+            [
+              "walks",
+              "restart",
+              747,
+              839,
+              "REAL SPEED · FIGHT: retreating false, advance 0.50; Rivet walks in"
+            ],
+            [
+              "notice",
+              "restart",
+              675,
+              747,
+              "REPLAY · real speed · the new intro: the overlay still shows the old scores"
+            ],
+            [
+              "title",
+              "restart",
+              976,
+              1088,
+              "REAL SPEED · paused (Esc at frame 899); Down, Down, Enter: Quit to title"
+            ]
+          ],
+          "caption": "MOVIE MAKER CAPTURE · SCRIPTED INPUT, not a playtest · game source 2c48f55 · 4K60 · scratch save folder"
+        },
+        "note": "Composite of real engine captures (Movie Maker, 4K60) and recorded files, built by _tools/make_media.py; labels name the provenance of every embedded image.",
+        "cue_times": {
+          "restart": 6.32,
+          "walks": 18.62,
+          "notice": 20.2,
+          "title": 27.77
+        }
+      },
+      "estimated_duration_s": 33.7,
+      "engine": "kokoro",
+      "voice": "am_onyx",
+      "actual_duration_s": 29.647,
+      "audio_file": "mp3/beat-B12.mp3",
+      "voice_duration_s": 29.647,
+      "render_duration_s": 29.666666666666668,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B12.mp4",
+        "filled_by": "media",
+        "at": "2026-12-18T16:48:51"
+      }
+    },
+    {
+      "beat_id": "B13",
+      "act": "SHOW",
+      "role_note": "The keys the main take never pressed, a second failure (Rivet wins) and a rematch.",
+      "narration_text": "One more launch, for the keys the main take never pressed. F1 draws the hit and hurt boxes. M mutes the music. N mutes the effects. And both come back. Bolt swings the cutlass once, twenty-two wind, straight into Rivet's block: two point six damage, and a big dent in his spring. Then the script stops defending, and Rivet takes the round. No time on that screen: only Bolt's wins count. R, and it's round one again. Back at the title, the best still reads fourteen point eight three.",
+      "shot": {
+        "type": "STILL",
+        "source": "own",
+        "motion": "hold",
+        "treatment": "none",
+        "evidence_media": "media/B13.mp4",
+        "show": [
+          {
+            "at": "0.00",
+            "event": "REAL SPEED · F1: hit and hurt boxes: extras frames 56-168"
+          },
+          {
+            "at": "m",
+            "event": "REAL SPEED · M: MUSIC OFF (game sound up): extras frames 170-240"
+          },
+          {
+            "at": "n",
+            "event": "REAL SPEED · N: EFFECTS OFF: extras frames 240-308"
+          },
+          {
+            "at": "back",
+            "event": "REAL SPEED · M, N: both back on: extras frames 314-319"
+          },
+          {
+            "at": "cutlass",
+            "event": "REAL SPEED · Bolt's cutlass into Rivet's block: 100 to 97.4: extras frames 319-370"
+          },
+          {
+            "at": "stops",
+            "event": "EXCERPT · real speed · Bolt passive; Rivet K.O.s him: RIVET WINS, no time: extras frames 1068-1308"
+          },
+          {
+            "at": "r",
+            "event": "REAL SPEED · R: ROUND 1 again: extras frames 1342-1446"
+          },
+          {
+            "at": "title",
+            "event": "REAL SPEED · Quit to title: \"Fastest win: 14.83 s\": extras frames 1596-1686"
+          }
+        ],
+        "anchors": [
+          [
+            "m",
+            "M mutes the music"
+          ],
+          [
+            "n",
+            "N mutes the effects"
+          ],
+          [
+            "back",
+            "And both come back"
+          ],
+          [
+            "cutlass",
+            "Bolt swings the cutlass once"
+          ],
+          [
+            "stops",
+            "Then the script stops defending"
+          ],
+          [
+            "r",
+            "R, and it's round one again"
+          ],
+          [
+            "title",
+            "Back at the title"
+          ]
+        ],
+        "panel": {
+          "kind": "play",
+          "title": "A Second Loss, and a Rematch",
+          "take": "extras",
+          "segs": [
+            [
+              null,
+              "extras",
+              56,
+              168,
+              "REAL SPEED · F1: hit and hurt boxes"
+            ],
+            [
+              "m",
+              "extras",
+              170,
+              240,
+              "REAL SPEED · M: MUSIC OFF (game sound up)"
+            ],
+            [
+              "n",
+              "extras",
+              240,
+              308,
+              "REAL SPEED · N: EFFECTS OFF"
+            ],
+            [
+              "back",
+              "extras",
+              314,
+              319,
+              "REAL SPEED · M, N: both back on"
+            ],
+            [
+              "cutlass",
+              "extras",
+              319,
+              370,
+              "REAL SPEED · Bolt's cutlass into Rivet's block: 100 to 97.4"
+            ],
+            [
+              "stops",
+              "extras",
+              1068,
+              1308,
+              "EXCERPT · real speed · Bolt passive; Rivet K.O.s him: RIVET WINS, no time"
+            ],
+            [
+              "r",
+              "extras",
+              1342,
+              1446,
+              "REAL SPEED · R: ROUND 1 again"
+            ],
+            [
+              "title",
+              "extras",
+              1596,
+              1686,
+              "REAL SPEED · Quit to title: \"Fastest win: 14.83 s\""
+            ]
+          ],
+          "caption": "MOVIE MAKER CAPTURE · SCRIPTED INPUT, not a playtest · game source 2c48f55 · 4K60 · scratch save folder"
+        },
+        "note": "Composite of real engine captures (Movie Maker, 4K60) and recorded files, built by _tools/make_media.py; labels name the provenance of every embedded image.",
+        "cue_times": {
+          "m": 5.04,
+          "n": 6.23,
+          "back": 7.41,
+          "cutlass": 8.6,
+          "stops": 15.13,
+          "r": 20.76,
+          "title": 22.54
+        }
+      },
+      "estimated_duration_s": 32.1,
+      "engine": "kokoro",
+      "voice": "am_onyx",
+      "actual_duration_s": 26.405,
+      "audio_file": "mp3/beat-B13.mp3",
+      "voice_duration_s": 26.405,
+      "render_duration_s": 26.433333333333334,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B13.mp4",
+        "filled_by": "media",
+        "at": "2026-12-18T16:48:51"
+      }
+    },
+    {
+      "beat_id": "B14",
+      "act": "SHOW",
+      "role_note": "The exported app, launch only, no input: same best from the same scratch folder.",
+      "narration_text": "And the export. This is the exported Mac app, built from the same revision, launched against the same scratch folder, and its title shows the same best time. That's all this shot shows: a launch, with no input. A full round in the exported build, and its frame rate, are Tharun's checks, and they're still open.",
+      "shot": {
+        "type": "STILL",
+        "source": "own",
+        "motion": "hold",
+        "treatment": "none",
+        "evidence_media": "media/B14.mp4",
+        "show": [
+          {
+            "at": "0.00",
+            "event": "EXPORTED BUILD · launch only, no input · not Tharun's play check: export frames 0-239"
+          }
+        ],
+        "anchors": [],
+        "panel": {
+          "kind": "play",
+          "title": "The Export",
+          "take": "export",
+          "segs": [
+            [
+              null,
+              "export",
+              0,
+              239,
+              "EXPORTED BUILD · launch only, no input · not Tharun's play check"
+            ]
+          ],
+          "caption": "MOVIE MAKER CAPTURE · SCRIPTED INPUT, not a playtest · game source 2c48f55 · 4K60 · scratch save folder",
+          "caption_override": "EXPORTED APP · TinKnockout.zip sha256 f60de182… · built from 2c48f55 · binary + pack unchanged, 4K window override.cfg · Movie Maker 4K60 · NO INPUT · scratch save folder"
+        },
+        "note": "Composite of real engine captures (Movie Maker, 4K60) and recorded files, built by _tools/make_media.py; labels name the provenance of every embedded image."
+      },
+      "estimated_duration_s": 21.7,
+      "engine": "kokoro",
+      "voice": "am_onyx",
+      "actual_duration_s": 16.064,
+      "audio_file": "mp3/beat-B14.mp3",
+      "voice_duration_s": 16.064,
+      "render_duration_s": 16.066666666666666,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B14.mp4",
+        "filled_by": "media",
+        "at": "2026-12-18T16:48:51"
+      }
+    },
+    {
+      "beat_id": "B15",
+      "act": "VERDICT",
+      "role_note": "VERDICT — seen working / tested, not shown / built, not played / not tested / not built.",
+      "narration_text": "Verdict. Seen working, from launch to quit: the keyboard menus, the key drop, all three debug views, pause, restart and quit, Rivet punishing an empty Bolt, the round reset, a win and a loss, a best time that survives a relaunch, and two bad save files handled. Tested but not shown: an unwritable save folder. Built but not played: the Mac export. Not tested: whether Rivet is fair and fun. That's Tharun's call, after he plays. And not built: most of the design document, the six nights, the other opponents, the story.",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "remotion",
+        "motion": "hold",
+        "show": [
+          {
+            "at": "0.10",
+            "event": "verdict artifact lines land"
+          }
+        ],
+        "remotion": {
+          "pattern": "ClaudeVerdictArtifact",
+          "props": {
+            "artifactTitle": "walker-tinknockout-tharun-m · Assignment 10",
+            "artifactHeading": "VERDICT · game source 2c48f55",
+            "brandLabel": "WALKER · GODOT 4.7.2 · FINAL PROJECT",
+            "artifactLines": [
+              "SEEN WORKING  keyboard menus · key drop · F1 F2 F3 · pause, restart, quit · mute keys",
+              "SEEN WORKING  R6 punishes EMPTY · round reset · a win and a loss · best after relaunch · 2 bad saves",
+              "TESTED, NOT SHOWN  unwritable save · F3 changes nothing (6/0) · 34 runs, 0 unexpected",
+              "BUILT, NOT PLAYED  macOS export: launch only · Tharun's play pending",
+              "NOT TESTED  whether Rivet is fair and fun: Tharun's check",
+              "NOT BUILT  six nights · five more opponents · story"
+            ],
+            "durationSeconds": 29.029
+          },
+          "rendered": {
+            "out": "media/B15.mp4",
+            "at": "2026-12-18T21:06:03.218047+00:00"
+          }
+        }
+      },
+      "estimated_duration_s": 32.1,
+      "engine": "kokoro",
+      "voice": "am_onyx",
+      "actual_duration_s": 29.029,
+      "audio_file": "mp3/beat-B15.mp3",
+      "voice_duration_s": 29.029,
+      "render_duration_s": 29.033333333333335,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B15.mp4",
+        "filled_by": "remotion:ClaudeVerdictArtifact",
+        "at": "2026-12-18T16:48:51"
+      }
+    },
+    {
+      "beat_id": "B16",
+      "act": "YOUR_TURN",
+      "role_note": "YOUR TURN — the open design question (CHANGE-BRIEF revision 3) as a Walker prompt, prediction first; Liam signs off before the locked outro.",
+      "narration_text": "Your turn. Here's the open question this build leaves: Rivet still ignores an empty Bolt who's just out of reach. Predict first: should he step in, or is that too cruel? Then ask for the rule, with a test that fails on today's brain. Liam, in for Bear. Thanks for watching.",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "remotion",
+        "motion": "type-on",
+        "show": [
+          {
+            "at": "0.10",
+            "event": "composer types the suggested prompt; check and credits land"
+          }
+        ],
+        "remotion": {
+          "pattern": "ClaudeComposerAsk",
+          "props": {
+            "greeting": "Your turn.",
+            "topic": "WALKER · YOUR TURN",
+            "segment": "one bounded change",
+            "command": "Please use Walker to change one rule in walker-tinknockout's Rivet: when Bolt is EMPTY just out of reach, and Rivet has wind for a jab, step in and jab. Prove it with a test that fails on the current brain, and keep R1 to R6 green.",
+            "runningText": "over to you…",
+            "output": [
+              "■ predict first: should he step in, or is that too cruel?",
+              "■ ./scripts/run-test.sh <your_test>.gd 60",
+              "  SOURCE     game at revision 2c48f55",
+              "  NARRATION  written by Claude · approved by Tharun as drafted, 2026-12-18",
+              "  VOICE      Liam — Kokoro am_onyx, AI text-to-speech"
+            ],
+            "durationSeconds": 14.037
+          },
+          "rendered": {
+            "out": "media/B16.mp4",
+            "at": "2026-12-18T21:06:44.541480+00:00"
+          }
+        }
+      },
+      "estimated_duration_s": 19.1,
+      "engine": "kokoro",
+      "voice": "am_onyx",
+      "actual_duration_s": 14.037,
+      "audio_file": "mp3/beat-B16.mp3",
+      "voice_duration_s": 14.037,
+      "render_duration_s": 14.066666666666666,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B16.mp4",
+        "filled_by": "remotion:ClaudeComposerAsk",
+        "at": "2026-12-18T16:48:51"
+      }
+    },
+    {
+      "beat_id": "B17",
+      "act": "OUTRO",
+      "kind": "outro_voice",
+      "role_note": "OUTRO-LOCK — exact title, @NikBearBrown, slug-seeded mascot. Spoken, never scored; 1.0 s silent tail.",
+      "narration_text": "Tin Knockout, Final Walkthrough. At Nik Bear Brown.",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "remotion",
+        "motion": "hold",
+        "show": [
+          {
+            "at": "0.10",
+            "event": "locked title card"
+          }
+        ],
+        "remotion": {
+          "pattern": "ClaudeTitleOutro",
+          "props": {
+            "title": "Tin Knockout, Final Walkthrough",
+            "slug": "claude-liam-walker-tinknockout-tharun-m-a10-walkthrough",
+            "durationSeconds": 4.733,
+            "handle": "@NikBearBrown"
+          },
+          "rendered": {
+            "out": "media/B17.mp4",
+            "at": "2026-12-18T21:07:01.975193+00:00"
+          }
+        }
+      },
+      "estimated_duration_s": 5,
+      "engine": "kokoro",
+      "voice": "am_onyx",
+      "actual_duration_s": 4.733,
+      "audio_file": "mp3/beat-B17.mp3",
+      "voice_duration_s": 3.733,
+      "outro_tail_s": 1.0,
+      "render_duration_s": 4.733333333333333,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B17.mp4",
+        "filled_by": "remotion:ClaudeTitleOutro",
+        "at": "2026-12-18T16:48:51"
+      }
+    }
+  ]
+}

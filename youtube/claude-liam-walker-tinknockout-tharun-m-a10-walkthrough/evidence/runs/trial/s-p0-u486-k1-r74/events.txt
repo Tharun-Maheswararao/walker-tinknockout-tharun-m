@@ -1,0 +1,18 @@
+EVENT tick 155 frame 154 fight_f -1: round 1 INTRO
+EVENT tick 284 frame 284 fight_f 53: HIT rivet jab blocked true -> bolt hp 98.6 (state BLOCK) | rivet choice idle retreating false
+EVENT tick 329 frame 329 fight_f 98: HIT rivet jab blocked true -> bolt hp 97.2 (state BLOCK) | rivet choice idle retreating false
+EVENT tick 378 frame 378 fight_f 147: HIT rivet cutlass blocked true -> bolt hp 94.6 (state BLOCK) | rivet choice idle retreating false
+EVENT tick 419 frame 419 fight_f 188: HIT rivet jab blocked true -> bolt hp 93.2 (state BLOCK) | rivet choice idle retreating false
+EVENT tick 464 frame 464 fight_f 233: HIT rivet jab blocked true -> bolt hp 91.8 (state BLOCK) | rivet choice idle retreating false
+EVENT tick 509 frame 509 fight_f 278: HIT rivet jab blocked true -> bolt hp 90.4 (state BLOCK) | rivet choice retreat retreating true
+EVENT tick 539 frame 538 fight_f 308: push done: rivet x 487.0 facing 1
+EVENT tick 550 frame 550 fight_f 319: HIT bolt cutlass blocked false -> rivet hp 80.5 (state HURT) | rivet choice rewind retreating true
+EVENT tick 590 frame 590 fight_f 359: HIT bolt cutlass blocked false -> rivet hp 67.5 (state HURT) | rivet choice rewind retreating true
+EVENT tick 630 frame 630 fight_f 399: HIT bolt cutlass blocked false -> rivet hp 48.0 (state HURT) | rivet choice rewind retreating true
+EVENT tick 670 frame 670 fight_f 439: HIT bolt cutlass blocked false -> rivet hp 35.0 (state HURT) | rivet choice rewind retreating true
+EVENT tick 706 frame 706 fight_f 475: HIT bolt jab blocked false -> rivet hp 28.0 (state HURT) | rivet choice idle retreating true
+EVENT tick 728 frame 727 fight_f 497: Bolt EMPTY at gap 57.0; rivet wind 15.2 retreating true facing bolt false
+EVENT tick 728 frame 727 fight_f 497: the mistake: Bolt ran his spring out (EMPTY)
+EVENT tick 911 frame 911 fight_f 680: HIT bolt cutlass blocked false -> rivet hp 8.5 (state HURT) | rivet choice rewind retreating true
+EVENT tick 951 frame 951 fight_f 720: HIT bolt cutlass blocked false -> rivet hp 0.0 (state KO) | rivet choice rewind retreating true
+EVENT tick 952 frame 951 fight_f 720: K.O.: winner bolt; last_win_s 12.0166666666667 new best false; text 'Fastest win: 12.02 s'

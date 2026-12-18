@@ -1,0 +1,4 @@
+EVENT tick 2 frame 2 fight_f -1: WINDOW focus in
+EVENT tick 241 frame 240 fight_f -1: title reads 'No best yet'; save warning 'save file /Users/tharunmaheswararao/Documents/csye7270/scratch-home-film1/savecases/corrupt/tin_knockout_save.json is damaged (not valid JSON (line 0: Expected '}')); playing with no best until a new one is set'; read_only false
+EVENT tick 305 frame 304 fight_f -1: Quit focused; pressing Enter (a real quit)
+EVENT tick 305 frame 304 fight_f -1: guard: foreign mouse motion events 0; foreign modifier keys 0; driver key events not seen by _input 0

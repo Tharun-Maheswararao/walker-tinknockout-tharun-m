@@ -1,0 +1,9 @@
+== master_check
+[master] PASS  3840×2160  30fps  yuv420p  h264  403.1s
+== loudness_check
+[loud] checking 18 beats for per-beat silence …
+[loud] PASS  -24.92 LUFS  tp=-3.09 dBTP
+== sharpness_check (master via a temporary link mp4/claude-liam-walker-tinknockout-tharun-m-a10-walkthrough.mp4)
+[sharpness] GATE SHARPNESS PASS — 18 beats, median LV=610.3
+== bookend_check
+[bookend] PASS — four bookends correct for claude-liam-walker-tinknockout-tharun-m-a10-walkthrough

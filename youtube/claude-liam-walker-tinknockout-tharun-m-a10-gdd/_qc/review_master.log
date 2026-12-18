@@ -1,0 +1,41 @@
+PROBE {"programs": [], "stream_groups": [], "streams": [{"codec_name": "h264", "width": 3840, "height": 2160, "r_frame_rate": "30/1"}, {"codec_name": "aac", "sample_rate": "48000", "channels": 2, "r_frame_rate": "0/0"}], "format": {"duration": "744.433000"}}
+B00    0.00s +20.80  mean -27.1 dB  max -4.4 dB
+B01   20.80s +13.49  mean -27.9 dB  max -10.0 dB
+B02   34.29s +20.03  mean -27.5 dB  max -7.1 dB
+B03   54.32s +17.56  mean -27.5 dB  max -6.4 dB
+B04   71.88s +22.17  mean -27.3 dB  max -7.2 dB
+B05   94.05s +20.37  mean -27.3 dB  max -4.7 dB
+B06  114.42s +19.99  mean -27.2 dB  max -2.9 dB
+B07  134.41s +20.27  mean -27.5 dB  max -4.1 dB
+B08  154.68s +21.59  mean -27.3 dB  max -4.5 dB
+B09  176.27s +20.27  mean -27.3 dB  max -6.0 dB
+B10  196.54s +18.79  mean -27.4 dB  max -4.7 dB
+B11  215.33s +17.83  mean -27.3 dB  max -4.7 dB
+B12  233.16s +19.46  mean -27.2 dB  max -4.4 dB
+B13  252.62s +20.20  mean -27.3 dB  max -5.3 dB
+B14  272.82s +22.44  mean -27.4 dB  max -5.7 dB
+B15  295.26s +19.88  mean -27.5 dB  max -5.0 dB
+B16  315.14s +20.33  mean -27.3 dB  max -5.4 dB
+B17  335.47s +19.86  mean -27.1 dB  max -6.4 dB
+B18  355.33s +21.91  mean -27.3 dB  max -4.9 dB
+B19  377.24s +19.86  mean -27.3 dB  max -8.3 dB
+B20  397.10s +19.71  mean -27.2 dB  max -8.0 dB
+B21  416.81s +21.67  mean -27.2 dB  max -2.9 dB
+B22  438.48s +20.93  mean -27.3 dB  max -7.4 dB
+B23  459.41s +20.57  mean -27.3 dB  max -6.8 dB
+B24  479.98s +22.76  mean -27.3 dB  max -9.1 dB
+B25  502.74s +21.53  mean -27.1 dB  max -5.8 dB
+B26  524.27s +21.29  mean -27.5 dB  max -2.9 dB
+B27  545.56s +19.78  mean -27.2 dB  max -3.8 dB
+B28  565.34s +22.08  mean -27.4 dB  max -7.4 dB
+B29  587.42s +22.27  mean -27.0 dB  max -5.2 dB
+B30  609.69s +27.07  mean -26.9 dB  max -5.9 dB
+B31  636.76s +22.04  mean -27.3 dB  max -6.5 dB
+B32  658.80s +21.78  mean -27.3 dB  max -7.3 dB
+B33  680.58s +31.84  mean -27.2 dB  max -4.6 dB
+B34  712.42s +26.55  mean -27.2 dB  max -7.6 dB
+B35  738.97s + 4.88  mean -26.7 dB  max -7.9 dB
+OUTRO TAIL last 0.85 s: max_volume: -51.2 dB
+FULL DECODE errors: ''
+timeline 743.85
+2fps frames 1489 sheets 50

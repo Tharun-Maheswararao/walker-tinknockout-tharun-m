@@ -1,0 +1,14 @@
+after save_corrupt: 2026-12-18T13:07:42-05:00
+total 8
+drwxr-xr-x@  7 tharunmaheswararao  staff   224 Dec 17 22:35 .
+drwxr-xr-x@  3 tharunmaheswararao  staff    96 Dec 17 22:05 ..
+drwxr-xr-x@  7 tharunmaheswararao  staff   224 Dec 18 13:03 logs
+drwxr-xr-x@  2 tharunmaheswararao  staff    64 Dec 17 22:05 objectdb_snapshots
+drwxr-xr-x@ 71 tharunmaheswararao  staff  2272 Dec 17 22:13 shader_cache
+-rw-r--r--@  1 tharunmaheswararao  staff    55 Dec 17 22:35 tin_knockout_save.json
+drwxr-xr-x@  3 tharunmaheswararao  staff    96 Dec 17 22:13 vulkan
+{
+  "best_win_s": 14.833333333333334,
+  "version": 1
+}
+92a358865766db836e5370cf0be2681653d8d39b3fb25c873c8a9347789fde5f  /Users/tharunmaheswararao/Documents/csye7270/scratch-home-film1/Library/Application Support/Godot/app_userdata/walker-tinknockout/tin_knockout_save.json

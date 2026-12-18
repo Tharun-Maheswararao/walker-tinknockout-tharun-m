@@ -1,0 +1,34 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+FILM case main args { "film_case": "main", "film_log": "/Users/tharunmaheswararao/Documents/csye7270/walker-tinknockout-tharun-m/youtube/claude-liam-walker-tinknockout-tharun-m-a10-walkthrough/evidence/runs/trial/s-p1-u486-k0-r64", "save-path": "/Users/tharunmaheswararao/Documents/csye7270/scratch-home-film1/trial-save.json", "film_skip_front": "1", "film_open_pops": "1", "film_push_to": "486", "film_reach": "64" }
+FILM user_data_dir /Users/tharunmaheswararao/Documents/csye7270/scratch-home-film1/Library/Application Support/Godot/app_userdata/walker-tinknockout
+FILM save path /Users/tharunmaheswararao/Documents/csye7270/scratch-home-film1/trial-save.json exists true best 12.0166666666667 warning ''
+FILM title text: Fastest win: 12.02 s
+EVENT tick 155 frame 154 fight_f -1: round 1 INTRO
+EVENT tick 312 frame 312 fight_f 81: HIT rivet jab blocked true -> bolt hp 98.6 (state BLOCK) | rivet choice idle retreating false
+EVENT tick 357 frame 357 fight_f 126: HIT rivet jab blocked true -> bolt hp 97.2 (state BLOCK) | rivet choice idle retreating false
+EVENT tick 406 frame 406 fight_f 175: HIT rivet cutlass blocked true -> bolt hp 94.6 (state BLOCK) | rivet choice idle retreating false
+EVENT tick 447 frame 447 fight_f 216: HIT rivet jab blocked true -> bolt hp 93.2 (state BLOCK) | rivet choice idle retreating false
+EVENT tick 492 frame 492 fight_f 261: HIT rivet jab blocked true -> bolt hp 91.8 (state BLOCK) | rivet choice idle retreating false
+EVENT tick 537 frame 537 fight_f 306: HIT rivet jab blocked true -> bolt hp 90.4 (state BLOCK) | rivet choice retreat retreating true
+EVENT tick 567 frame 566 fight_f 336: push done: rivet x 486.0 facing 1
+EVENT tick 579 frame 579 fight_f 348: HIT bolt cutlass blocked false -> rivet hp 70.5 (state HURT) | rivet choice rewind retreating true
+EVENT tick 615 frame 615 fight_f 384: HIT bolt jab blocked false -> rivet hp 63.5 (state HURT) | rivet choice idle retreating true
+EVENT tick 650 frame 650 fight_f 419: HIT bolt cutlass blocked false -> rivet hp 44.0 (state HURT) | rivet choice rewind retreating true
+EVENT tick 686 frame 686 fight_f 455: HIT bolt jab blocked false -> rivet hp 37.0 (state HURT) | rivet choice idle retreating true
+EVENT tick 708 frame 707 fight_f 477: Bolt EMPTY at gap 58.0; rivet wind 15.0 retreating true facing bolt false
+EVENT tick 708 frame 707 fight_f 477: the mistake: Bolt ran his spring out (EMPTY)
+EVENT tick 891 frame 891 fight_f 660: HIT bolt cutlass blocked false -> rivet hp 17.5 (state HURT) | rivet choice rewind retreating true
+EVENT tick 927 frame 927 fight_f 696: HIT bolt jab blocked false -> rivet hp 10.5 (state HURT) | rivet choice idle retreating true
+EVENT tick 1167 frame 1167 fight_f 936: HIT rivet jab blocked true -> bolt hp 89.0 (state BLOCK) | rivet choice idle retreating false
+EVENT tick 1185 frame 1185 fight_f 954: HIT bolt jab blocked false -> rivet hp 3.5 (state HURT) | rivet choice block retreating false
+EVENT tick 1221 frame 1221 fight_f 990: HIT rivet jab blocked false -> bolt hp 82.0 (state HURT) | rivet choice idle retreating false
+EVENT tick 1270 frame 1270 fight_f 1039: HIT rivet cutlass blocked false -> bolt hp 69.0 (state HURT) | rivet choice idle retreating false
+EVENT tick 1311 frame 1311 fight_f 1080: HIT rivet jab blocked false -> bolt hp 62.0 (state HURT) | rivet choice idle retreating false
+EVENT tick 1356 frame 1356 fight_f 1125: HIT rivet jab blocked false -> bolt hp 55.0 (state HURT) | rivet choice retreat retreating true
+EVENT tick 1528 frame 1527 fight_f 1296: K.O.: winner bolt; last_win_s 21.6166666666667 new best false; text 'Fastest win: 12.02 s'
+FILM main: FAIL no R6 punish of an EMPTY Bolt (empty 477, r6 -1) at tick 1528 frame 1527
+WARNING: 116 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 14 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)

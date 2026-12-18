@@ -1,0 +1,681 @@
+{
+ "schema_version": 1,
+ "game": {
+  "name": "walker-tinknockout-tharun-m (Tin Knockout)",
+  "build_id": "873ac08cf3bc4daf1ac8c4b1dfed7caf59c7643e2e6c789d17c3207dcdd2e4a8",
+  "revision": "2c48f55",
+  "build_id_method": "sha256 of `git archive --format=tar 2c48f55 godot`",
+  "engine": "Godot 4.7.2.stable.official.ed1daf0bf, Forward+ (Vulkan/MoltenVK), macOS 15.6.1, Apple M4"
+ },
+ "captures": {
+  "main2": {
+   "path": "capture/main2-4k60.mp4",
+   "sha256": "ed6e7d9c3c465f00efac0061ae2e17983815b87ac7704b414abc118445d85aee",
+   "build_id": "873ac08cf3bc4daf1ac8c4b1dfed7caf59c7643e2e6c789d17c3207dcdd2e4a8",
+   "method": "scripted-input",
+   "input_log": "evidence/runs/capture/main2/inputs.jsonl"
+  },
+  "relaunch2": {
+   "path": "capture/relaunch2-4k60.mp4",
+   "sha256": "fa75a80797fb7728bb09d8c1718bba6145bfef9b1fc973e6fbe25b5baa353175",
+   "build_id": "873ac08cf3bc4daf1ac8c4b1dfed7caf59c7643e2e6c789d17c3207dcdd2e4a8",
+   "method": "scripted-input",
+   "input_log": "evidence/runs/capture/relaunch2/inputs.jsonl"
+  },
+  "restart": {
+   "path": "capture/restart-4k60.mp4",
+   "sha256": "e92c2422ed4bc91c5ca6068c32a31b961d57bd1388e55d628e0cd45f43353a20",
+   "build_id": "873ac08cf3bc4daf1ac8c4b1dfed7caf59c7643e2e6c789d17c3207dcdd2e4a8",
+   "method": "scripted-input",
+   "input_log": "evidence/runs/capture/restart/inputs.jsonl"
+  },
+  "extras": {
+   "path": "capture/extras-4k60.mp4",
+   "sha256": "94411fa3792a08597705b8ebd02857fa3ab2b12c7a93c83a08a653082dc8345c",
+   "build_id": "873ac08cf3bc4daf1ac8c4b1dfed7caf59c7643e2e6c789d17c3207dcdd2e4a8",
+   "method": "scripted-input",
+   "input_log": "evidence/runs/capture/extras/inputs.jsonl"
+  },
+  "save_corrupt": {
+   "path": "capture/save_corrupt-4k60.mp4",
+   "sha256": "f5033744d6950e3fb83b401cff1fccc51ae79b7f2bb823da3c57854efac187bb",
+   "build_id": "873ac08cf3bc4daf1ac8c4b1dfed7caf59c7643e2e6c789d17c3207dcdd2e4a8",
+   "method": "scripted-input",
+   "input_log": "evidence/runs/capture/save_corrupt/inputs.jsonl"
+  },
+  "save_newer": {
+   "path": "capture/save_newer-4k60.mp4",
+   "sha256": "b6e3e19cfa922bc138633eec2e7e15b73be03c67e8b6d40231f938958d7747fd",
+   "build_id": "873ac08cf3bc4daf1ac8c4b1dfed7caf59c7643e2e6c789d17c3207dcdd2e4a8",
+   "method": "scripted-input",
+   "input_log": "evidence/runs/capture/save_newer/inputs.jsonl"
+  },
+  "export": {
+   "path": "capture/export-4k60.mp4",
+   "sha256": "b6b4536ea48a22b92ba2c21d4d60e9ba7b7f3146ea2678a9bf9388766f06f33f",
+   "build_id": "873ac08cf3bc4daf1ac8c4b1dfed7caf59c7643e2e6c789d17c3207dcdd2e4a8",
+   "method": "scripted-input",
+   "input_log": "evidence/runs/capture/export/command.txt"
+  }
+ },
+ "features": [
+  {
+   "id": "launch-title-no-best",
+   "status": "implemented",
+   "evidence": [
+    {
+     "capture": "main2",
+     "beat_id": "B02",
+     "start_s": 0.0,
+     "action_s": 0.5,
+     "end_s": 2.5,
+     "observation": "The game opens on its title menu with Start fight focused; \"No best yet\" under the menu (scratch save folder empty).",
+     "riff": "A first launch says so plainly; the keyboard works from frame one because focus is set in code."
+    }
+   ]
+  },
+  {
+   "id": "title-menu-keyboard",
+   "status": "implemented",
+   "evidence": [
+    {
+     "capture": "main2",
+     "beat_id": "B03",
+     "start_s": 2.333,
+     "action_s": 2.533,
+     "end_s": 3.6,
+     "observation": "Down moves focus from Start fight to Prop room; Enter opens the prop room.",
+     "riff": "Real Button nodes, keyboard only, with accessible names."
+    },
+    {
+     "capture": "main2",
+     "beat_id": "B04",
+     "start_s": 9.7,
+     "action_s": 10.583,
+     "end_s": 11.133,
+     "observation": "Up moves focus back to Start fight; Enter starts ROUND 1.",
+     "riff": "Focus returns where the player left it."
+    }
+   ]
+  },
+  {
+   "id": "prop-room-a3-props",
+   "status": "implemented",
+   "evidence": [
+    {
+     "capture": "main2",
+     "beat_id": "B03",
+     "start_s": 3.233,
+     "action_s": 3.433,
+     "end_s": 6.133,
+     "observation": "The A3 castle, winding key and toy box in the 3D prop room.",
+     "riff": "Earlier layers are still in the build, reachable from the menu."
+    }
+   ]
+  },
+  {
+   "id": "prop-room-key-drop",
+   "status": "implemented",
+   "evidence": [
+    {
+     "capture": "main2",
+     "beat_id": "B03",
+     "start_s": 3.267,
+     "action_s": 3.767,
+     "end_s": 6.1,
+     "observation": "The RigidBody3D key falls onto the toy box lid and rests (key bottom 0.7486 m, lid 0.75 m, asleep).",
+     "riff": "Clearance is measured, not \"never inside\"."
+    },
+    {
+     "capture": "main2",
+     "beat_id": "B03",
+     "start_s": 5.967,
+     "action_s": 6.2,
+     "end_s": 8.967,
+     "observation": "Space drops the key again; it rests the same way.",
+     "riff": "Repeatable interaction."
+    }
+   ]
+  },
+  {
+   "id": "prop-room-esc-focus",
+   "status": "implemented",
+   "evidence": [
+    {
+     "capture": "main2",
+     "beat_id": "B03",
+     "start_s": 8.7,
+     "action_s": 9.033,
+     "end_s": 9.867,
+     "observation": "Esc returns to the title with Prop room focused.",
+     "riff": "Small courtesy, tested in test_prop_room."
+    }
+   ]
+  },
+  {
+   "id": "painted-tin-toy-box-a5",
+   "status": "implemented",
+   "evidence": [
+    {
+     "capture": "main2",
+     "beat_id": "B03",
+     "start_s": 3.267,
+     "action_s": 3.767,
+     "end_s": 6.133,
+     "observation": "Two toy boxes in the A5 painted-tin materials, fresh (red, the key lands on it) and worn, rendered at 640x360 in a SubViewport.",
+     "riff": "A5 layer in context (the look is a human check, A10-4)."
+    }
+   ]
+  },
+  {
+   "id": "round-intro",
+   "status": "implemented",
+   "evidence": [
+    {
+     "capture": "main2",
+     "beat_id": "B04",
+     "start_s": 10.55,
+     "action_s": 10.667,
+     "end_s": 12.233,
+     "observation": "ROUND 1 banner, then FIGHT!",
+     "riff": "1.3 s intro before control."
+    }
+   ]
+  },
+  {
+   "id": "ai-overlay-f2-a9",
+   "status": "implemented",
+   "evidence": [
+    {
+     "capture": "main2",
+     "beat_id": "B04",
+     "start_s": 10.833,
+     "action_s": 11.033,
+     "end_s": 12.9,
+     "observation": "F2 during the intro; the overlay appears with seven scored actions on the first think.",
+     "riff": "The overlay only reads the brain."
+    }
+   ]
+  },
+  {
+   "id": "pop-gun-cork",
+   "status": "implemented",
+   "evidence": [
+    {
+     "capture": "main2",
+     "beat_id": "B04",
+     "start_s": 11.9,
+     "action_s": 12.0,
+     "end_s": 12.833,
+     "observation": "Bolt's cork crosses the bowl and hits Rivet: 100 \u2192 90.",
+     "riff": "Thirty wind for ten damage at range."
+    }
+   ]
+  },
+  {
+   "id": "core-loop-spend-wind",
+   "status": "implemented",
+   "evidence": [
+    {
+     "capture": "main2",
+     "beat_id": "B05",
+     "start_s": 11.9,
+     "action_s": 13.4,
+     "end_s": 17.283,
+     "observation": "Bolt's and Rivet's spring dials fall with every move; Rivet's falls fastest.",
+     "riff": "Every move costs spring."
+    }
+   ]
+  },
+  {
+   "id": "block-front",
+   "status": "implemented",
+   "evidence": [
+    {
+     "capture": "main2",
+     "beat_id": "B05",
+     "start_s": 12.933,
+     "action_s": 13.267,
+     "end_s": 13.6,
+     "observation": "Rivet's jab hits Bolt's block (Bolt 100 \u2192 98.6, chip).",
+     "riff": "Blocking costs no wind, but only covers the front."
+    }
+   ]
+  },
+  {
+   "id": "jab-clip-a7",
+   "status": "implemented",
+   "evidence": [
+    {
+     "capture": "main2",
+     "beat_id": "B05",
+     "start_s": 13.233,
+     "action_s": 13.483,
+     "end_s": 13.9,
+     "observation": "Bolt's jab: the A7 jab_action clip leans the body in; it lands in Rivet's recovery.",
+     "riff": "Animation wired to the action, on its tick."
+    }
+   ]
+  },
+  {
+   "id": "impact-bursts-a6",
+   "status": "implemented",
+   "evidence": [
+    {
+     "capture": "main2",
+     "beat_id": "B05",
+     "start_s": 13.4,
+     "action_s": 13.567,
+     "end_s": 13.9,
+     "observation": "An impact burst at every hit (and a blocked variant on blocked hits).",
+     "riff": "Feedback at the contact point."
+    }
+   ]
+  },
+  {
+   "id": "rivet-retreat-r1",
+   "status": "implemented",
+   "evidence": [
+    {
+     "capture": "main2",
+     "beat_id": "B06",
+     "start_s": 16.783,
+     "action_s": 17.283,
+     "end_s": 17.55,
+     "observation": "Rivet's wind drops below 25: the overlay shows \"retreating until wind 90\" and retreat 0.95.",
+     "riff": "Utility AI doing its job in a real fight."
+    }
+   ]
+  },
+  {
+   "id": "empty-stall-failure",
+   "status": "implemented",
+   "evidence": [
+    {
+     "capture": "main2",
+     "beat_id": "B06",
+     "start_s": 17.217,
+     "action_s": 18.0,
+     "end_s": 18.817,
+     "observation": "Bolt jabs with his last 7 wind; the jab lands, then he stalls EMPTY in reach.",
+     "riff": "The genuine failure: spending the last of the spring."
+    }
+   ]
+  },
+  {
+   "id": "r6-punish-a10",
+   "status": "implemented",
+   "evidence": [
+    {
+     "capture": "main2",
+     "beat_id": "B06",
+     "start_s": 17.833,
+     "action_s": 18.067,
+     "end_s": 18.817,
+     "observation": "Rivet (retreating) jabs the EMPTY Bolt at 0.97; Bolt 90.4 \u2192 79.9 and is knocked down.",
+     "riff": "A10 rule R6, from audit 2."
+    }
+   ]
+  },
+  {
+   "id": "frame-data-overlay-f3",
+   "status": "implemented",
+   "evidence": [
+    {
+     "capture": "main2",
+     "beat_id": "B06",
+     "start_s": 16.817,
+     "action_s": 16.933,
+     "end_s": 18.5,
+     "observation": "F3 shows both fighters' state, ticks in state, attack phase and wind; BOLT EMPTY.",
+     "riff": "Read-only frame data; the fight is identical with it on."
+    },
+    {
+     "capture": "main2",
+     "beat_id": "B08",
+     "start_s": 25.967,
+     "action_s": 26.5,
+     "end_s": 26.967,
+     "observation": "F3 again: the overlay hides.",
+     "riff": "Toggle."
+    }
+   ]
+  },
+  {
+   "id": "pause-menu-resume",
+   "status": "implemented",
+   "evidence": [
+    {
+     "capture": "main2",
+     "beat_id": "B07",
+     "start_s": 18.9,
+     "action_s": 19.467,
+     "end_s": 21.833,
+     "observation": "F2 off first (its panel covers the centre banners); Esc: PAUSED with Resume / Restart round / Quit to title, Resume focused; Enter resumes.",
+     "riff": "The pause flag freezes; the menu only drives it."
+    }
+   ]
+  },
+  {
+   "id": "recovery-rewind-core-loop",
+   "status": "implemented",
+   "evidence": [
+    {
+     "capture": "main2",
+     "beat_id": "B08",
+     "start_s": 18.817,
+     "action_s": 19.05,
+     "end_s": 23.583,
+     "observation": "At 0 wind Bolt can only rewind; he rewinds while Rivet retreats and rewinds; a cork catches the rewinding Rivet (48 \u2192 33).",
+     "riff": "Recovery is the same loop: back off, rewind."
+    }
+   ]
+  },
+  {
+   "id": "rewind-tint-a5",
+   "status": "implemented",
+   "evidence": [
+    {
+     "capture": "main2",
+     "beat_id": "B08",
+     "start_s": 18.883,
+     "action_s": 19.083,
+     "end_s": 20.05,
+     "observation": "The rewinding fighter takes the A5 rewind tint.",
+     "riff": "A5 shader in play."
+    }
+   ]
+  },
+  {
+   "id": "wind-key-clip-a7",
+   "status": "implemented",
+   "evidence": [
+    {
+     "capture": "main2",
+     "beat_id": "B08",
+     "start_s": 18.883,
+     "action_s": 19.083,
+     "end_s": 20.05,
+     "observation": "The winding key turns while Bolt rewinds (A7 wind_key_cycle).",
+     "riff": "Second A7 clip, wired to rewind."
+    }
+   ]
+  },
+  {
+   "id": "wind-steam-a6",
+   "status": "implemented",
+   "evidence": [
+    {
+     "capture": "main2",
+     "beat_id": "B08",
+     "start_s": 18.55,
+     "action_s": 19.05,
+     "end_s": 20.05,
+     "observation": "Steam vents from the keys below 25 wind.",
+     "riff": "A6 effect B, driven by the wind the fighter announces."
+    }
+   ]
+  },
+  {
+   "id": "ko-win",
+   "status": "implemented",
+   "evidence": [
+    {
+     "capture": "main2",
+     "beat_id": "B09",
+     "start_s": 27.633,
+     "action_s": 28.633,
+     "end_s": 30.633,
+     "observation": "Bolt's jab K.O.s Rivet: \"K.O.\", \"BOLT WINS\", \"NEW BEST! 14.83 s\".",
+     "riff": "Completion."
+    }
+   ]
+  },
+  {
+   "id": "best-time-saved",
+   "status": "implemented",
+   "evidence": [
+    {
+     "capture": "main2",
+     "beat_id": "B09",
+     "start_s": 28.467,
+     "action_s": 28.633,
+     "end_s": 33.7,
+     "observation": "The K.O. screen reports a new best; after Esc the title reads \"Fastest win: 14.83 s\".",
+     "riff": "Written at the K.O. tick."
+    }
+   ]
+  },
+  {
+   "id": "quit-from-title",
+   "status": "implemented",
+   "evidence": [
+    {
+     "capture": "main2",
+     "beat_id": "B09",
+     "start_s": 35.1,
+     "action_s": 36.117,
+     "end_s": 36.15,
+     "observation": "Down, Down to Quit, Enter: the game process ends (the movie ends at its last frame).",
+     "riff": "A real quit, so the relaunch reads the file."
+    }
+   ]
+  },
+  {
+   "id": "best-time-after-relaunch",
+   "status": "implemented",
+   "evidence": [
+    {
+     "capture": "relaunch2",
+     "beat_id": "B10",
+     "start_s": 0.0,
+     "action_s": 0.5,
+     "end_s": 3.967,
+     "observation": "A new launch with the same scratch folder: the title reads \"Fastest win: 14.83 s\".",
+     "riff": "The persisted datum survives a restart."
+    }
+   ]
+  },
+  {
+   "id": "round-reset-a10",
+   "status": "implemented",
+   "evidence": [
+    {
+     "capture": "restart",
+     "beat_id": "B12",
+     "start_s": 10.717,
+     "action_s": 11.217,
+     "end_s": 13.5,
+     "observation": "After Restart round Rivet is no longer retreating (cooldown 0.60) and walks in (advance 0.50) at full wind.",
+     "riff": "A10 rule from audit 1."
+    }
+   ]
+  },
+  {
+   "id": "pause-restart-round",
+   "status": "implemented",
+   "evidence": [
+    {
+     "capture": "restart",
+     "beat_id": "B12",
+     "start_s": 8.783,
+     "action_s": 11.217,
+     "end_s": 11.883,
+     "observation": "Pause menu: Down to Restart round, Enter: ROUND 1 again.",
+     "riff": "Second pause-menu button."
+    }
+   ]
+  },
+  {
+   "id": "pause-quit-to-title",
+   "status": "implemented",
+   "evidence": [
+    {
+     "capture": "restart",
+     "beat_id": "B12",
+     "start_s": 15.733,
+     "action_s": 17.733,
+     "end_s": 18.733,
+     "observation": "Pause menu: Quit to title; the title with Start fight focused.",
+     "riff": "Third pause-menu button."
+    }
+   ]
+  },
+  {
+   "id": "f1-hitboxes",
+   "status": "implemented",
+   "evidence": [
+    {
+     "capture": "extras",
+     "beat_id": "B13",
+     "start_s": 1.267,
+     "action_s": 1.467,
+     "end_s": 3.433,
+     "observation": "F1 draws the hit and hurt boxes over both fighters.",
+     "riff": "A debug view from A1, still on its key."
+    }
+   ]
+  },
+  {
+   "id": "mute-keys-m-n",
+   "status": "implemented",
+   "evidence": [
+    {
+     "capture": "extras",
+     "beat_id": "B13",
+     "start_s": 2.7,
+     "action_s": 2.9,
+     "end_s": 5.833,
+     "observation": "M mutes the music, N mutes the effects, then both come back (heard in the game audio track).",
+     "riff": "Both mute keys work in the finished game."
+    }
+   ]
+  },
+  {
+   "id": "cutlass-by-bolt",
+   "status": "implemented",
+   "evidence": [
+    {
+     "capture": "extras",
+     "beat_id": "B13",
+     "start_s": 5.017,
+     "action_s": 5.35,
+     "end_s": 6.0,
+     "observation": "Bolt's cutlass (K, 22 wind) meets Rivet's block: 100 to 97.4 chip.",
+     "riff": "The big swing, and why a blocked one is a waste."
+    }
+   ]
+  },
+  {
+   "id": "rivet-wins-best-unchanged",
+   "status": "implemented",
+   "evidence": [
+    {
+     "capture": "extras",
+     "beat_id": "B13",
+     "start_s": 18.8,
+     "action_s": 19.8,
+     "end_s": 21.8,
+     "observation": "Bolt stops defending; Rivet K.O.s him. \"RIVET WINS\"; the best stays 14.83 s.",
+     "riff": "Rivet's wins never count toward the best."
+    }
+   ]
+  },
+  {
+   "id": "ko-rematch-r",
+   "status": "implemented",
+   "evidence": [
+    {
+     "capture": "extras",
+     "beat_id": "B13",
+     "start_s": 21.867,
+     "action_s": 22.35,
+     "end_s": 24.267,
+     "observation": "R on the K.O. screen: ROUND 1 again, both fighters at full health and wind.",
+     "riff": "Rematch without a menu."
+    }
+   ]
+  },
+  {
+   "id": "save-corrupt-file",
+   "status": "implemented",
+   "evidence": [
+    {
+     "capture": "save_corrupt",
+     "beat_id": "B11",
+     "start_s": 0.0,
+     "action_s": 0.5,
+     "end_s": 4.0,
+     "observation": "A cut-off save file: the title reads \"No best yet\", the game warns and stays playable; the file is left alone.",
+     "riff": "A bad save never takes the game down, and a newer one is never overwritten."
+    }
+   ]
+  },
+  {
+   "id": "save-newer-file",
+   "status": "implemented",
+   "evidence": [
+    {
+     "capture": "save_newer",
+     "beat_id": "B11",
+     "start_s": 0.0,
+     "action_s": 0.5,
+     "end_s": 4.0,
+     "observation": "A version-2 save file: the title reads \"No best yet\", the game warns and turns saving off for the session; the file is byte-identical afterwards.",
+     "riff": "A bad save never takes the game down, and a newer one is never overwritten."
+    }
+   ]
+  },
+  {
+   "id": "macos-export-launch",
+   "status": "implemented",
+   "evidence": [
+    {
+     "capture": "export",
+     "beat_id": "B14",
+     "start_s": 0.0,
+     "action_s": 0.5,
+     "end_s": 3.333,
+     "observation": "The exported walker-tinknockout.app launches to its title and reads the same scratch save: \"Fastest win: 14.83 s\". No input.",
+     "riff": "Export launch only; play and FPS are Tharun's checks."
+    }
+   ]
+  },
+  {
+   "id": "gdd-six-nights-story",
+   "status": "planned",
+   "reason": "GDD.md F28/F29 Proposed: main menu with five modes, night map, story panels, best of 3, sudden death; not built.",
+   "evidence": []
+  },
+  {
+   "id": "gdd-more-opponents",
+   "status": "planned",
+   "reason": "GDD.md F32 Proposed: five more opponents and arenas; not built.",
+   "evidence": []
+  },
+  {
+   "id": "gdd-hop-overwind-specials",
+   "status": "planned",
+   "reason": "GDD.md F30 Proposed: hop, overwind, wind-up specials; not built.",
+   "evidence": []
+  },
+  {
+   "id": "gdd-pickups-hazards",
+   "status": "planned",
+   "reason": "GDD.md F31 Proposed: toy-box spawner, pickups, hazards; not built.",
+   "evidence": []
+  },
+  {
+   "id": "gdd-versus-rebinding",
+   "status": "planned",
+   "reason": "GDD.md F33 Proposed: versus, workbench, rebinding, player 2; not built.",
+   "evidence": []
+  },
+  {
+   "id": "rivet-steps-in-out-of-reach",
+   "status": "planned",
+   "reason": "GDD.md F11 Human decision pending (CHANGE-BRIEF revision 3): not built.",
+   "evidence": []
+  }
+ ]
+}

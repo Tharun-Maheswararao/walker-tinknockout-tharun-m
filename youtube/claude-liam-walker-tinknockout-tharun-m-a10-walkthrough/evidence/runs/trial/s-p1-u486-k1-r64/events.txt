@@ -1,0 +1,22 @@
+EVENT tick 155 frame 154 fight_f -1: round 1 INTRO
+EVENT tick 312 frame 312 fight_f 81: HIT rivet jab blocked true -> bolt hp 98.6 (state BLOCK) | rivet choice idle retreating false
+EVENT tick 357 frame 357 fight_f 126: HIT rivet jab blocked true -> bolt hp 97.2 (state BLOCK) | rivet choice idle retreating false
+EVENT tick 406 frame 406 fight_f 175: HIT rivet cutlass blocked true -> bolt hp 94.6 (state BLOCK) | rivet choice idle retreating false
+EVENT tick 447 frame 447 fight_f 216: HIT rivet jab blocked true -> bolt hp 93.2 (state BLOCK) | rivet choice idle retreating false
+EVENT tick 492 frame 492 fight_f 261: HIT rivet jab blocked true -> bolt hp 91.8 (state BLOCK) | rivet choice idle retreating false
+EVENT tick 537 frame 537 fight_f 306: HIT rivet jab blocked true -> bolt hp 90.4 (state BLOCK) | rivet choice retreat retreating true
+EVENT tick 567 frame 566 fight_f 336: push done: rivet x 486.0 facing 1
+EVENT tick 579 frame 579 fight_f 348: HIT bolt cutlass blocked false -> rivet hp 70.5 (state HURT) | rivet choice rewind retreating true
+EVENT tick 619 frame 619 fight_f 388: HIT bolt cutlass blocked false -> rivet hp 57.5 (state HURT) | rivet choice rewind retreating true
+EVENT tick 655 frame 655 fight_f 424: HIT bolt jab blocked false -> rivet hp 50.5 (state HURT) | rivet choice idle retreating true
+EVENT tick 686 frame 686 fight_f 455: HIT bolt jab blocked false -> rivet hp 43.5 (state HURT) | rivet choice idle retreating true
+EVENT tick 708 frame 707 fight_f 477: Bolt EMPTY at gap 58.0; rivet wind 15.0 retreating true facing bolt false
+EVENT tick 708 frame 707 fight_f 477: the mistake: Bolt ran his spring out (EMPTY)
+EVENT tick 891 frame 891 fight_f 660: HIT bolt cutlass blocked false -> rivet hp 24.0 (state HURT) | rivet choice rewind retreating true
+EVENT tick 931 frame 931 fight_f 700: HIT bolt cutlass blocked false -> rivet hp 11.0 (state HURT) | rivet choice rewind retreating true
+EVENT tick 1175 frame 1175 fight_f 944: HIT rivet jab blocked false -> bolt hp 83.4 (state HURT) | rivet choice idle retreating false
+EVENT tick 1220 frame 1220 fight_f 989: HIT rivet jab blocked false -> bolt hp 76.4 (state HURT) | rivet choice idle retreating false
+EVENT tick 1269 frame 1269 fight_f 1038: HIT rivet cutlass blocked false -> bolt hp 63.4 (state HURT) | rivet choice idle retreating false
+EVENT tick 1310 frame 1310 fight_f 1079: HIT rivet jab blocked false -> bolt hp 56.4 (state HURT) | rivet choice idle retreating false
+EVENT tick 1355 frame 1355 fight_f 1124: HIT rivet jab blocked false -> bolt hp 49.4 (state HURT) | rivet choice retreat retreating true
+EVENT tick 1527 frame 1526 fight_f 1295: K.O.: winner bolt; last_win_s 21.6 new best false; text 'Fastest win: 12.02 s'

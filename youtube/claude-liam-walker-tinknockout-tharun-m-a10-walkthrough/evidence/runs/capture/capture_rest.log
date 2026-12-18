@@ -1,0 +1,82 @@
+exit 1
+png frames: 670
+Movie Maker mode enabled, recording movie in 3840×2160 @ 60 FPS...
+FILM case restart args { "film_case": "restart", "film_log": "/Users/tharunmaheswararao/Documents/csye7270/walker-tinknockout-tharun-m/youtube/claude-liam-walker-tinknockout-tharun-m-a10-walkthrough/evidence/runs/capture/restart" }
+FILM user_data_dir /Users/tharunmaheswararao/Documents/csye7270/scratch-home-film1/Library/Application Support/Godot/app_userdata/walker-tinknockout
+FILM save path user://tin_knockout_save.json exists true best 14.8333333333333 warning ''
+FILM title text: Fastest win: 14.83 s
+FILM restart: FAIL focus expected RestartButton, got '' at tick 670 at tick 670 frame 669
+Done recording movie at path: /private/tmp/claude-501/s/459297457493/scratchpad/frames/restart/frame.png
+670 frames at 60 FPS (movie length: 00:00:11:10), recorded in 00:12:53 (1% of real-time speed).
+take restart
+png frames 670 (first index 0)
+decoded (width,height,frames) 3840,2160,670
+wav duration 11.166667
+mp4 /Users/tharunmaheswararao/Documents/csye7270/walker-tinknockout-tharun-m/youtube/claude-liam-walker-tinknockout-tharun-m-a10-walkthrough/capture/restart-4k60.mp4
+sha256 4614ca2da72df29a84823254bd2d30654005a0359a451179453a388f6c7030e6
+bytes 9772225
+exit 0
+png frames: 1764
+Movie Maker mode enabled, recording movie in 3840×2160 @ 60 FPS...
+FILM case extras args { "film_case": "extras", "film_log": "/Users/tharunmaheswararao/Documents/csye7270/walker-tinknockout-tharun-m/youtube/claude-liam-walker-tinknockout-tharun-m-a10-walkthrough/evidence/runs/capture/extras" }
+FILM user_data_dir /Users/tharunmaheswararao/Documents/csye7270/scratch-home-film1/Library/Application Support/Godot/app_userdata/walker-tinknockout
+FILM save path user://tin_knockout_save.json exists true best 14.8333333333333 warning ''
+FILM title text: Fastest win: 14.83 s
+FILM extras: PASS  at tick 1761 frame 1760
+Done recording movie at path: /private/tmp/claude-501/s/459297457493/scratchpad/frames/extras/frame.png
+1764 frames at 60 FPS (movie length: 00:00:29:24), recorded in 00:32:45 (1% of real-time speed).
+take extras
+png frames 1764 (first index 0)
+decoded (width,height,frames) 3840,2160,1764
+wav duration 29.400000
+mp4 /Users/tharunmaheswararao/Documents/csye7270/walker-tinknockout-tharun-m/youtube/claude-liam-walker-tinknockout-tharun-m-a10-walkthrough/capture/extras-4k60.mp4
+sha256 94411fa3792a08597705b8ebd02857fa3ab2b12c7a93c83a08a653082dc8345c
+bytes 22687637
+exit 0
+png frames: 308
+Movie Maker mode enabled, recording movie in 3840×2160 @ 60 FPS...
+FILM case title_only args { "film_case": "title_only", "film_log": "/Users/tharunmaheswararao/Documents/csye7270/walker-tinknockout-tharun-m/youtube/claude-liam-walker-tinknockout-tharun-m-a10-walkthrough/evidence/runs/capture/save_corrupt", "save-path": "/Users/tharunmaheswararao/Documents/csye7270/scratch-home-film1/savecases/corrupt/tin_knockout_save.json" }
+FILM user_data_dir /Users/tharunmaheswararao/Documents/csye7270/scratch-home-film1/Library/Application Support/Godot/app_userdata/walker-tinknockout
+FILM save path /Users/tharunmaheswararao/Documents/csye7270/scratch-home-film1/savecases/corrupt/tin_knockout_save.json exists true best <null> warning 'save file /Users/tharunmaheswararao/Documents/csye7270/scratch-home-film1/savecases/corrupt/tin_knockout_save.json is damaged (not valid JSON (line 0: Expected '}')); playing with no best until a new one is set'
+FILM title text: No best yet
+FILM title_only: PASS  at tick 305 frame 304
+Done recording movie at path: /private/tmp/claude-501/s/459297457493/scratchpad/frames/save_corrupt/frame.png
+10 frames at 60 FPS (movie length: 00:00:00:10), recorded in 00:04:01 (0% of real-time speed).
+take save_corrupt
+png frames 308 (first index 0)
+decoded (width,height,frames) 3840,2160,308
+wav duration 5.133333
+mp4 /Users/tharunmaheswararao/Documents/csye7270/walker-tinknockout-tharun-m/youtube/claude-liam-walker-tinknockout-tharun-m-a10-walkthrough/capture/save_corrupt-4k60.mp4
+sha256 f5033744d6950e3fb83b401cff1fccc51ae79b7f2bb823da3c57854efac187bb
+bytes 2102608
+exit 0
+png frames: 308
+Movie Maker mode enabled, recording movie in 3840×2160 @ 60 FPS...
+FILM case title_only args { "film_case": "title_only", "film_log": "/Users/tharunmaheswararao/Documents/csye7270/walker-tinknockout-tharun-m/youtube/claude-liam-walker-tinknockout-tharun-m-a10-walkthrough/evidence/runs/capture/save_newer", "save-path": "/Users/tharunmaheswararao/Documents/csye7270/scratch-home-film1/savecases/newer/tin_knockout_save.json" }
+FILM user_data_dir /Users/tharunmaheswararao/Documents/csye7270/scratch-home-film1/Library/Application Support/Godot/app_userdata/walker-tinknockout
+FILM save path /Users/tharunmaheswararao/Documents/csye7270/scratch-home-film1/savecases/newer/tin_knockout_save.json exists true best <null> warning 'save file version 2 is newer than this game's 1; it will not be overwritten'
+FILM title text: No best yet
+FILM title_only: PASS  at tick 305 frame 304
+Done recording movie at path: /private/tmp/claude-501/s/459297457493/scratchpad/frames/save_newer/frame.png
+117 frames at 60 FPS (movie length: 00:00:01:57), recorded in 00:04:01 (0% of real-time speed).
+take save_newer
+png frames 308 (first index 0)
+decoded (width,height,frames) 3840,2160,308
+wav duration 5.133333
+mp4 /Users/tharunmaheswararao/Documents/csye7270/walker-tinknockout-tharun-m/youtube/claude-liam-walker-tinknockout-tharun-m-a10-walkthrough/capture/save_newer-4k60.mp4
+sha256 b6e3e19cfa922bc138633eec2e7e15b73be03c67e8b6d40231f938958d7747fd
+bytes 2037533
+exit 0
+png frames: 240
+ERROR: 2 resources still in use at exit (run with --verbose for details).
+Movie Maker mode enabled, recording movie in 1280×720 @ 60 FPS...
+Done recording movie at path: /private/tmp/claude-501/s/459297457493/scratchpad/frames/export/frame.png
+227 frames at 60 FPS (movie length: 00:00:03:47), recorded in 00:01:01 (4% of real-time speed).
+take export
+png frames 240 (first index 0)
+decoded (width,height,frames) 1280,720,240
+wav duration 4.000000
+mp4 /Users/tharunmaheswararao/Documents/csye7270/walker-tinknockout-tharun-m/youtube/claude-liam-walker-tinknockout-tharun-m-a10-walkthrough/capture/export-4k60.mp4
+sha256 c33a2d67afef348d709b830af0cfd1927646f167f32eac20d0a5401f5dd65fc1
+bytes 286197
+ALL TAKES DONE

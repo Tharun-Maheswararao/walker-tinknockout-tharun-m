@@ -1,0 +1,19 @@
+# Read-only check of the final export, 2026-12-18 12:04 EST. Unzipped into a scratch folder; build/ untouched.
+$ shasum -a 256 build/macos/TinKnockout.zip
+f60de182f51fd13a9f852b282596525abe459f19d5623afa2b8b56b29bcf9ed0  build/macos/TinKnockout.zip
+$ ls -l build/macos/TinKnockout.zip
+66655976 Dec 17 21:44 build/macos/TinKnockout.zip
+$ file <app>/Contents/MacOS/<binary>
+walker-tinknockout.app/Contents/MacOS/walker-tinknockout: Mach-O universal binary with 2 architectures: [x86_64:Mach-O 64-bit executable x86_64] [arm64]
+walker-tinknockout.app/Contents/MacOS/walker-tinknockout (for architecture x86_64):	Mach-O 64-bit executable x86_64
+walker-tinknockout.app/Contents/MacOS/walker-tinknockout (for architecture arm64):	Mach-O 64-bit executable arm64
+$ shasum -a 256 <binary>
+23e5dc1b88a4f225a3e1e6b868d80b61a9a4238d8cfd1bd10b23b3e7bc74ee6d  walker-tinknockout.app/Contents/MacOS/walker-tinknockout
+$ codesign -dv <app>
+Identifier=edu.northeastern.csye7270.tinknockout
+Format=app bundle with Mach-O universal (x86_64 arm64)
+CodeDirectory v=20500 size=643046 flags=0x10002(adhoc,runtime) hashes=20084+7 location=embedded
+Signature=adhoc
+TeamIdentifier=not set
+$ diff -rq <unzipped final> build/macos/unzipped   (empty = identical)
+Note: evidence/a10/export/app-inspection.txt records the earlier zip (953b842d…, from 734b59d); this file covers the final zip.

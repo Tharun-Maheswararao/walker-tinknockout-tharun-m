@@ -1,0 +1,27 @@
+EVENT tick 95 frame 94 fight_f -1: round 1 INTRO
+EVENT tick 117 frame 116 fight_f -1: F2: Rivet AI overlay on
+EVENT tick 272 frame 272 fight_f 101: HIT rivet jab blocked true -> bolt hp 98.6 (state BLOCK) | rivet choice idle retreating false
+EVENT tick 273 frame 272 fight_f 102: HP bolt 100.0 -> 98.6 (state BLOCK)
+EVENT tick 317 frame 317 fight_f 146: HIT rivet jab blocked true -> bolt hp 97.2 (state BLOCK) | rivet choice idle retreating false
+EVENT tick 318 frame 317 fight_f 147: HP bolt 98.6 -> 97.2 (state BLOCK)
+EVENT tick 366 frame 366 fight_f 195: HIT rivet cutlass blocked true -> bolt hp 94.6 (state BLOCK) | rivet choice idle retreating false
+EVENT tick 367 frame 366 fight_f 196: HP bolt 97.2 -> 94.6 (state BLOCK)
+EVENT tick 407 frame 407 fight_f 236: HIT rivet jab blocked true -> bolt hp 93.2 (state BLOCK) | rivet choice idle retreating false
+EVENT tick 408 frame 407 fight_f 237: HP bolt 94.6 -> 93.2 (state BLOCK)
+EVENT tick 452 frame 452 fight_f 281: HIT rivet jab blocked true -> bolt hp 91.8 (state BLOCK) | rivet choice idle retreating false
+EVENT tick 453 frame 452 fight_f 282: HP bolt 93.2 -> 91.8 (state BLOCK)
+EVENT tick 494 frame 493 fight_f 323: Rivet retreating (wind 13.1); waiting 40 ticks
+EVENT tick 497 frame 497 fight_f 326: HIT rivet jab blocked false -> bolt hp 84.8 (state HURT) | rivet choice retreat retreating true
+EVENT tick 498 frame 497 fight_f 327: HP bolt 91.8 -> 84.8 (state HURT)
+EVENT tick 534 frame 533 fight_f 363: before restart: retreating true wind 12.3 choice retreat
+EVENT tick 538 frame 537 fight_f 363: paused: pause menu, Resume focused
+EVENT tick 674 frame 673 fight_f -1: Restart round: round_state 1 retreating false cooldown 0.60 rivet wind 100.0
+EVENT tick 750 frame 749 fight_f 0: HP bolt 84.8 -> 100.0 (state IDLE)
+EVENT tick 851 frame 851 fight_f 101: HIT rivet jab blocked false -> bolt hp 93.0 (state HURT) | rivet choice idle retreating false
+EVENT tick 852 frame 851 fight_f 102: HP bolt 100.0 -> 93.0 (state HURT)
+EVENT tick 896 frame 896 fight_f 146: HIT rivet jab blocked false -> bolt hp 86.0 (state HURT) | rivet choice idle retreating false
+EVENT tick 897 frame 896 fight_f 147: HP bolt 93.0 -> 86.0 (state HURT)
+EVENT tick 900 frame 899 fight_f 150: restarted round, FIGHT tick 150: choice idle retreating false
+EVENT tick 1065 frame 1064 fight_f 150: Quit to title: title, focus StartButton
+EVENT tick 1249 frame 1248 fight_f 150: Quit focused; pressing Enter (a real quit)
+EVENT tick 1249 frame 1248 fight_f 150: guard: foreign mouse motion events 0; driver key events not seen by _input 0

@@ -1,0 +1,10 @@
+{"down":true,"fight_tick_next":0,"key":"ENTER","process_frame":90,"round":0,"tick":91}
+{"down":false,"fight_tick_next":0,"key":"ENTER","process_frame":92,"round":0,"tick":93}
+{"down":true,"fight_tick_next":0,"key":"F2","process_frame":114,"round":1,"tick":115}
+{"down":false,"fight_tick_next":0,"key":"F2","process_frame":116,"round":1,"tick":117}
+{"down":true,"fight_tick_next":89,"key":"I","process_frame":258,"round":2,"tick":259}
+{"down":false,"fight_tick_next":324,"key":"I","process_frame":493,"round":2,"tick":494}
+{"down":true,"fight_tick_next":364,"key":"ESC","process_frame":533,"round":2,"tick":534}
+{"down":false,"fight_tick_next":364,"key":"ESC","process_frame":535,"round":2,"tick":536}
+{"down":true,"fight_tick_next":384,"key":"DOWN","process_frame":627,"round":2,"tick":628}
+{"down":false,"fight_tick_next":386,"key":"DOWN","process_frame":629,"round":2,"tick":630}

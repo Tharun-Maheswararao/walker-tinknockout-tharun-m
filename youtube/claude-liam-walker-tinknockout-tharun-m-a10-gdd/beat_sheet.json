@@ -1,0 +1,4810 @@
+{
+  "metadata": {
+    "title": "Tin Knockout, the Design Contract",
+    "slug": "claude-liam-walker-tinknockout-tharun-m-a10-gdd",
+    "topic": "WALKER · GAME DESIGN DOCUMENT · ASSIGNMENT 10",
+    "kind": "godot-gdd",
+    "playlist": "Walker",
+    "brand": "claude-liam",
+    "audience": "CSYE 7270 reviewers and Walker users",
+    "register": "Teardown",
+    "engine": "kokoro",
+    "voice": "am_onyx",
+    "voice_kokoro": "am_onyx",
+    "palette": "claude",
+    "style_preset": "claude",
+    "aspect_ratio": "16:9",
+    "captions": false,
+    "channel_title": "@NikBearBrown",
+    "channel": "@NikBearBrown",
+    "presenter": "Liam (in for Bear)",
+    "persona": "Liam (in for Bear)",
+    "episode_id": "walker-tinknockout-tharun-m-a10-gdd",
+    "mode": "walker",
+    "greeting_note": "Ciao (Italian); earlier Tin Knockout reels used Merhaba and Hola. Wagwan is Bear's only.",
+    "game": {
+      "name": "walker-tinknockout-tharun-m",
+      "revision": "2c48f55",
+      "documents_revision": "e29ac3c",
+      "godot_path": "godot",
+      "engine_version": "4.7.2.stable.official.ed1daf0bf",
+      "renderer": "Forward+ (Vulkan/MoltenVK)",
+      "gdd_sha256": "a4636abe00e0f30d5d6c74d466459af936892c84765d9cb380fb811e9a4ecb64"
+    },
+    "student": "Tharun Maheswararao",
+    "course": "CSYE 7270 Fall 2026 · Assignment 10 · Film 2",
+    "narration_author": "Claude (AI-written v1, 2026-12-17); approved by Tharun as is, no edits",
+    "note": "godot-gdd walker film of GDD.md v2.0. Game source shown: 2c48f55. Three Movie Maker captures with scripted input (Input.parse_input_event only) on a git-archive copy, HOME=scratch-home-film2. B00 is an illustrative reconstruction; editor and reading views are labelled reconstructions.",
+    "build": {
+      "at": "2026-12-18T14:11:13",
+      "cut": "master",
+      "filled": 36,
+      "of": 36,
+      "slates": [],
+      "skin_warnings": []
+    }
+  },
+  "beats": [
+    {
+      "beat_id": "B00",
+      "act": "ASK",
+      "role_note": "COLD OPEN / walker B00 — ClaudeComposerAsk. Illustrative reconstruction, not a transcript.",
+      "narration_text": "Ciao, this is Liam, in for Bear. Today, the last assignment of Tin Knockout, Tharun Maheswararao's game about tin wind-up toys who fight in a toy shop after closing time. This is the second of two final-project films. The first shows what the game does. This one asks why it's specified the way it is. The prompt on screen is an illustrative reconstruction, not a saved transcript.",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "remotion",
+        "motion": "type-on",
+        "show": [
+          {
+            "at": "0.10",
+            "event": "composer types the reconstructed Walker ask; output lines land"
+          }
+        ],
+        "anchors": [],
+        "remotion": {
+          "pattern": "ClaudeComposerAsk",
+          "props": {
+            "greeting": "Ciao, Liam",
+            "topic": "WALKER · GAME DESIGN DOCUMENT · ASSIGNMENT 10",
+            "segment": "walker-tinknockout-tharun-m",
+            "command": "Please use Walker to convert my game design document about tin wind-up toys who fight in a toy shop after closing time into a finished macOS build, and keep what is proposed, built, tested and still mine to decide visibly apart.",
+            "runningText": "reading the design document…",
+            "output": [
+              "■ walker-tinknockout-tharun-m  ·  Godot 4.7.2  ·  Forward+  ·  game source 2c48f55",
+              "  GDD.md v2.0   Status at A10  ·  35 rows  ·  4 labels",
+              "  build/macos/TinKnockout.zip   SHA-256 f60de182…cf9ed0",
+              "  RECONSTRUCTED PROMPT — illustrative, not a transcript"
+            ],
+            "durationSeconds": 20.8
+          },
+          "rendered": {
+            "out": "media/B00.mp4",
+            "at": "2026-12-18T17:11:07.077318+00:00"
+          }
+        },
+        "cue_template": {
+          "show": [
+            {
+              "at": "0.10",
+              "event": "composer types the reconstructed Walker ask; output lines land"
+            }
+          ],
+          "cues": []
+        }
+      },
+      "engine": "kokoro",
+      "voice": "am_onyx",
+      "actual_duration_s": 20.8,
+      "audio_file": "mp3/beat-B00.mp3",
+      "render_duration_s": 20.8,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B00.mp4",
+        "filled_by": "remotion:ClaudeComposerAsk",
+        "at": "2026-12-18T14:11:13"
+      }
+    },
+    {
+      "beat_id": "B01",
+      "act": "BLUF",
+      "role_note": "walker B01 — the hesitant writer. The correction is the film's claim: the GDD is not a description of a finished game but a ledger of promises in four states.",
+      "narration_text": "Here's the frame. Tin Knockout's design document sorts every promise four ways: proposed, implemented, tested, or Tharun's call. Most of the six-night game is still a proposal. This film checks every label against the game.",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "remotion",
+        "motion": "hold",
+        "show": [
+          {
+            "at": "0.10",
+            "event": "writer types; \"describes the finished game.\" struck, corrected to \"sorts every promise four ways:\""
+          }
+        ],
+        "anchors": [],
+        "remotion": {
+          "pattern": "BrutalistHesitantWriter",
+          "props": {
+            "text": "Tin Knockout's design document\ndescribes the finished game.\nProposed, implemented, tested,\nor Tharun's call.",
+            "triggerWords": "describes the finished game.",
+            "replacementWords": "sorts every promise four ways:",
+            "charMs": 10,
+            "mistakeRate": 2,
+            "hesitateBetween": 4,
+            "seed": "claude-liam-walker-tinknockout-tharun-m-a10-gdd",
+            "face": "serif",
+            "fontSize": 118,
+            "lineSpacing": 2.2,
+            "align": "left",
+            "ink": "#2b2118",
+            "durationSeconds": 13.49
+          },
+          "rendered": {
+            "out": "media/B01.mp4",
+            "at": "2026-12-18T17:11:38.428855+00:00"
+          }
+        },
+        "cue_template": {
+          "show": [
+            {
+              "at": "0.10",
+              "event": "writer types; \"describes the finished game.\" struck, corrected to \"sorts every promise four ways:\""
+            }
+          ],
+          "cues": []
+        }
+      },
+      "engine": "kokoro",
+      "voice": "am_onyx",
+      "lead_silence_s": 0.8,
+      "actual_duration_s": 13.49,
+      "audio_file": "mp3/beat-B01.mp3",
+      "voice_duration_s": 12.69,
+      "lead_silence_baked": true,
+      "render_duration_s": 13.5,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B01.mp4",
+        "filled_by": "remotion:BrutalistHesitantWriter",
+        "at": "2026-12-18T14:11:13"
+      }
+    },
+    {
+      "beat_id": "B02",
+      "act": "BODY",
+      "role_note": "The four labels, as GDD v2.0 defines them.",
+      "narration_text": "Version two of the design document, written for this assignment, replaced two old marks, built and planned, with four labels. Proposed: designed, not in the game. Implemented: in the game, but no test checks it. Tested: a named automated check covers it. And human decision pending: a call only Tharun can make. Notice what Tested buys. The rule holds for the cases tested. Not that it feels right.",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "remotion",
+        "motion": "hold",
+        "show": [
+          {
+            "at": "0.00",
+            "event": "excerpt lines 17-20 and status banner"
+          },
+          {
+            "at": "5.59",
+            "event": "card 1 lights: Proposed"
+          },
+          {
+            "at": "7.36",
+            "event": "card 2 lights: Implemented"
+          },
+          {
+            "at": "10.01",
+            "event": "card 3 lights: Tested"
+          },
+          {
+            "at": "12.37",
+            "event": "card 4 lights: Human decision pending"
+          }
+        ],
+        "anchors": [
+          [
+            "p",
+            "Proposed: designed"
+          ],
+          [
+            "i",
+            "Implemented: in the game"
+          ],
+          [
+            "t",
+            "Tested: a named"
+          ],
+          [
+            "h",
+            "human decision pending"
+          ]
+        ],
+        "remotion": {
+          "pattern": "GodotDesignBoard",
+          "props": {
+            "title": "Four labels, one table",
+            "section": "How to read this document",
+            "excerpt": "> - *Proposed*: designed here, not in the game. Its numbers are starting values that playtests would tune.\n> - **Implemented**: in the game at tag `a10`, but no automated test checks it. Seen in play, or not at all.\n> - **Tested**: in the game, and a named automated check covers it. That shows the rule holds for the cases tested, not that it feels right.\n> - **Human decision pending**: needs a decision or a judgement from me (Tharun) that no check can make.",
+            "source": "Excerpt: GDD.md lines 17–20 · GDD.md v2.0 at e29ac3c · game source 2c48f55",
+            "status": "COMPARISON · the four labels of GDD v2.0",
+            "visualLabel": "Explanation (paraphrase) — the exact words are at left",
+            "layout": "cards",
+            "cards": [
+              {
+                "label": "Proposed",
+                "text": "designed, not in the game"
+              },
+              {
+                "label": "Implemented",
+                "text": "in the game; no test checks it"
+              },
+              {
+                "label": "Tested",
+                "text": "a named automated check covers it"
+              },
+              {
+                "label": "Human decision pending",
+                "text": "a call only Tharun can make"
+              }
+            ],
+            "cues": [
+              {
+                "at": 5.59,
+                "card": 0
+              },
+              {
+                "at": 7.36,
+                "card": 1
+              },
+              {
+                "at": 10.01,
+                "card": 2
+              },
+              {
+                "at": 12.37,
+                "card": 3
+              }
+            ],
+            "image": "",
+            "durationSeconds": 20.03
+          },
+          "rendered": {
+            "out": "media/B02.mp4",
+            "at": "2026-12-18T17:12:26.465152+00:00"
+          }
+        },
+        "cue_times": {
+          "p": 5.59,
+          "i": 7.36,
+          "t": 10.01,
+          "h": 12.37
+        },
+        "cue_template": {
+          "show": [
+            {
+              "at": "0.00",
+              "event": "excerpt lines 17-20 and status banner"
+            },
+            {
+              "at": "p",
+              "event": "card 1 lights: Proposed"
+            },
+            {
+              "at": "i",
+              "event": "card 2 lights: Implemented"
+            },
+            {
+              "at": "t",
+              "event": "card 3 lights: Tested"
+            },
+            {
+              "at": "h",
+              "event": "card 4 lights: Human decision pending"
+            }
+          ],
+          "cues": [
+            {
+              "at": "p",
+              "card": 0
+            },
+            {
+              "at": "i",
+              "card": 1
+            },
+            {
+              "at": "t",
+              "card": 2
+            },
+            {
+              "at": "h",
+              "card": 3
+            }
+          ]
+        }
+      },
+      "engine": "kokoro",
+      "voice": "am_onyx",
+      "design_status": "comparison",
+      "actual_duration_s": 20.03,
+      "audio_file": "mp3/beat-B02.mp3",
+      "render_duration_s": 20.033333333333335,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B02.mp4",
+        "filled_by": "remotion:GodotDesignBoard",
+        "at": "2026-12-18T14:11:13"
+      }
+    },
+    {
+      "beat_id": "B03",
+      "act": "BODY",
+      "role_note": "The status table counted; the labels are Claude's unreviewed draft.",
+      "narration_text": "Count the table. Thirty-five rows. Seventeen tested, three of them only in part. Five implemented. Seven waiting on a human. Six proposed. And read the line on screen: Claude drafted these labels from the tests, and Tharun hasn't reviewed them yet. So every label in this film is a claim with its evidence beside it, not a signed-off fact.",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "remotion",
+        "motion": "hold",
+        "show": [
+          {
+            "at": "0.00",
+            "event": "excerpt lines 22-22 and status banner"
+          },
+          {
+            "at": "1.19",
+            "event": "card 1 lights: Tested"
+          },
+          {
+            "at": "3.57",
+            "event": "card 2 lights: Implemented"
+          },
+          {
+            "at": "4.16",
+            "event": "card 3 lights: Human decision pending"
+          },
+          {
+            "at": "5.65",
+            "event": "card 4 lights: Proposed"
+          }
+        ],
+        "anchors": [
+          [
+            "t",
+            "Seventeen tested"
+          ],
+          [
+            "i",
+            "Five implemented"
+          ],
+          [
+            "h",
+            "Seven waiting"
+          ],
+          [
+            "p",
+            "Six proposed"
+          ]
+        ],
+        "remotion": {
+          "pattern": "GodotDesignBoard",
+          "props": {
+            "title": "The table, counted",
+            "section": "How to read this document",
+            "excerpt": "> Numbers for implemented features are copied from the code (`godot/fighter/fighter.gd`). The [status table](#status-at-a10) lists every feature with an ID, and the evidence for its label. Labels were drafted by Claude from the tests at `2c48f55`; I have not yet reviewed them.",
+            "source": "Excerpt: GDD.md lines 22–22 · GDD.md v2.0 at e29ac3c · game source 2c48f55",
+            "status": "COMPARISON · 35 rows, F01–F34 and F19b",
+            "visualLabel": "Counted from GDD.md lines 46–80 (status column)",
+            "layout": "cards",
+            "cards": [
+              {
+                "label": "Tested",
+                "text": "17 rows (3 only in part: F20, F23, F24)"
+              },
+              {
+                "label": "Implemented",
+                "text": "5 rows"
+              },
+              {
+                "label": "Human decision pending",
+                "text": "7 rows"
+              },
+              {
+                "label": "Proposed",
+                "text": "6 rows"
+              }
+            ],
+            "cues": [
+              {
+                "at": 1.19,
+                "card": 0
+              },
+              {
+                "at": 3.57,
+                "card": 1
+              },
+              {
+                "at": 4.16,
+                "card": 2
+              },
+              {
+                "at": 5.65,
+                "card": 3
+              }
+            ],
+            "image": "",
+            "durationSeconds": 17.56
+          },
+          "rendered": {
+            "out": "media/B03.mp4",
+            "at": "2026-12-18T17:08:56.985302+00:00"
+          }
+        },
+        "cue_times": {
+          "t": 1.19,
+          "i": 3.57,
+          "h": 4.16,
+          "p": 5.65
+        },
+        "cue_template": {
+          "show": [
+            {
+              "at": "0.00",
+              "event": "excerpt lines 22-22 and status banner"
+            },
+            {
+              "at": "t",
+              "event": "card 1 lights: Tested"
+            },
+            {
+              "at": "i",
+              "event": "card 2 lights: Implemented"
+            },
+            {
+              "at": "h",
+              "event": "card 3 lights: Human decision pending"
+            },
+            {
+              "at": "p",
+              "event": "card 4 lights: Proposed"
+            }
+          ],
+          "cues": [
+            {
+              "at": "t",
+              "card": 0
+            },
+            {
+              "at": "i",
+              "card": 1
+            },
+            {
+              "at": "h",
+              "card": 2
+            },
+            {
+              "at": "p",
+              "card": 3
+            }
+          ]
+        }
+      },
+      "engine": "kokoro",
+      "voice": "am_onyx",
+      "design_status": "comparison",
+      "actual_duration_s": 17.56,
+      "audio_file": "mp3/beat-B03.mp3",
+      "render_duration_s": 17.566666666666666,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B03.mp4",
+        "filled_by": "remotion:GodotDesignBoard",
+        "at": "2026-12-18T14:11:13"
+      }
+    },
+    {
+      "beat_id": "B04",
+      "act": "BODY",
+      "role_note": "The document disagrees with itself; the film flags it and edits nothing.",
+      "narration_text": "Now the honest part. The document disagrees with itself. Its header still says version one point oh, and the GL Compatibility renderer. Section ten says Forward plus, which is what ships. Section three still calls the pause screen resume only, while row F two lists three buttons, tested. The status table is the A ten layer, and the body keeps its old marks. This film flags them and edits nothing. Fixing them is Tharun's call.",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "remotion",
+        "motion": "hold",
+        "show": [
+          {
+            "at": "0.00",
+            "event": "excerpt lines 11-12 and status banner"
+          },
+          {
+            "at": "3.54",
+            "event": "card 1 lights: Line 15"
+          },
+          {
+            "at": "6.20",
+            "event": "card 2 lights: §10, line 555"
+          },
+          {
+            "at": "8.86",
+            "event": "card 3 lights: §3, line 149"
+          },
+          {
+            "at": "11.82",
+            "event": "card 4 lights: F02, line 47"
+          }
+        ],
+        "anchors": [
+          [
+            "v",
+            "version one point oh"
+          ],
+          [
+            "r",
+            "Section ten says"
+          ],
+          [
+            "s",
+            "Section three still"
+          ],
+          [
+            "f",
+            "row F two"
+          ]
+        ],
+        "remotion": {
+          "pattern": "GodotDesignBoard",
+          "props": {
+            "title": "The document disagrees with itself",
+            "section": "Header table (v1.0, never updated)",
+            "excerpt": "| **Version** | 1.0 · 2026-10-19 |\n| **Engine** | Godot 4.7.2 (GDScript, GL Compatibility renderer) |",
+            "source": "Excerpt: GDD.md lines 11–12 · GDD.md v2.0 at e29ac3c · game source 2c48f55",
+            "status": "COMPARISON · stale header and body marks vs the A10 status table",
+            "visualLabel": "Other GDD lines, quoted in short — nothing here was edited",
+            "layout": "cards",
+            "cards": [
+              {
+                "label": "Line 15",
+                "text": "Version 2.0 (2026-12-17, Assignment 10)"
+              },
+              {
+                "label": "§10, line 555",
+                "text": "Forward+ on Vulkan, since A5"
+              },
+              {
+                "label": "§3, line 149",
+                "text": "Pause: Built (resume only)"
+              },
+              {
+                "label": "F02, line 47",
+                "text": "Resume, Restart round, Quit to title — Tested"
+              }
+            ],
+            "cues": [
+              {
+                "at": 3.54,
+                "card": 0
+              },
+              {
+                "at": 6.2,
+                "card": 1
+              },
+              {
+                "at": 8.86,
+                "card": 2
+              },
+              {
+                "at": 11.82,
+                "card": 3
+              }
+            ],
+            "image": "",
+            "durationSeconds": 22.17
+          },
+          "rendered": {
+            "out": "media/B04.mp4",
+            "at": "2026-12-18T17:13:18.821494+00:00"
+          }
+        },
+        "cue_times": {
+          "v": 3.54,
+          "r": 6.2,
+          "s": 8.86,
+          "f": 11.82
+        },
+        "cue_template": {
+          "show": [
+            {
+              "at": "0.00",
+              "event": "excerpt lines 11-12 and status banner"
+            },
+            {
+              "at": "v",
+              "event": "card 1 lights: Line 15"
+            },
+            {
+              "at": "r",
+              "event": "card 2 lights: §10, line 555"
+            },
+            {
+              "at": "s",
+              "event": "card 3 lights: §3, line 149"
+            },
+            {
+              "at": "f",
+              "event": "card 4 lights: F02, line 47"
+            }
+          ],
+          "cues": [
+            {
+              "at": "v",
+              "card": 0
+            },
+            {
+              "at": "r",
+              "card": 1
+            },
+            {
+              "at": "s",
+              "card": 2
+            },
+            {
+              "at": "f",
+              "card": 3
+            }
+          ]
+        }
+      },
+      "engine": "kokoro",
+      "voice": "am_onyx",
+      "design_status": "comparison",
+      "actual_duration_s": 22.17,
+      "audio_file": "mp3/beat-B04.mp3",
+      "render_duration_s": 22.2,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B04.mp4",
+        "filled_by": "remotion:GodotDesignBoard",
+        "at": "2026-12-18T14:11:13"
+      }
+    },
+    {
+      "beat_id": "B05",
+      "act": "BODY",
+      "role_note": "§1–2: the hook, and the difference between a tested rule and an arithmetic claim.",
+      "narration_text": "Sections one and two carry the hook. Knocked out is also what a wind-up toy does when it runs down. Every action costs wind, even walking. Then the key claim, on screen: one full spring can't knock out a full-health opponent. Notice what kind of claim it is. Fifty-nine damage at best is arithmetic from the attack table, not a measured fight. The costs are tested. The forced rewind is a calculation.",
+      "shot": {
+        "type": "STILL",
+        "source": "own",
+        "motion": "hold",
+        "show": [
+          {
+            "at": "0.00",
+            "event": "excerpt lines 115-115 and status banner"
+          },
+          {
+            "at": "5.36",
+            "event": "card 1 lights: Wind costs"
+          },
+          {
+            "at": "13.28",
+            "event": "card 2 lights: \"About 59 damage\""
+          }
+        ],
+        "anchors": [
+          [
+            "c0",
+            "Every action costs wind"
+          ],
+          [
+            "c1",
+            "Fifty-nine damage"
+          ]
+        ],
+        "remotion": {
+          "pattern": "GodotDesignBoard",
+          "props": {
+            "title": "The hook: a spring, not a health bar",
+            "section": "2. Concept",
+            "excerpt": "One full spring can't knock out a full-health opponent. With 100 wind the best you can deal is about 59 damage (88 if every hit lands while they are stalled). So **every round forces at least one rewind**, and the fight becomes a series of small bets: *spend now, or step back and wind?*",
+            "source": "Excerpt: GDD.md lines 115–115 · GDD.md v2.0 at e29ac3c · game source 2c48f55",
+            "status": "COMPARISON · rule TESTED (F04) · \"59 damage\" is arithmetic",
+            "visualLabel": "HELD FRAME · SCRIPTED INPUT · game source 2c48f55 · F3 overlay on",
+            "layout": "image",
+            "cards": [
+              {
+                "label": "Wind costs",
+                "text": "Tested (F04)"
+              },
+              {
+                "label": "\"About 59 damage\"",
+                "text": "arithmetic, not a measured fight"
+              }
+            ],
+            "cues": [
+              {
+                "at": 5.36,
+                "card": 0
+              },
+              {
+                "at": 13.28,
+                "card": 1
+              }
+            ],
+            "image": "media/stills/B05.jpg",
+            "durationSeconds": 20.37
+          },
+          "rendered": {
+            "out": "media/B05.mp4",
+            "at": "2026-12-18T18:28:07.621939+00:00"
+          }
+        },
+        "typecheck": {
+          "embedded_image": "media/stills/B05.jpg",
+          "mask": [
+            1676,
+            545,
+            3629,
+            1285
+          ],
+          "checked_by": "_tools/selfcheck.py -> _qc/SELFCHECK.md"
+        },
+        "cue_times": {
+          "c0": 5.36,
+          "c1": 13.28
+        },
+        "cue_template": {
+          "show": [
+            {
+              "at": "0.00",
+              "event": "excerpt lines 115-115 and status banner"
+            },
+            {
+              "at": "c0",
+              "event": "card 1 lights: Wind costs"
+            },
+            {
+              "at": "c1",
+              "event": "card 2 lights: \"About 59 damage\""
+            }
+          ],
+          "cues": [
+            {
+              "at": "c0",
+              "card": 0
+            },
+            {
+              "at": "c1",
+              "card": 1
+            }
+          ]
+        }
+      },
+      "engine": "kokoro",
+      "voice": "am_onyx",
+      "design_status": "comparison",
+      "actual_duration_s": 20.37,
+      "audio_file": "mp3/beat-B05.mp3",
+      "render_duration_s": 20.4,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B05.mp4",
+        "filled_by": "remotion:GodotDesignBoard",
+        "at": "2026-12-18T14:11:13"
+      }
+    },
+    {
+      "beat_id": "B06",
+      "act": "BODY",
+      "role_note": "Pillar 1 walked as a causal chain: rule → owner → feedback → check.",
+      "narration_text": "Here's how to read the document: as a chain. Pillar one wants the player always to know their wind. The rule: each quarter-turn of the key is one click, worth ten wind. The owner: one tuning table in fighter dot G D. The feedback: a dial, and a click you can count. The check: test slice confirms one click per ten wind, and none once full. Whether players really count by ear is untested.",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "remotion",
+        "motion": "hold",
+        "show": [
+          {
+            "at": "0.00",
+            "event": "excerpt lines 121-121 and status banner"
+          },
+          {
+            "at": "4.83",
+            "event": "card 1 lights: Rule"
+          },
+          {
+            "at": "8.34",
+            "event": "card 2 lights: Owner"
+          },
+          {
+            "at": "11.05",
+            "event": "card 3 lights: Feedback"
+          },
+          {
+            "at": "13.75",
+            "event": "card 4 lights: Check"
+          }
+        ],
+        "anchors": [
+          [
+            "r",
+            "The rule"
+          ],
+          [
+            "o",
+            "The owner"
+          ],
+          [
+            "f",
+            "The feedback"
+          ],
+          [
+            "c",
+            "The check"
+          ]
+        ],
+        "remotion": {
+          "pattern": "GodotDesignBoard",
+          "props": {
+            "title": "From pillar to check",
+            "section": "2. Concept · Design pillars",
+            "excerpt": "| **1. Every move costs wind** | The spring is the whole strategy. The player must always know how much wind is left, and spending it must always be a choice. |",
+            "source": "Excerpt: GDD.md lines 121–121 · GDD.md v2.0 at e29ac3c · game source 2c48f55",
+            "status": "OBSERVED · TESTED by test_slice.gd (25/0)",
+            "visualLabel": "Explanation: the chain the document implies",
+            "layout": "flow",
+            "cards": [
+              {
+                "label": "Rule",
+                "text": "one click per quarter-turn = +10 wind"
+              },
+              {
+                "label": "Owner",
+                "text": "one tuning table in fighter.gd"
+              },
+              {
+                "label": "Feedback",
+                "text": "the dial, and a click you can count"
+              },
+              {
+                "label": "Check",
+                "text": "test_slice.gd: one click per 10 wind, none once full"
+              }
+            ],
+            "cues": [
+              {
+                "at": 4.83,
+                "card": 0
+              },
+              {
+                "at": 8.34,
+                "card": 1
+              },
+              {
+                "at": 11.05,
+                "card": 2
+              },
+              {
+                "at": 13.75,
+                "card": 3
+              }
+            ],
+            "image": "",
+            "durationSeconds": 19.99
+          },
+          "rendered": {
+            "out": "media/B06.mp4",
+            "at": "2026-12-18T17:14:06.196095+00:00"
+          }
+        },
+        "cue_times": {
+          "r": 4.83,
+          "o": 8.34,
+          "f": 11.05,
+          "c": 13.75
+        },
+        "cue_template": {
+          "show": [
+            {
+              "at": "0.00",
+              "event": "excerpt lines 121-121 and status banner"
+            },
+            {
+              "at": "r",
+              "event": "card 1 lights: Rule"
+            },
+            {
+              "at": "o",
+              "event": "card 2 lights: Owner"
+            },
+            {
+              "at": "f",
+              "event": "card 3 lights: Feedback"
+            },
+            {
+              "at": "c",
+              "event": "card 4 lights: Check"
+            }
+          ],
+          "cues": [
+            {
+              "at": "r",
+              "card": 0
+            },
+            {
+              "at": "o",
+              "card": 1
+            },
+            {
+              "at": "f",
+              "card": 2
+            },
+            {
+              "at": "c",
+              "card": 3
+            }
+          ]
+        }
+      },
+      "engine": "kokoro",
+      "voice": "am_onyx",
+      "design_status": "observed",
+      "actual_duration_s": 19.99,
+      "audio_file": "mp3/beat-B06.mp3",
+      "render_duration_s": 20.0,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B06.mp4",
+        "filled_by": "remotion:GodotDesignBoard",
+        "at": "2026-12-18T14:11:13"
+      }
+    },
+    {
+      "beat_id": "B07",
+      "act": "BODY",
+      "role_note": "§3: the dashed flow vs the A10 front door.",
+      "narration_text": "Section three walks from boot to the ending, and most of that flow is dashed: a main menu, a night map, story panels, a best-of-three bout with a shop clock. All proposed. What A ten built is the front door: a title menu, and a pause menu with restart round and quit to title. Those two exits matter more than they look. A round can now end without a knockout, and that's exactly where the first audit went looking.",
+      "shot": {
+        "type": "STILL",
+        "source": "own",
+        "motion": "hold",
+        "show": [
+          {
+            "at": "0.00",
+            "event": "excerpt lines 149-149 and status banner"
+          },
+          {
+            "at": "3.55",
+            "event": "card 1 lights: Proposed (F28, F29)"
+          },
+          {
+            "at": "7.91",
+            "event": "card 2 lights: Built at A10"
+          }
+        ],
+        "anchors": [
+          [
+            "c0",
+            "a main menu"
+          ],
+          [
+            "c1",
+            "What A ten built"
+          ]
+        ],
+        "remotion": {
+          "pattern": "GodotDesignBoard",
+          "props": {
+            "title": "Game flow: a front door, not a ladder",
+            "section": "3. Game Flow · Screen by screen",
+            "excerpt": "| **Pause** | Music muffled under a low-pass filter and 10 dB quieter, as if heard from underwater | Resume, restart bout, move list, quit to the map | **Built** (resume only) |",
+            "source": "Excerpt: GDD.md lines 149–149 · GDD.md v2.0 at e29ac3c · game source 2c48f55",
+            "status": "COMPARISON · body says \"resume only\" · F02 TESTED: three buttons",
+            "visualLabel": "HELD FRAME · SCRIPTED INPUT · the A10 pause menu at 2c48f55",
+            "layout": "image",
+            "cards": [
+              {
+                "label": "Proposed (F28, F29)",
+                "text": "main menu, night map, story, best of 3"
+              },
+              {
+                "label": "Built at A10",
+                "text": "title and pause menus (F01, F02 Tested)"
+              }
+            ],
+            "cues": [
+              {
+                "at": 3.55,
+                "card": 0
+              },
+              {
+                "at": 7.91,
+                "card": 1
+              }
+            ],
+            "image": "media/stills/B07.jpg",
+            "durationSeconds": 20.27
+          },
+          "rendered": {
+            "out": "media/B07.mp4",
+            "at": "2026-12-18T18:29:01.294788+00:00"
+          }
+        },
+        "typecheck": {
+          "embedded_image": "media/stills/B07.jpg",
+          "mask": [
+            1676,
+            545,
+            3629,
+            1285
+          ],
+          "checked_by": "_tools/selfcheck.py -> _qc/SELFCHECK.md"
+        },
+        "cue_times": {
+          "c0": 3.55,
+          "c1": 7.91
+        },
+        "cue_template": {
+          "show": [
+            {
+              "at": "0.00",
+              "event": "excerpt lines 149-149 and status banner"
+            },
+            {
+              "at": "c0",
+              "event": "card 1 lights: Proposed (F28, F29)"
+            },
+            {
+              "at": "c1",
+              "event": "card 2 lights: Built at A10"
+            }
+          ],
+          "cues": [
+            {
+              "at": "c0",
+              "card": 0
+            },
+            {
+              "at": "c1",
+              "card": 1
+            }
+          ]
+        }
+      },
+      "engine": "kokoro",
+      "voice": "am_onyx",
+      "design_status": "comparison",
+      "actual_duration_s": 20.27,
+      "audio_file": "mp3/beat-B07.mp3",
+      "render_duration_s": 20.3,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B07.mp4",
+        "filled_by": "remotion:GodotDesignBoard",
+        "at": "2026-12-18T14:11:13"
+      }
+    },
+    {
+      "beat_id": "B08",
+      "act": "BODY",
+      "role_note": "§4: the prop room, played. Clearance measured, look pending.",
+      "narration_text": "Section four lists what exists in an arena. Its three D props from assignment three became a small prop room. The winding key is a rigid body that drops onto the toy box and rests on the lid. Look at how the test was designed. Not \"is it inside the box\", which physics can't fail, but measured clearance: minus one point four millimetres. Remove the lid's collider and three checks fail. Whether it looks at rest is Tharun's call.",
+      "design_status": "comparison",
+      "shot": {
+        "type": "STILL",
+        "source": "own",
+        "motion": "hold",
+        "treatment": "none",
+        "evidence_media": "media/B08.mp4",
+        "show": [
+          {
+            "at": "0.00",
+            "event": "prop_room from movie frame 500, normal speed"
+          },
+          {
+            "at": "15.00",
+            "event": "side card 1: F15 · Tested"
+          },
+          {
+            "at": "16.92",
+            "event": "side card 2: Mutation"
+          },
+          {
+            "at": "19.10",
+            "event": "side card 3: F16 · Human decision pending"
+          }
+        ],
+        "anchors": [
+          [
+            "c",
+            "measured clearance"
+          ],
+          [
+            "m",
+            "Remove the lid"
+          ],
+          [
+            "l",
+            "Whether it looks"
+          ]
+        ],
+        "footage": {
+          "take": "prop_room",
+          "start_frame": 500,
+          "end_frame": null,
+          "title": "The prop room: the A3 props, with physics",
+          "label": "SCRIPTED INPUT · game source 2c48f55 · Movie Maker 4K60",
+          "cards": [
+            {
+              "label": "F15 · Tested",
+              "text": "clearance −0.0014 m"
+            },
+            {
+              "label": "Mutation",
+              "text": "no lid collider → 3 checks fail"
+            },
+            {
+              "label": "F16 · Human decision pending",
+              "text": "does it look at rest?"
+            }
+          ],
+          "played_s": 21.59,
+          "held_s": 0.0,
+          "source_frames": 1800,
+          "movie_frames_used": [
+            500,
+            1795
+          ]
+        },
+        "cue_times": {
+          "c": 15.0,
+          "m": 16.92,
+          "l": 19.1
+        },
+        "cue_template": {
+          "show": [
+            {
+              "at": "0.00",
+              "event": "prop_room from movie frame 500, normal speed"
+            },
+            {
+              "at": "c",
+              "event": "side card 1: F15 · Tested"
+            },
+            {
+              "at": "m",
+              "event": "side card 2: Mutation"
+            },
+            {
+              "at": "l",
+              "event": "side card 3: F16 · Human decision pending"
+            }
+          ],
+          "cues": []
+        }
+      },
+      "engine": "kokoro",
+      "voice": "am_onyx",
+      "actual_duration_s": 21.59,
+      "audio_file": "mp3/beat-B08.mp3",
+      "render_duration_s": 21.6,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B08.mp4",
+        "filled_by": "media",
+        "at": "2026-12-18T14:11:13"
+      }
+    },
+    {
+      "beat_id": "B09",
+      "act": "BODY",
+      "role_note": "§5: the roster — two built, five sketched, numbers untuned.",
+      "narration_text": "Section five is the roster. Every fighter is a wind-up toy with a key on its back, so they all obey the same spring. What changes is one tell, something you can see before the big attack. Two fighters exist: Bolt, and Rivet, the same art recoloured. The other five are concept sketches, and their springs and damage numbers are starting values. Row F thirty-four is blunt: untuned, no playtest yet.",
+      "shot": {
+        "type": "STILL",
+        "source": "own",
+        "motion": "hold",
+        "show": [
+          {
+            "at": "0.00",
+            "event": "excerpt lines 208-208 and status banner"
+          },
+          {
+            "at": "10.26",
+            "event": "card 1 lights: Bolt and Rivet"
+          },
+          {
+            "at": "13.12",
+            "event": "card 2 lights: Five more toys"
+          }
+        ],
+        "anchors": [
+          [
+            "c0",
+            "Two fighters exist"
+          ],
+          [
+            "c1",
+            "The other five"
+          ]
+        ],
+        "remotion": {
+          "pattern": "GodotDesignBoard",
+          "props": {
+            "title": "The roster and its tells",
+            "section": "5. Main Characters",
+            "excerpt": "Every fighter is a wind-up tin toy with a key on its back, so every fighter plays by the same spring rules. What changes is the spring size, the moves, and one **tell**: something you can see before their big attack lands.",
+            "source": "Excerpt: GDD.md lines 208–208 · GDD.md v2.0 at e29ac3c · game source 2c48f55",
+            "status": "COMPARISON · 2 fighters IMPLEMENTED · 5 PROPOSED",
+            "visualLabel": "GDD figure 5 (design): five of seven are concept sketches",
+            "layout": "image",
+            "cards": [
+              {
+                "label": "Bolt and Rivet",
+                "text": "in the game (F20); the AI Tested (F08)"
+              },
+              {
+                "label": "Five more toys",
+                "text": "Proposed (F32); numbers untuned (F34)"
+              }
+            ],
+            "cues": [
+              {
+                "at": 10.26,
+                "card": 0
+              },
+              {
+                "at": 13.12,
+                "card": 1
+              }
+            ],
+            "image": "media/stills/roster.svg",
+            "durationSeconds": 20.27
+          },
+          "rendered": {
+            "out": "media/B09.mp4",
+            "at": "2026-12-18T17:48:30.759762+00:00"
+          }
+        },
+        "typecheck": {
+          "embedded_image": "media/stills/roster.svg",
+          "mask": [
+            1676,
+            545,
+            3629,
+            1285
+          ],
+          "checked_by": "_tools/selfcheck.py -> _qc/SELFCHECK.md"
+        },
+        "cue_times": {
+          "c0": 10.26,
+          "c1": 13.12
+        },
+        "cue_template": {
+          "show": [
+            {
+              "at": "0.00",
+              "event": "excerpt lines 208-208 and status banner"
+            },
+            {
+              "at": "c0",
+              "event": "card 1 lights: Bolt and Rivet"
+            },
+            {
+              "at": "c1",
+              "event": "card 2 lights: Five more toys"
+            }
+          ],
+          "cues": [
+            {
+              "at": "c0",
+              "card": 0
+            },
+            {
+              "at": "c1",
+              "card": 1
+            }
+          ]
+        }
+      },
+      "engine": "kokoro",
+      "voice": "am_onyx",
+      "design_status": "comparison",
+      "actual_duration_s": 20.27,
+      "audio_file": "mp3/beat-B09.mp3",
+      "render_duration_s": 20.3,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B09.mp4",
+        "filled_by": "remotion:GodotDesignBoard",
+        "at": "2026-12-18T14:11:13"
+      }
+    },
+    {
+      "beat_id": "B10",
+      "act": "BODY",
+      "role_note": "§6: the story is entirely proposed; why it is empty in the build.",
+      "narration_text": "Section six is the whole story: a shop closing on Sunday, six nights, a Golden Key. None of it is in the build. No story panel, no night map. Even the document's smallest complete game, priority zero, has nights one to three with their panels. The build stops at night one. So the story stays proposed: a guess about why a player would care, with no test yet.",
+      "shot": {
+        "type": "STILL",
+        "source": "own",
+        "motion": "hold",
+        "show": [
+          {
+            "at": "0.00",
+            "event": "excerpt lines 263-263 and status banner"
+          },
+          {
+            "at": "4.12",
+            "event": "card 1 lights: Six nights"
+          },
+          {
+            "at": "12.14",
+            "event": "card 2 lights: Built"
+          }
+        ],
+        "anchors": [
+          [
+            "c0",
+            "None of it is in the build"
+          ],
+          [
+            "c1",
+            "The build stops"
+          ]
+        ],
+        "remotion": {
+          "pattern": "GodotDesignBoard",
+          "props": {
+            "title": "The story: all proposal",
+            "section": "6. Story · Logline",
+            "excerpt": "In a toy shop that closes for good on Sunday, a half-price tin diver has six nights to fight his way up the shelves, win the Golden Key that never runs down, and wind every toy in the shop for one last, shop-saving night.",
+            "source": "Excerpt: GDD.md lines 263–263 · GDD.md v2.0 at e29ac3c · game source 2c48f55",
+            "status": "PROPOSED · no story panel or night map in the build",
+            "visualLabel": "GDD figure 7: the A2 storyboard (design reference, not footage)",
+            "layout": "image",
+            "cards": [
+              {
+                "label": "Six nights",
+                "text": "Proposed (F28)"
+              },
+              {
+                "label": "Built",
+                "text": "night 1 only, no panels (P0 wants nights 1–3)"
+              }
+            ],
+            "cues": [
+              {
+                "at": 4.12,
+                "card": 0
+              },
+              {
+                "at": 12.14,
+                "card": 1
+              }
+            ],
+            "image": "media/stills/storyboard.png",
+            "durationSeconds": 18.79
+          },
+          "rendered": {
+            "out": "media/B10.mp4",
+            "at": "2026-12-18T17:49:16.180458+00:00"
+          }
+        },
+        "typecheck": {
+          "embedded_image": "media/stills/storyboard.png",
+          "mask": [
+            1676,
+            545,
+            3629,
+            1285
+          ],
+          "checked_by": "_tools/selfcheck.py -> _qc/SELFCHECK.md"
+        },
+        "cue_times": {
+          "c0": 4.12,
+          "c1": 12.14
+        },
+        "cue_template": {
+          "show": [
+            {
+              "at": "0.00",
+              "event": "excerpt lines 263-263 and status banner"
+            },
+            {
+              "at": "c0",
+              "event": "card 1 lights: Six nights"
+            },
+            {
+              "at": "c1",
+              "event": "card 2 lights: Built"
+            }
+          ],
+          "cues": [
+            {
+              "at": "c0",
+              "card": 0
+            },
+            {
+              "at": "c1",
+              "card": 1
+            }
+          ]
+        }
+      },
+      "engine": "kokoro",
+      "voice": "am_onyx",
+      "design_status": "proposed",
+      "actual_duration_s": 18.79,
+      "audio_file": "mp3/beat-B10.mp3",
+      "render_duration_s": 18.8,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B10.mp4",
+        "filled_by": "remotion:GodotDesignBoard",
+        "at": "2026-12-18T14:11:13"
+      }
+    },
+    {
+      "beat_id": "B11",
+      "act": "BODY",
+      "role_note": "§7.2: the vulnerable-state rule that makes winding a bet.",
+      "narration_text": "Section seven is the core: the rules that make the actions interesting. This one carries the design's risk. A hit while rewinding, or while stalled empty, does one and a half times the damage, with a long knockdown. That's what makes winding a bet. But a bet only works if the opponent collects. Hold that thought, because the second audit found a Rivet who didn't.",
+      "shot": {
+        "type": "STILL",
+        "source": "own",
+        "motion": "hold",
+        "show": [
+          {
+            "at": "0.00",
+            "event": "excerpt lines 333-333 and status banner"
+          },
+          {
+            "at": "7.11",
+            "event": "card 1 lights: Rule"
+          },
+          {
+            "at": "15.34",
+            "event": "card 2 lights: Open"
+          }
+        ],
+        "anchors": [
+          [
+            "c0",
+            "one and a half times"
+          ],
+          [
+            "c1",
+            "the second audit"
+          ]
+        ],
+        "remotion": {
+          "pattern": "GodotDesignBoard",
+          "props": {
+            "title": "The bet: rewinding is risky",
+            "section": "7.2 Game mechanics",
+            "excerpt": "- **Vulnerable states hurt more.** A hit while REWIND or EMPTY does **1.5× damage** and a **0.80 s knockdown** instead of the normal 0.32 s stun, with a bigger push and a camera roll.",
+            "source": "Excerpt: GDD.md lines 333–333 · GDD.md v2.0 at e29ac3c · game source 2c48f55",
+            "status": "OBSERVED · TESTED (F04: test_a7_pins P1–P9, test_slice)",
+            "visualLabel": "HELD FRAME · SCRIPTED INPUT · Bolt rewinding, F3 on",
+            "layout": "image",
+            "cards": [
+              {
+                "label": "Rule",
+                "text": "1.5× damage, 0.80 s knockdown on Rewind or Empty"
+              },
+              {
+                "label": "Open",
+                "text": "does Rivet collect? → audit 2"
+              }
+            ],
+            "cues": [
+              {
+                "at": 7.11,
+                "card": 0
+              },
+              {
+                "at": 15.34,
+                "card": 1
+              }
+            ],
+            "image": "media/stills/B11.jpg",
+            "durationSeconds": 17.83
+          },
+          "rendered": {
+            "out": "media/B11.mp4",
+            "at": "2026-12-18T18:43:17.307906+00:00"
+          }
+        },
+        "typecheck": {
+          "embedded_image": "media/stills/B11.jpg",
+          "mask": [
+            1676,
+            545,
+            3629,
+            1285
+          ],
+          "checked_by": "_tools/selfcheck.py -> _qc/SELFCHECK.md"
+        },
+        "cue_times": {
+          "c0": 7.11,
+          "c1": 15.34
+        },
+        "cue_template": {
+          "show": [
+            {
+              "at": "0.00",
+              "event": "excerpt lines 333-333 and status banner"
+            },
+            {
+              "at": "c0",
+              "event": "card 1 lights: Rule"
+            },
+            {
+              "at": "c1",
+              "event": "card 2 lights: Open"
+            }
+          ],
+          "cues": [
+            {
+              "at": "c0",
+              "card": 0
+            },
+            {
+              "at": "c1",
+              "card": 1
+            }
+          ]
+        }
+      },
+      "engine": "kokoro",
+      "voice": "am_onyx",
+      "design_status": "observed",
+      "actual_duration_s": 17.83,
+      "audio_file": "mp3/beat-B11.mp3",
+      "render_duration_s": 17.833333333333332,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B11.mp4",
+        "filled_by": "remotion:GodotDesignBoard",
+        "at": "2026-12-18T14:11:13"
+      }
+    },
+    {
+      "beat_id": "B12",
+      "act": "BODY",
+      "role_note": "§7.3–7.4: one new idea per night; one night built.",
+      "narration_text": "Sections seven point three and seven point four scale the idea up. Each night adds exactly one new idea: a hop, an overwind that creaks before it snaps, pickups from the toy box, a hazard telegraphed a second and a half ahead. Only night one exists, the goldfish bowl, which teaches spend, back off, rewind. Everything after it is a dashed line on this map.",
+      "shot": {
+        "type": "STILL",
+        "source": "own",
+        "motion": "hold",
+        "show": [
+          {
+            "at": "0.00",
+            "event": "excerpt lines 377-377 and status banner"
+          },
+          {
+            "at": "5.39",
+            "event": "card 1 lights: Proposed (F30, F31)"
+          },
+          {
+            "at": "12.27",
+            "event": "card 2 lights: Built"
+          }
+        ],
+        "anchors": [
+          [
+            "c0",
+            "a hop"
+          ],
+          [
+            "c1",
+            "Only night one"
+          ]
+        ],
+        "remotion": {
+          "pattern": "GodotDesignBoard",
+          "props": {
+            "title": "Six nights, one built",
+            "section": "7.4 Levels and challenges",
+            "excerpt": "| **1 · Mon** | **The Goldfish Bowl** on the counter (**Built**) | Rivet | Spend, back off, rewind. Punish the opponent who stops to wind. | None (the sunken castle is scenery) | Winding-key pickups |",
+            "source": "Excerpt: GDD.md lines 377–377 · GDD.md v2.0 at e29ac3c · game source 2c48f55",
+            "status": "COMPARISON · night 1 IMPLEMENTED · nights 2–6 PROPOSED",
+            "visualLabel": "GDD figure 9 (design): the night map; one of six arenas built",
+            "layout": "image",
+            "cards": [
+              {
+                "label": "Proposed (F30, F31)",
+                "text": "hop, overwind, pickups, hazards"
+              },
+              {
+                "label": "Built",
+                "text": "night 1, the goldfish bowl"
+              }
+            ],
+            "cues": [
+              {
+                "at": 5.39,
+                "card": 0
+              },
+              {
+                "at": 12.27,
+                "card": 1
+              }
+            ],
+            "image": "media/stills/shop-map.svg",
+            "durationSeconds": 19.46
+          },
+          "rendered": {
+            "out": "media/B12.mp4",
+            "at": "2026-12-18T17:50:02.690461+00:00"
+          }
+        },
+        "typecheck": {
+          "embedded_image": "media/stills/shop-map.svg",
+          "mask": [
+            1676,
+            545,
+            3629,
+            1285
+          ],
+          "checked_by": "_tools/selfcheck.py -> _qc/SELFCHECK.md"
+        },
+        "cue_times": {
+          "c0": 5.39,
+          "c1": 12.27
+        },
+        "cue_template": {
+          "show": [
+            {
+              "at": "0.00",
+              "event": "excerpt lines 377-377 and status banner"
+            },
+            {
+              "at": "c0",
+              "event": "card 1 lights: Proposed (F30, F31)"
+            },
+            {
+              "at": "c1",
+              "event": "card 2 lights: Built"
+            }
+          ],
+          "cues": [
+            {
+              "at": "c0",
+              "card": 0
+            },
+            {
+              "at": "c1",
+              "card": 1
+            }
+          ]
+        }
+      },
+      "engine": "kokoro",
+      "voice": "am_onyx",
+      "design_status": "comparison",
+      "actual_duration_s": 19.46,
+      "audio_file": "mp3/beat-B12.mp3",
+      "render_duration_s": 19.466666666666665,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B12.mp4",
+        "filled_by": "remotion:GodotDesignBoard",
+        "at": "2026-12-18T14:11:13"
+      }
+    },
+    {
+      "beat_id": "B13",
+      "act": "BODY",
+      "role_note": "§7.5–7.6: losing, restarting, and player skills as a hypothesis.",
+      "narration_text": "Seven point five draws a line worth keeping. Running out of wind is never a loss. Empty is a punishable stall, so the spring stays a risk you choose. Seven point six lists what a good player is good at: budgeting wind, spacing, rewinding only when it's safe. That table is a guess about learning. Knockout and rematch are tested. Whether players pick these skills up needs a playtest, and none has happened.",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "remotion",
+        "motion": "hold",
+        "show": [
+          {
+            "at": "0.00",
+            "event": "excerpt lines 411-411 and status banner"
+          },
+          {
+            "at": "3.30",
+            "event": "card 1 lights: Not a loss"
+          },
+          {
+            "at": "7.73",
+            "event": "card 2 lights: Skills (7.6)"
+          },
+          {
+            "at": "14.92",
+            "event": "card 3 lights: K.O., rematch, Esc to title"
+          },
+          {
+            "at": "17.97",
+            "event": "card 4 lights: Learned by players?"
+          }
+        ],
+        "anchors": [
+          [
+            "n",
+            "never a loss"
+          ],
+          [
+            "s",
+            "Seven point six"
+          ],
+          [
+            "k",
+            "Knockout and rematch"
+          ],
+          [
+            "p",
+            "needs a playtest"
+          ]
+        ],
+        "remotion": {
+          "pattern": "GodotDesignBoard",
+          "props": {
+            "title": "Not a loss, and what a good player knows",
+            "section": "7.5 Losing or restarting",
+            "excerpt": "**What is not a loss:** running out of wind. EMPTY is a punishable stall, never a defeat. A round can only be lost through health or the clock, so the spring always stays a risk you choose to take.",
+            "source": "Excerpt: GDD.md lines 411–411 · GDD.md v2.0 at e29ac3c · game source 2c48f55",
+            "status": "COMPARISON · K.O. and rematch TESTED · skills a hypothesis",
+            "visualLabel": "Explanation",
+            "layout": "cards",
+            "cards": [
+              {
+                "label": "Not a loss",
+                "text": "running out of wind (Empty) is a stall"
+              },
+              {
+                "label": "Skills (7.6)",
+                "text": "wind budgeting, spacing, safe rewinding"
+              },
+              {
+                "label": "K.O., rematch, Esc to title",
+                "text": "Tested (F07)"
+              },
+              {
+                "label": "Learned by players?",
+                "text": "needs a playtest; none yet"
+              }
+            ],
+            "cues": [
+              {
+                "at": 3.3,
+                "card": 0
+              },
+              {
+                "at": 7.73,
+                "card": 1
+              },
+              {
+                "at": 14.92,
+                "card": 2
+              },
+              {
+                "at": 17.97,
+                "card": 3
+              }
+            ],
+            "image": "",
+            "durationSeconds": 20.2
+          },
+          "rendered": {
+            "out": "media/B13.mp4",
+            "at": "2026-12-18T18:44:03.111908+00:00"
+          }
+        },
+        "cue_times": {
+          "n": 3.3,
+          "s": 7.73,
+          "k": 14.92,
+          "p": 17.97
+        },
+        "cue_template": {
+          "show": [
+            {
+              "at": "0.00",
+              "event": "excerpt lines 411-411 and status banner"
+            },
+            {
+              "at": "n",
+              "event": "card 1 lights: Not a loss"
+            },
+            {
+              "at": "s",
+              "event": "card 2 lights: Skills (7.6)"
+            },
+            {
+              "at": "k",
+              "event": "card 3 lights: K.O., rematch, Esc to title"
+            },
+            {
+              "at": "p",
+              "event": "card 4 lights: Learned by players?"
+            }
+          ],
+          "cues": [
+            {
+              "at": "n",
+              "card": 0
+            },
+            {
+              "at": "s",
+              "card": 1
+            },
+            {
+              "at": "k",
+              "card": 2
+            },
+            {
+              "at": "p",
+              "card": 3
+            }
+          ]
+        }
+      },
+      "engine": "kokoro",
+      "voice": "am_onyx",
+      "design_status": "comparison",
+      "actual_duration_s": 20.2,
+      "audio_file": "mp3/beat-B13.mp3",
+      "render_duration_s": 20.2,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B13.mp4",
+        "filled_by": "remotion:GodotDesignBoard",
+        "at": "2026-12-18T14:11:13"
+      }
+    },
+    {
+      "beat_id": "B14",
+      "act": "BODY",
+      "role_note": "§8: the look; contrast measured before generating; look checks owed.",
+      "narration_text": "Section eight is the look: painted tin, not pixel art, not photo-real. The rejected batch on the right was too detailed to read at a hundred and twelve pixels. And here's a rule worth stealing: measure contrast before you generate. Bolt's helmet against the pink castle is one point oh two to one, close to invisible. But a headless test draws nothing, so the overlay's readability and the toy box's re-imported textures wait for Tharun's eyes.",
+      "shot": {
+        "type": "STILL",
+        "source": "own",
+        "motion": "hold",
+        "show": [
+          {
+            "at": "0.00",
+            "event": "excerpt lines 472-472 and status banner"
+          },
+          {
+            "at": "10.04",
+            "event": "card 1 lights: Measured"
+          },
+          {
+            "at": "16.53",
+            "event": "card 2 lights: Look checks owed (F16, F18)"
+          }
+        ],
+        "anchors": [
+          [
+            "c0",
+            "measure contrast"
+          ],
+          [
+            "c1",
+            "a headless test"
+          ]
+        ],
+        "remotion": {
+          "pattern": "GodotDesignBoard",
+          "props": {
+            "title": "Painted tin, and a contrast rule",
+            "section": "8. Graphics and Styling · Character art rules",
+            "excerpt": "6. **Contrast check before generating.** The slice found that Rivet's verdigris suit almost vanished against the planned gravel (1.07:1), and Bolt's helmet against the pink castle is 1.02:1. Every new fighter is checked against its arena's colours first.",
+            "source": "Excerpt: GDD.md lines 472–472 · GDD.md v2.0 at e29ac3c · game source 2c48f55",
+            "status": "COMPARISON · art IMPLEMENTED · look checks PENDING (F16, F18)",
+            "visualLabel": "GDD figure 10: accepted sprite vs the rejected photo-real batch (A2)",
+            "layout": "image",
+            "cards": [
+              {
+                "label": "Measured",
+                "text": "helmet vs castle 1.02 : 1"
+              },
+              {
+                "label": "Look checks owed (F16, F18)",
+                "text": "a headless test draws nothing"
+              }
+            ],
+            "cues": [
+              {
+                "at": 10.04,
+                "card": 0
+              },
+              {
+                "at": 16.53,
+                "card": 1
+              }
+            ],
+            "image": "media/stills/style-this-not-that.png",
+            "durationSeconds": 22.44
+          },
+          "rendered": {
+            "out": "media/B14.mp4",
+            "at": "2026-12-18T17:31:25.072535+00:00"
+          }
+        },
+        "typecheck": {
+          "embedded_image": "media/stills/style-this-not-that.png",
+          "mask": [
+            1676,
+            545,
+            3629,
+            1285
+          ],
+          "checked_by": "_tools/selfcheck.py -> _qc/SELFCHECK.md"
+        },
+        "cue_times": {
+          "c0": 10.04,
+          "c1": 16.53
+        },
+        "cue_template": {
+          "show": [
+            {
+              "at": "0.00",
+              "event": "excerpt lines 472-472 and status banner"
+            },
+            {
+              "at": "c0",
+              "event": "card 1 lights: Measured"
+            },
+            {
+              "at": "c1",
+              "event": "card 2 lights: Look checks owed (F16, F18)"
+            }
+          ],
+          "cues": [
+            {
+              "at": "c0",
+              "card": 0
+            },
+            {
+              "at": "c1",
+              "card": 1
+            }
+          ]
+        }
+      },
+      "engine": "kokoro",
+      "voice": "am_onyx",
+      "design_status": "comparison",
+      "actual_duration_s": 22.44,
+      "audio_file": "mp3/beat-B14.mp3",
+      "render_duration_s": 22.466666666666665,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B14.mp4",
+        "filled_by": "remotion:GodotDesignBoard",
+        "at": "2026-12-18T14:11:13"
+      }
+    },
+    {
+      "beat_id": "B15",
+      "act": "BODY",
+      "role_note": "§9: sound as a listener; tested by a muted/unmuted replay; listening pass owed.",
+      "narration_text": "Section nine's best line is an architecture rule. Sound never decides game state. Gameplay emits signals and audio listens, so a test can run the same fight muted and unmuted and demand the same ending. That's tested. What isn't: whether it sounds right. The six effects were picked by signal analysis, not by ear, and the document itself says a listening pass belongs in every playtest.",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "remotion",
+        "motion": "hold",
+        "show": [
+          {
+            "at": "0.00",
+            "event": "excerpt lines 539-539 and status banner"
+          },
+          {
+            "at": "3.62",
+            "event": "card 1 lights: Owner"
+          },
+          {
+            "at": "7.83",
+            "event": "card 2 lights: Check"
+          },
+          {
+            "at": "12.65",
+            "event": "card 3 lights: Built"
+          },
+          {
+            "at": "15.06",
+            "event": "card 4 lights: Not checked"
+          }
+        ],
+        "anchors": [
+          [
+            "o",
+            "Gameplay emits signals"
+          ],
+          [
+            "c",
+            "muted and unmuted"
+          ],
+          [
+            "b",
+            "The six effects"
+          ],
+          [
+            "n",
+            "not by ear"
+          ]
+        ],
+        "remotion": {
+          "pattern": "GodotDesignBoard",
+          "props": {
+            "title": "Sound never decides",
+            "section": "9. Music and Sound Effects · Audio rules",
+            "excerpt": "1. **Sound never decides game state.** Gameplay sends signals and the audio code listens; a muted or missing sound changes nothing that happens. A test runs the same fight muted and unmuted and checks the end state is identical.",
+            "source": "Excerpt: GDD.md lines 539–539 · GDD.md v2.0 at e29ac3c · game source 2c48f55",
+            "status": "OBSERVED · TESTED (F21, test_slice.gd) · listening pass PENDING",
+            "visualLabel": "Explanation",
+            "layout": "cards",
+            "cards": [
+              {
+                "label": "Owner",
+                "text": "gameplay emits signals; audio listens"
+              },
+              {
+                "label": "Check",
+                "text": "muted and unmuted fights end the same (F21)"
+              },
+              {
+                "label": "Built",
+                "text": "6 effects and 1 waltz"
+              },
+              {
+                "label": "Not checked",
+                "text": "chosen by signal analysis, not by ear"
+              }
+            ],
+            "cues": [
+              {
+                "at": 3.62,
+                "card": 0
+              },
+              {
+                "at": 7.83,
+                "card": 1
+              },
+              {
+                "at": 12.65,
+                "card": 2
+              },
+              {
+                "at": 15.06,
+                "card": 3
+              }
+            ],
+            "image": "",
+            "durationSeconds": 19.88
+          },
+          "rendered": {
+            "out": "media/B15.mp4",
+            "at": "2026-12-18T17:32:15.296601+00:00"
+          }
+        },
+        "cue_times": {
+          "o": 3.62,
+          "c": 7.83,
+          "b": 12.65,
+          "n": 15.06
+        },
+        "cue_template": {
+          "show": [
+            {
+              "at": "0.00",
+              "event": "excerpt lines 539-539 and status banner"
+            },
+            {
+              "at": "o",
+              "event": "card 1 lights: Owner"
+            },
+            {
+              "at": "c",
+              "event": "card 2 lights: Check"
+            },
+            {
+              "at": "b",
+              "event": "card 3 lights: Built"
+            },
+            {
+              "at": "n",
+              "event": "card 4 lights: Not checked"
+            }
+          ],
+          "cues": [
+            {
+              "at": "o",
+              "card": 0
+            },
+            {
+              "at": "c",
+              "card": 1
+            },
+            {
+              "at": "b",
+              "card": 2
+            },
+            {
+              "at": "n",
+              "card": 3
+            }
+          ]
+        }
+      },
+      "engine": "kokoro",
+      "voice": "am_onyx",
+      "design_status": "observed",
+      "actual_duration_s": 19.88,
+      "audio_file": "mp3/beat-B15.mp3",
+      "render_duration_s": 19.9,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B15.mp4",
+        "filled_by": "remotion:GodotDesignBoard",
+        "at": "2026-12-18T14:11:13"
+      }
+    },
+    {
+      "beat_id": "B16",
+      "act": "BODY",
+      "role_note": "§10: the intent seam, which made the A9 swap and the A10 audits possible.",
+      "narration_text": "Section ten is the plumbing, and one sentence holds the whole AI story. A human, the AI, or a second player all control a fighter the same way: by filling in its intent. That's why assignment nine could swap Rivet's brain without touching fighter code, and why A ten could audit that brain inside the finished game. The FighterData files and arena scenes it plans are still proposals.",
+      "shot": {
+        "type": "STILL",
+        "source": "own",
+        "motion": "hold",
+        "show": [
+          {
+            "at": "0.00",
+            "event": "excerpt lines 568-568 and status banner"
+          },
+          {
+            "at": "8.07",
+            "event": "card 1 lights: Seam"
+          },
+          {
+            "at": "16.74",
+            "event": "card 2 lights: Proposed"
+          }
+        ],
+        "anchors": [
+          [
+            "c0",
+            "by filling in its intent"
+          ],
+          [
+            "c1",
+            "The FighterData files"
+          ]
+        ],
+        "remotion": {
+          "pattern": "GodotDesignBoard",
+          "props": {
+            "title": "One seam for every controller",
+            "section": "10. Technical Description · Architecture",
+            "excerpt": "- **Fighter (`fighter/fighter.gd`)** is one class for every fighter. All tuning (costs, frame timings, damage, hitboxes) lives in one table at the top of the file. A human, the AI or a second player all control a fighter the same way, by filling in its `intent`, so a new controller never needs new fighter code.",
+            "source": "Excerpt: GDD.md lines 568–568 · GDD.md v2.0 at e29ac3c · game source 2c48f55",
+            "status": "OBSERVED · fighter.gd unchanged from a7 to 2c48f55",
+            "visualLabel": "GDD figure 14 (design): solid = the slice, dashed = what the full game adds",
+            "layout": "image",
+            "cards": [
+              {
+                "label": "Seam",
+                "text": "human, AI or player 2 fill the same intent"
+              },
+              {
+                "label": "Proposed",
+                "text": "FighterData files, arena scenes"
+              }
+            ],
+            "cues": [
+              {
+                "at": 8.07,
+                "card": 0
+              },
+              {
+                "at": 16.74,
+                "card": 1
+              }
+            ],
+            "image": "media/stills/architecture.svg",
+            "durationSeconds": 20.33
+          },
+          "rendered": {
+            "out": "media/B16.mp4",
+            "at": "2026-12-18T17:33:06.789838+00:00"
+          }
+        },
+        "typecheck": {
+          "embedded_image": "media/stills/architecture.svg",
+          "mask": [
+            1676,
+            545,
+            3629,
+            1285
+          ],
+          "checked_by": "_tools/selfcheck.py -> _qc/SELFCHECK.md"
+        },
+        "cue_times": {
+          "c0": 8.07,
+          "c1": 16.74
+        },
+        "cue_template": {
+          "show": [
+            {
+              "at": "0.00",
+              "event": "excerpt lines 568-568 and status banner"
+            },
+            {
+              "at": "c0",
+              "event": "card 1 lights: Seam"
+            },
+            {
+              "at": "c1",
+              "event": "card 2 lights: Proposed"
+            }
+          ],
+          "cues": [
+            {
+              "at": "c0",
+              "card": 0
+            },
+            {
+              "at": "c1",
+              "card": 1
+            }
+          ]
+        }
+      },
+      "engine": "kokoro",
+      "voice": "am_onyx",
+      "design_status": "observed",
+      "actual_duration_s": 20.33,
+      "audio_file": "mp3/beat-B16.mp3",
+      "render_duration_s": 20.333333333333332,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B16.mp4",
+        "filled_by": "remotion:GodotDesignBoard",
+        "at": "2026-12-18T14:11:13"
+      }
+    },
+    {
+      "beat_id": "B17",
+      "act": "BODY",
+      "role_note": "§10: testing, performance, risks — what the document admits it does not know.",
+      "narration_text": "The end of section ten is the document admitting what it doesn't know. Thirty-four check runs, none unexpected. The brain's think costs about six thousandths of a millisecond, measured headless. But the sixty frames a second target isn't a measurement yet. And the fair-AI risk promises at least two outside playtesters per night. So far there are none. That's the gap the rest of this film keeps pointing at.",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "remotion",
+        "motion": "hold",
+        "show": [
+          {
+            "at": "0.00",
+            "event": "excerpt lines 647-647 and status banner"
+          },
+          {
+            "at": "3.44",
+            "event": "card 1 lights: Checks"
+          },
+          {
+            "at": "4.88",
+            "event": "card 2 lights: AI think"
+          },
+          {
+            "at": "8.91",
+            "event": "card 3 lights: On-screen fps"
+          },
+          {
+            "at": "14.96",
+            "event": "card 4 lights: Outside playtesters"
+          }
+        ],
+        "anchors": [
+          [
+            "c",
+            "Thirty-four check runs"
+          ],
+          [
+            "a",
+            "The brain's think"
+          ],
+          [
+            "f",
+            "sixty frames"
+          ],
+          [
+            "p",
+            "So far there are none"
+          ]
+        ],
+        "remotion": {
+          "pattern": "GodotDesignBoard",
+          "props": {
+            "title": "What the document does not know yet",
+            "section": "10. Technical Description · Risks",
+            "excerpt": "| **Fair AI** | Pattern opponents can feel either cheap or brainless | Every opponent has a visible tell; only seeded randomness, so problems can be reproduced; at least two outside playtesters per night |",
+            "source": "Excerpt: GDD.md lines 647–647 · GDD.md v2.0 at e29ac3c · game source 2c48f55",
+            "status": "PENDING · fps unmeasured (F27) · playtesters: none",
+            "visualLabel": "TEST-REPORT A10-1; PERFORMANCE.md §2–3; SOURCES A10",
+            "layout": "cards",
+            "cards": [
+              {
+                "label": "Checks",
+                "text": "34 runs at a10, 0 unexpected"
+              },
+              {
+                "label": "AI think",
+                "text": "0.0057 ms per frame, headless"
+              },
+              {
+                "label": "On-screen fps",
+                "text": "not measured (F27)"
+              },
+              {
+                "label": "Outside playtesters",
+                "text": "none yet"
+              }
+            ],
+            "cues": [
+              {
+                "at": 3.44,
+                "card": 0
+              },
+              {
+                "at": 4.88,
+                "card": 1
+              },
+              {
+                "at": 8.91,
+                "card": 2
+              },
+              {
+                "at": 14.96,
+                "card": 3
+              }
+            ],
+            "image": "",
+            "durationSeconds": 19.86
+          },
+          "rendered": {
+            "out": "media/B17.mp4",
+            "at": "2026-12-18T17:33:54.839838+00:00"
+          }
+        },
+        "cue_times": {
+          "c": 3.44,
+          "a": 4.88,
+          "f": 8.91,
+          "p": 14.96
+        },
+        "cue_template": {
+          "show": [
+            {
+              "at": "0.00",
+              "event": "excerpt lines 647-647 and status banner"
+            },
+            {
+              "at": "c",
+              "event": "card 1 lights: Checks"
+            },
+            {
+              "at": "a",
+              "event": "card 2 lights: AI think"
+            },
+            {
+              "at": "f",
+              "event": "card 3 lights: On-screen fps"
+            },
+            {
+              "at": "p",
+              "event": "card 4 lights: Outside playtesters"
+            }
+          ],
+          "cues": [
+            {
+              "at": "c",
+              "card": 0
+            },
+            {
+              "at": "a",
+              "card": 1
+            },
+            {
+              "at": "f",
+              "card": 2
+            },
+            {
+              "at": "p",
+              "card": 3
+            }
+          ]
+        }
+      },
+      "engine": "kokoro",
+      "voice": "am_onyx",
+      "design_status": "pending",
+      "actual_duration_s": 19.86,
+      "audio_file": "mp3/beat-B17.mp3",
+      "render_duration_s": 19.866666666666667,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B17.mp4",
+        "filled_by": "remotion:GodotDesignBoard",
+        "at": "2026-12-18T14:11:13"
+      }
+    },
+    {
+      "beat_id": "B18",
+      "act": "BODY",
+      "role_note": "The A8 pitch ledger: delivered 1, changed 1, dropped 3.",
+      "narration_text": "Now the promise behind A ten: the assignment eight pitch. It listed five things that will exist. Delivered: one, the macOS export, though its frame rate on the M four is still unmeasured. Changed: one. The frame-data overlay shipped; the input buffer didn't. Dropped: three. The reusable Fighter scene and training room, the cutlass, block and hurt animations, and the AnimationTree comparison. That's what the brief predicted: one, one and three.",
+      "shot": {
+        "type": "STILL",
+        "source": "own",
+        "motion": "hold",
+        "show": [
+          {
+            "at": "0.00",
+            "event": "excerpt lines 82-82 and status banner"
+          },
+          {
+            "at": "4.95",
+            "event": "card 1 lights: Delivered 1 · Changed 1"
+          },
+          {
+            "at": "12.97",
+            "event": "card 2 lights: Dropped 3"
+          }
+        ],
+        "anchors": [
+          [
+            "c0",
+            "Delivered: one"
+          ],
+          [
+            "c1",
+            "Dropped: three"
+          ]
+        ],
+        "remotion": {
+          "pattern": "GodotDesignBoard",
+          "props": {
+            "title": "Five promises, counted",
+            "section": "Status at A10 · pitch items",
+            "excerpt": "**Pitch items not built** (A8 \"will exist\"): a reusable `Fighter.tscn` and training room, animated cutlass/block/hurt, the input buffer, and the `AnimationTree` comparison were dropped. Reasons are in the [README's pitch ledger](README.md#pitch-ledger-a8-pitchproject-briefmd-will-exist).",
+            "source": "Excerpt: GDD.md lines 82–82 · GDD.md v2.0 at e29ac3c · game source 2c48f55 · ledger: README.md, pitch/PROJECT-BRIEF.md",
+            "status": "COMPARISON · A8 \"Will exist\" → A10 outcome",
+            "visualLabel": "Redrawn from README.md, pitch ledger (e29ac3c)",
+            "layout": "image",
+            "cards": [
+              {
+                "label": "Delivered 1 · Changed 1",
+                "text": "export (fps pending); overlay in, buffer out"
+              },
+              {
+                "label": "Dropped 3",
+                "text": "Fighter scene, three animations, AnimationTree"
+              }
+            ],
+            "cues": [
+              {
+                "at": 4.95,
+                "card": 0
+              },
+              {
+                "at": 12.97,
+                "card": 1
+              }
+            ],
+            "image": "media/panels/ledger.png",
+            "durationSeconds": 21.91
+          },
+          "rendered": {
+            "out": "media/B18.mp4",
+            "at": "2026-12-18T17:34:49.706725+00:00"
+          }
+        },
+        "typecheck": {
+          "embedded_image": "media/panels/ledger.png",
+          "mask": [
+            1676,
+            545,
+            3629,
+            1285
+          ],
+          "checked_by": "_tools/selfcheck.py -> _qc/SELFCHECK.md"
+        },
+        "cue_times": {
+          "c0": 4.95,
+          "c1": 12.97
+        },
+        "cue_template": {
+          "show": [
+            {
+              "at": "0.00",
+              "event": "excerpt lines 82-82 and status banner"
+            },
+            {
+              "at": "c0",
+              "event": "card 1 lights: Delivered 1 · Changed 1"
+            },
+            {
+              "at": "c1",
+              "event": "card 2 lights: Dropped 3"
+            }
+          ],
+          "cues": [
+            {
+              "at": "c0",
+              "card": 0
+            },
+            {
+              "at": "c1",
+              "card": 1
+            }
+          ]
+        }
+      },
+      "engine": "kokoro",
+      "voice": "am_onyx",
+      "design_status": "comparison",
+      "actual_duration_s": 21.91,
+      "audio_file": "mp3/beat-B18.mp3",
+      "render_duration_s": 21.933333333333334,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B18.mp4",
+        "filled_by": "remotion:GodotDesignBoard",
+        "at": "2026-12-18T14:11:13"
+      }
+    },
+    {
+      "beat_id": "B19",
+      "act": "BODY",
+      "role_note": "Why each pitch item went: the A7 pin that a buffer would break.",
+      "narration_text": "The reasons are worth more than the counts. An input buffer would keep a press made near the end of a move. But the assignment seven pins say, on screen, that such a press is lost. A buffer means rewriting checks that were pinned on purpose. The Fighter scene lost its time to the utility AI. Each new animation would need its own edge suite, and the AnimationTree comparison needed the cutlass clip.",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "remotion",
+        "motion": "hold",
+        "show": [
+          {
+            "at": "0.00",
+            "event": "godot/tests/test_a7_pins.gd lines 228-237 at 2c48f55"
+          },
+          {
+            "at": "1.88",
+            "event": "line 228 highlighted: a second press at each offset from a jab"
+          },
+          {
+            "at": "8.13",
+            "event": "line 237 highlighted: a press landing near the end is lost: one JAB only"
+          }
+        ],
+        "anchors": [
+          [
+            "228",
+            "An input buffer would keep"
+          ],
+          [
+            "237",
+            "such a press is lost"
+          ]
+        ],
+        "remotion": {
+          "pattern": "GodotDevWorkbench",
+          "props": {
+            "mode": "code",
+            "title": "Why the buffer was dropped",
+            "project": "walker-tinknockout-tharun-m",
+            "path": "godot/tests/test_a7_pins.gd @ 2c48f55",
+            "source": "Read from Git: test_a7_pins.gd at 2c48f55 · reasons: FRICTIONAL.md A10, CHANGE-BRIEF.md §6",
+            "code": "\tfor k in [4, 5, 6, 10, 11, 12, 20, 21, 22]:\n\t\ttap(d, base, KEY_J)\n\t\ttap(d, base + k, KEY_J)\n\t\tawait run_to(d, base + 50)\n\t\te = first_entry(d, S.JAB, base)\n\t\tvar lk := landed(d, \"jab\", e + 1) - e      # where the second press really landed\n\t\toffsets.append(lk)\n\t\tvar jabs := entries(d, S.JAB, base, base + 48)\n\t\tif lk <= 21:\n\t\t\tok(jabs == [e], \"P5 press landing on e+%d (scheduled e+%d) is lost: one JAB only (got %s, e=%d)\" % [lk, k, jabs, e])",
+            "startLine": 228,
+            "codeFontSize": 23,
+            "inspectorLabel": "Source notes — not Inspector values",
+            "notes": [
+              {
+                "label": "P5, line 224",
+                "value": "\"a second jab press … (no buffering)\""
+              },
+              {
+                "label": "Fighter.tscn",
+                "value": "A9's utility AI took its time"
+              },
+              {
+                "label": "Animations, AnimationTree",
+                "value": "an edge suite each; the tree needed the cutlass"
+              }
+            ],
+            "cues": [
+              {
+                "at": 1.88,
+                "line": 228,
+                "label": "a second press at each offset from a jab"
+              },
+              {
+                "at": 8.13,
+                "line": 237,
+                "label": "a press landing near the end is lost: one JAB only"
+              }
+            ],
+            "image": "",
+            "imageLabel": "",
+            "output": [],
+            "durationSeconds": 19.86
+          },
+          "rendered": {
+            "out": "media/B19.mp4",
+            "at": "2026-12-18T17:51:37.912445+00:00"
+          }
+        },
+        "cue_times": {
+          "228": 1.88,
+          "237": 8.13
+        },
+        "cue_template": {
+          "show": [
+            {
+              "at": "0.00",
+              "event": "godot/tests/test_a7_pins.gd lines 228-237 at 2c48f55"
+            },
+            {
+              "at": "228",
+              "event": "line 228 highlighted: a second press at each offset from a jab"
+            },
+            {
+              "at": "237",
+              "event": "line 237 highlighted: a press landing near the end is lost: one JAB only"
+            }
+          ],
+          "cues": [
+            {
+              "at": "228",
+              "line": 228,
+              "label": "a second press at each offset from a jab"
+            },
+            {
+              "at": "237",
+              "line": 237,
+              "label": "a press landing near the end is lost: one JAB only"
+            }
+          ]
+        }
+      },
+      "engine": "kokoro",
+      "voice": "am_onyx",
+      "design_status": "observed",
+      "actual_duration_s": 19.86,
+      "audio_file": "mp3/beat-B19.mp3",
+      "render_duration_s": 19.866666666666667,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B19.mp4",
+        "filled_by": "remotion:GodotDevWorkbench",
+        "at": "2026-12-18T14:11:13"
+      }
+    },
+    {
+      "beat_id": "B20",
+      "act": "BODY",
+      "role_note": "The changed pitch item, running: F3 in a real fight.",
+      "narration_text": "And here's the item that changed, running. F three shows each fighter's state, the ticks in it, the attack phase and the wind. It's read-only, and the test proves it: the same three-hundred-sixty-tick fight comes out identical with the overlay on and off. Read through it, a whiffed jab is five, six and ten ticks, matching the code. Whether the text is readable in play is Tharun's look check.",
+      "design_status": "observed",
+      "shot": {
+        "type": "STILL",
+        "source": "own",
+        "motion": "hold",
+        "treatment": "none",
+        "evidence_media": "media/B20.mp4",
+        "show": [
+          {
+            "at": "0.00",
+            "event": "front_door from movie frame 240, normal speed"
+          },
+          {
+            "at": "7.13",
+            "event": "side card 1: F17 · Tested"
+          },
+          {
+            "at": "12.84",
+            "event": "side card 2: Read through it (TEST-REPORT A10)"
+          },
+          {
+            "at": "16.27",
+            "event": "side card 3: F18 · Human decision pending"
+          }
+        ],
+        "anchors": [
+          [
+            "t",
+            "the test proves it"
+          ],
+          [
+            "j",
+            "a whiffed jab"
+          ],
+          [
+            "r",
+            "Whether the text"
+          ]
+        ],
+        "footage": {
+          "take": "front_door",
+          "start_frame": 240,
+          "end_frame": 779,
+          "title": "F3: the frame-data overlay",
+          "label": "SCRIPTED INPUT · game source 2c48f55 · Movie Maker 4K60",
+          "cards": [
+            {
+              "label": "F17 · Tested",
+              "text": "same 360-tick fight, overlay on and off"
+            },
+            {
+              "label": "Read through it (TEST-REPORT A10)",
+              "text": "a whiffed jab: 5 / 6 / 10 ticks"
+            },
+            {
+              "label": "F18 · Human decision pending",
+              "text": "readable in play?"
+            }
+          ],
+          "played_s": 9.0,
+          "held_s": 10.71,
+          "source_frames": 1560,
+          "movie_frames_used": [
+            240,
+            780
+          ]
+        },
+        "cue_times": {
+          "t": 7.13,
+          "j": 12.84,
+          "r": 16.27
+        },
+        "cue_template": {
+          "show": [
+            {
+              "at": "0.00",
+              "event": "front_door from movie frame 240, normal speed"
+            },
+            {
+              "at": "t",
+              "event": "side card 1: F17 · Tested"
+            },
+            {
+              "at": "j",
+              "event": "side card 2: Read through it (TEST-REPORT A10)"
+            },
+            {
+              "at": "r",
+              "event": "side card 3: F18 · Human decision pending"
+            }
+          ],
+          "cues": []
+        }
+      },
+      "engine": "kokoro",
+      "voice": "am_onyx",
+      "actual_duration_s": 19.71,
+      "audio_file": "mp3/beat-B20.mp3",
+      "render_duration_s": 19.733333333333334,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B20.mp4",
+        "filled_by": "media",
+        "at": "2026-12-18T14:11:13"
+      }
+    },
+    {
+      "beat_id": "B21",
+      "act": "BODY",
+      "role_note": "The technique: A9's utility AI, seven scores and a seeded tie.",
+      "narration_text": "The technique, as it runs in the finished game: assignment nine's utility AI. Every physics tick, Rivet scores seven actions between zero and one, and does the best. Scores within two hundredths count as a tie, and a random number generator seeded forty-two forty-two breaks it, so a fight replays identically. A ten kept that machinery, and asked what happens when this brain meets menus, restarts and a save file.",
+      "shot": {
+        "type": "STILL",
+        "source": "own",
+        "motion": "hold",
+        "show": [
+          {
+            "at": "0.00",
+            "event": "godot/fighter/rivet_brain.gd lines 15-18 at 2c48f55"
+          },
+          {
+            "at": "4.96",
+            "event": "line 15 highlighted: 7 actions, each scored in [0, 1]"
+          },
+          {
+            "at": "8.99",
+            "event": "line 18 highlighted: within 0.02 = a tie"
+          },
+          {
+            "at": "12.40",
+            "event": "line 17 highlighted: seeded RNG 4242 breaks it: identical replays"
+          }
+        ],
+        "anchors": [
+          [
+            "15",
+            "scores seven actions"
+          ],
+          [
+            "18",
+            "two hundredths"
+          ],
+          [
+            "17",
+            "seeded forty-two"
+          ]
+        ],
+        "remotion": {
+          "pattern": "GodotDevWorkbench",
+          "props": {
+            "mode": "asset",
+            "title": "Seven scores and a seeded tie",
+            "project": "walker-tinknockout-tharun-m",
+            "path": "godot/fighter/rivet_brain.gd @ 2c48f55",
+            "source": "Read from Git: rivet_brain.gd at 2c48f55 · image: HELD FRAME, SCRIPTED INPUT, F2 overlay at 2c48f55",
+            "code": "const ACTIONS := [\"retreat\", \"rewind\", \"block\", \"pop\", \"advance\", \"jab\", \"cutlass\"]\n\nconst SEED := 4242            # plan D3: base seed 4242 + agent index 0\nconst TIE := 0.02             # R5: scores this close count as a tie",
+            "startLine": 15,
+            "codeFontSize": 28,
+            "inspectorLabel": "Source notes — not Inspector values",
+            "notes": [],
+            "cues": [
+              {
+                "at": 4.96,
+                "line": 15,
+                "label": "7 actions, each scored in [0, 1]"
+              },
+              {
+                "at": 8.99,
+                "line": 18,
+                "label": "within 0.02 = a tie"
+              },
+              {
+                "at": 12.4,
+                "line": 17,
+                "label": "seeded RNG 4242 breaks it: identical replays"
+              }
+            ],
+            "image": "media/stills/B21.jpg",
+            "imageLabel": "HELD FRAME · F2 overlay · SCRIPTED INPUT",
+            "output": [
+              "test_a9_utility_rules.gd 40/0",
+              "test_rivet_legacy_pin.gd 27/0"
+            ],
+            "durationSeconds": 21.67
+          },
+          "rendered": {
+            "out": "media/B21.mp4",
+            "at": "2026-12-18T17:47:42.160481+00:00"
+          }
+        },
+        "typecheck": {
+          "embedded_image": "media/stills/B21.jpg",
+          "mask": "detected in the asset panel by _tools/selfcheck.py",
+          "checked_by": "_tools/selfcheck.py -> _qc/SELFCHECK.md"
+        },
+        "cue_times": {
+          "15": 4.96,
+          "18": 8.99,
+          "17": 12.4
+        },
+        "cue_template": {
+          "show": [
+            {
+              "at": "0.00",
+              "event": "godot/fighter/rivet_brain.gd lines 15-18 at 2c48f55"
+            },
+            {
+              "at": "15",
+              "event": "line 15 highlighted: 7 actions, each scored in [0, 1]"
+            },
+            {
+              "at": "18",
+              "event": "line 18 highlighted: within 0.02 = a tie"
+            },
+            {
+              "at": "17",
+              "event": "line 17 highlighted: seeded RNG 4242 breaks it: identical replays"
+            }
+          ],
+          "cues": [
+            {
+              "at": "15",
+              "line": 15,
+              "label": "7 actions, each scored in [0, 1]"
+            },
+            {
+              "at": "18",
+              "line": 18,
+              "label": "within 0.02 = a tie"
+            },
+            {
+              "at": "17",
+              "line": 17,
+              "label": "seeded RNG 4242 breaks it: identical replays"
+            }
+          ]
+        }
+      },
+      "engine": "kokoro",
+      "voice": "am_onyx",
+      "design_status": "observed",
+      "actual_duration_s": 21.67,
+      "audio_file": "mp3/beat-B21.mp3",
+      "render_duration_s": 21.7,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B21.mp4",
+        "filled_by": "remotion:GodotDevWorkbench",
+        "at": "2026-12-18T14:11:13"
+      }
+    },
+    {
+      "beat_id": "B22",
+      "act": "BODY",
+      "role_note": "Audit 1: a restarted round remembered the old one.",
+      "narration_text": "Audit one tested a prediction from the brief: a restarted round keeps the brain's memory. It did. After a rematch or a restart, Rivet carried his retreat flag into the new round and rewound at full wind on tick zero. A fresh launch attacks on ticks sixty-six, one eleven and one fifty-six. A restarted round: sixty-eight, then a cutlass at one thirteen. Nothing crashed. The behaviour was simply never specified.",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "remotion",
+        "motion": "hold",
+        "show": [
+          {
+            "at": "0.00",
+            "event": "Audit log, a9 brain, run at e305253"
+          },
+          {
+            "at": "0.30",
+            "event": "card 1 lights: Predicted"
+          },
+          {
+            "at": "6.88",
+            "event": "card 2 lights: Carried"
+          },
+          {
+            "at": "11.06",
+            "event": "card 3 lights: Tick 0"
+          },
+          {
+            "at": "20.03",
+            "event": "card 4 lights: A9 spec"
+          }
+        ],
+        "anchors": [
+          [
+            "p",
+            "tested a prediction"
+          ],
+          [
+            "c",
+            "carried his retreat"
+          ],
+          [
+            "t",
+            "tick zero"
+          ],
+          [
+            "n",
+            "never specified"
+          ]
+        ],
+        "remotion": {
+          "pattern": "GodotDesignFigure",
+          "props": {
+            "title": "Audit 1: a new round remembers",
+            "status": "OBSERVED · audit 1 on the unchanged a9 brain",
+            "image": "media/panels/audit1.png",
+            "imageLabel": "Audit log, a9 brain, run at e305253",
+            "excerpt": "",
+            "source": "Verbatim log lines · evidence/a10/audit/restart_carryover_v2.log at e29ac3c",
+            "cards": [
+              {
+                "label": "Predicted",
+                "text": "CHANGE-BRIEF §7"
+              },
+              {
+                "label": "Carried",
+                "text": "retreating true, combo 1"
+              },
+              {
+                "label": "Tick 0",
+                "text": "rewind at full wind"
+              },
+              {
+                "label": "A9 spec",
+                "text": "never covered it"
+              }
+            ],
+            "cues": [
+              {
+                "at": 0.3,
+                "card": 0
+              },
+              {
+                "at": 6.88,
+                "card": 1
+              },
+              {
+                "at": 11.06,
+                "card": 2
+              },
+              {
+                "at": 20.03,
+                "card": 3
+              }
+            ],
+            "durationSeconds": 20.93
+          },
+          "rendered": {
+            "out": "media/B22.mp4",
+            "at": "2026-12-18T17:29:16.156781+00:00"
+          }
+        },
+        "cue_times": {
+          "p": 0.3,
+          "c": 6.88,
+          "t": 11.06,
+          "n": 20.03
+        },
+        "cue_template": {
+          "show": [
+            {
+              "at": "0.00",
+              "event": "Audit log, a9 brain, run at e305253"
+            },
+            {
+              "at": "p",
+              "event": "card 1 lights: Predicted"
+            },
+            {
+              "at": "c",
+              "event": "card 2 lights: Carried"
+            },
+            {
+              "at": "t",
+              "event": "card 3 lights: Tick 0"
+            },
+            {
+              "at": "n",
+              "event": "card 4 lights: A9 spec"
+            }
+          ],
+          "cues": [
+            {
+              "at": "p",
+              "card": 0
+            },
+            {
+              "at": "c",
+              "card": 1
+            },
+            {
+              "at": "t",
+              "card": 2
+            },
+            {
+              "at": "n",
+              "card": 3
+            }
+          ]
+        }
+      },
+      "engine": "kokoro",
+      "voice": "am_onyx",
+      "design_status": "observed",
+      "qc": {
+        "contrast_regions": [
+          {
+            "label": "title",
+            "box": [
+              0.0531,
+              0.0444,
+              0.4375,
+              0.1111
+            ]
+          },
+          {
+            "label": "status chip and label",
+            "box": [
+              0.055,
+              0.1333,
+              0.575,
+              0.1889
+            ]
+          },
+          {
+            "label": "log header and FRESH rows",
+            "box": [
+              0.075,
+              0.2867,
+              0.925,
+              0.3511
+            ]
+          },
+          {
+            "label": "REMATCH and RESTART rows (tinted)",
+            "box": [
+              0.0762,
+              0.3533,
+              0.9237,
+              0.4167
+            ]
+          },
+          {
+            "label": "attack-order FRESH row",
+            "box": [
+              0.075,
+              0.42,
+              0.925,
+              0.4811
+            ]
+          },
+          {
+            "label": "attack-order rows (tinted)",
+            "box": [
+              0.0762,
+              0.4833,
+              0.9237,
+              0.5456
+            ]
+          },
+          {
+            "label": "log source line",
+            "box": [
+              0.0781,
+              0.7278,
+              0.5,
+              0.7556
+            ]
+          },
+          {
+            "label": "card 1 text",
+            "box": [
+              0.0675,
+              0.8089,
+              0.2637,
+              0.8756
+            ]
+          },
+          {
+            "label": "card 2 text",
+            "box": [
+              0.2913,
+              0.8089,
+              0.4875,
+              0.8756
+            ]
+          },
+          {
+            "label": "card 3 text",
+            "box": [
+              0.515,
+              0.8089,
+              0.7113,
+              0.8756
+            ]
+          },
+          {
+            "label": "card 4 text",
+            "box": [
+              0.7394,
+              0.8089,
+              0.9356,
+              0.8756
+            ]
+          },
+          {
+            "label": "source line",
+            "box": [
+              0.0531,
+              0.9278,
+              0.45,
+              0.9578
+            ]
+          }
+        ],
+        "contrast_reason": "Dark ink text on cream and on the tinted rows; the whole-frame average counts the panel outline, card borders and row tints as ink. Every text line and card is declared as its own region and must pass."
+      },
+      "actual_duration_s": 20.93,
+      "audio_file": "mp3/beat-B22.mp3",
+      "render_duration_s": 20.933333333333334,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B22.mp4",
+        "filled_by": "remotion:GodotDesignFigure",
+        "at": "2026-12-18T14:11:13"
+      }
+    },
+    {
+      "beat_id": "B23",
+      "act": "BODY",
+      "role_note": "Decision 1A (Tharun's): reset retreat and guard every round, keep the combo.",
+      "narration_text": "Then a human decision, and it's Tharun's, made after reading the audit. Reset the retreat and the opening guard every round, but keep the combo, as assignment nine specified. That's interpretation, not a bug fix: a rematched Rivet should forget he was tired, but keep his rhythm. Rerun, every restart path matches a fresh launch tick for tick, until tick one eleven, where the carried combo picks the cutlass.",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "remotion",
+        "motion": "hold",
+        "show": [
+          {
+            "at": "0.00",
+            "event": "godot/fighter/rivet_brain.gd lines 53-60 at 2c48f55"
+          },
+          {
+            "at": "3.28",
+            "event": "line 58 highlighted: new_round(): called from main._reset_fighters()"
+          },
+          {
+            "at": "4.77",
+            "event": "line 60 highlighted: the 0.6 s opening guard restored"
+          },
+          {
+            "at": "16.09",
+            "event": "line 59 highlighted: retreating cleared → fresh until tick 111"
+          }
+        ],
+        "anchors": [
+          [
+            "58",
+            "Reset the retreat"
+          ],
+          [
+            "60",
+            "opening guard"
+          ],
+          [
+            "59b",
+            "tick for tick"
+          ]
+        ],
+        "remotion": {
+          "pattern": "GodotDevWorkbench",
+          "props": {
+            "mode": "code",
+            "title": "Decision 1A: forget the retreat",
+            "project": "walker-tinknockout-tharun-m",
+            "path": "godot/fighter/rivet_brain.gd @ 2c48f55",
+            "source": "Read from Git: rivet_brain.gd at 2c48f55 · audit rerun: restart_carryover_v6_after_fix.log",
+            "code": "## A10 (CHANGE-BRIEF.md revision 1, A; Tharun's decision after audit 1): every new\n## round, whether a rematch, a restart or Start from the title, clears the retreat\n## commitment and restores the opening guard, so a round no longer starts with a\n## rewind at full wind carried over from the last one. `combo` still carries over,\n## as A9 specified. main._reset_fighters() calls this.\nfunc new_round() -> void:\n\tretreating = false\n\tcooldown = OPENING_GUARD",
+            "startLine": 53,
+            "codeFontSize": 26,
+            "inspectorLabel": "Source notes — not Inspector values",
+            "notes": [
+              {
+                "label": "HUMAN DECISION",
+                "value": "Tharun, in chat, 2026-12-17 (revision 1A)"
+              },
+              {
+                "label": "After",
+                "value": "matches a fresh launch until tick 111"
+              },
+              {
+                "label": "Tick 111",
+                "value": "the carried combo picks the cutlass"
+              }
+            ],
+            "cues": [
+              {
+                "at": 3.28,
+                "line": 58,
+                "label": "new_round(): called from main._reset_fighters()"
+              },
+              {
+                "at": 4.77,
+                "line": 60,
+                "label": "the 0.6 s opening guard restored"
+              },
+              {
+                "at": 16.09,
+                "line": 59,
+                "label": "retreating cleared → fresh until tick 111"
+              }
+            ],
+            "image": "",
+            "imageLabel": "",
+            "output": [],
+            "durationSeconds": 20.57
+          },
+          "rendered": {
+            "out": "media/B23.mp4",
+            "at": "2026-12-18T17:35:40.284708+00:00"
+          }
+        },
+        "cue_times": {
+          "58": 3.28,
+          "60": 4.77,
+          "59b": 16.09
+        },
+        "cue_template": {
+          "show": [
+            {
+              "at": "0.00",
+              "event": "godot/fighter/rivet_brain.gd lines 53-60 at 2c48f55"
+            },
+            {
+              "at": "58",
+              "event": "line 58 highlighted: new_round(): called from main._reset_fighters()"
+            },
+            {
+              "at": "60",
+              "event": "line 60 highlighted: the 0.6 s opening guard restored"
+            },
+            {
+              "at": "59b",
+              "event": "line 59 highlighted: retreating cleared → fresh until tick 111"
+            }
+          ],
+          "cues": [
+            {
+              "at": "58",
+              "line": 58,
+              "label": "new_round(): called from main._reset_fighters()"
+            },
+            {
+              "at": "60",
+              "line": 60,
+              "label": "the 0.6 s opening guard restored"
+            },
+            {
+              "at": "59b",
+              "line": 59,
+              "label": "retreating cleared → fresh until tick 111"
+            }
+          ]
+        }
+      },
+      "engine": "kokoro",
+      "voice": "am_onyx",
+      "design_status": "observed",
+      "actual_duration_s": 20.57,
+      "audio_file": "mp3/beat-B23.mp3",
+      "render_duration_s": 20.6,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B23.mp4",
+        "filled_by": "remotion:GodotDevWorkbench",
+        "at": "2026-12-18T14:11:13"
+      }
+    },
+    {
+      "beat_id": "B24",
+      "act": "BODY",
+      "role_note": "Audit 2 and R6: a defenceless Bolt in reach now gets jabbed.",
+      "narration_text": "Audit two put Bolt in the stall the document calls punishable. Cornered, forty-four pixels apart, the assignment nine brain rewound through all ninety-seven ticks of Bolt's empty window and never struck. Tharun's second decision became rule R six: a defenceless Bolt in reach gets jabbed. Now Rivet jabs on tick thirty-five and lands on tick forty. And the test that pins it fails four checks on the old brain, so it can actually fail.",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "remotion",
+        "motion": "hold",
+        "show": [
+          {
+            "at": "0.00",
+            "event": "godot/fighter/rivet_brain.gd lines 89-91 at 2c48f55"
+          },
+          {
+            "at": "10.47",
+            "event": "line 91 highlighted: R6: EMPTY foe × in reach × wind ≥ 12"
+          },
+          {
+            "at": "14.16",
+            "event": "line 91 highlighted: jab now outscores retreat and rewind"
+          }
+        ],
+        "anchors": [
+          [
+            "91",
+            "rule R six"
+          ],
+          [
+            "91b",
+            "jabs on tick thirty-five"
+          ]
+        ],
+        "remotion": {
+          "pattern": "GodotDevWorkbench",
+          "props": {
+            "mode": "code",
+            "title": "Audit 2 → rule R6",
+            "project": "walker-tinknockout-tharun-m",
+            "path": "godot/fighter/rivet_brain.gd @ 2c48f55",
+            "source": "Read from Git: rivet_brain.gd at 2c48f55 · helpless_in_sight_v3/v4 logs; run7 test logs",
+            "code": "\t# R6 (A10, revision 1 B; Tharun's decision after audit 2): a defenceless foe (EMPTY)\n\t# in reach, with wind for a jab, is worth striking even while retreating.\n\tvar helpless := C.flag(foe.state == Fighter.S.EMPTY) * close * C.flag(me.wind >= JAB_COST)",
+            "startLine": 89,
+            "codeFontSize": 27,
+            "inspectorLabel": "Source notes — not Inspector values",
+            "notes": [
+              {
+                "label": "a9 brain, cornered, 44 px",
+                "value": "rewinds all 97 ticks"
+              },
+              {
+                "label": "A10 brain",
+                "value": "jab tick 35, hit tick 40"
+              },
+              {
+                "label": "Pinned test",
+                "value": "17/0; 4 fail on a9 brain"
+              }
+            ],
+            "cues": [
+              {
+                "at": 10.47,
+                "line": 91,
+                "label": "R6: EMPTY foe × in reach × wind ≥ 12"
+              },
+              {
+                "at": 14.16,
+                "line": 91,
+                "label": "jab now outscores retreat and rewind"
+              }
+            ],
+            "image": "",
+            "imageLabel": "",
+            "output": [],
+            "durationSeconds": 22.76
+          },
+          "rendered": {
+            "out": "media/B24.mp4",
+            "at": "2026-12-18T17:52:33.688302+00:00"
+          }
+        },
+        "cue_times": {
+          "91": 10.47,
+          "91b": 14.16
+        },
+        "cue_template": {
+          "show": [
+            {
+              "at": "0.00",
+              "event": "godot/fighter/rivet_brain.gd lines 89-91 at 2c48f55"
+            },
+            {
+              "at": "91",
+              "event": "line 91 highlighted: R6: EMPTY foe × in reach × wind ≥ 12"
+            },
+            {
+              "at": "91b",
+              "event": "line 91 highlighted: jab now outscores retreat and rewind"
+            }
+          ],
+          "cues": [
+            {
+              "at": "91",
+              "line": 91,
+              "label": "R6: EMPTY foe × in reach × wind ≥ 12"
+            },
+            {
+              "at": "91b",
+              "line": 91,
+              "label": "jab now outscores retreat and rewind"
+            }
+          ]
+        }
+      },
+      "engine": "kokoro",
+      "voice": "am_onyx",
+      "design_status": "observed",
+      "actual_duration_s": 22.76,
+      "audio_file": "mp3/beat-B24.mp3",
+      "render_duration_s": 22.766666666666666,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B24.mp4",
+        "filled_by": "remotion:GodotDevWorkbench",
+        "at": "2026-12-18T14:11:13"
+      }
+    },
+    {
+      "beat_id": "B25",
+      "act": "BODY",
+      "role_note": "Revision 3: a correction made in the open, and the open question.",
+      "narration_text": "And then a correction, which is better shown than hidden. Claude's first write-up said Rivet ignored a helpless Bolt in front of him. Building the test showed Bolt was at least a hundred and forty-four pixels away, out of reach. R six, as decided, doesn't touch that case. So revision three records it, with the real open question: should a low-wind Rivet step in toward a defenceless Bolt just out of reach? It isn't built. Tharun decides.",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "remotion",
+        "motion": "hold",
+        "show": [
+          {
+            "at": "0.00",
+            "event": "excerpt lines 56-56 and status banner"
+          },
+          {
+            "at": "2.50",
+            "event": "card 1 lights: Run 1 wrote"
+          },
+          {
+            "at": "8.37",
+            "event": "card 2 lights: Fact"
+          },
+          {
+            "at": "10.88",
+            "event": "card 3 lights: R6 (in reach)"
+          },
+          {
+            "at": "15.91",
+            "event": "card 4 lights: Open"
+          }
+        ],
+        "anchors": [
+          [
+            "w",
+            "Claude's first write-up"
+          ],
+          [
+            "f",
+            "a hundred and forty-four"
+          ],
+          [
+            "r",
+            "R six, as decided"
+          ],
+          [
+            "o",
+            "should a low-wind Rivet"
+          ]
+        ],
+        "remotion": {
+          "pattern": "GodotDesignBoard",
+          "props": {
+            "title": "A correction, and an open question",
+            "section": "Status at A10 · F11",
+            "excerpt": "| F11 | Low-wind Rivet steps in toward a defenceless Bolt just out of reach | **Human decision pending** | `CHANGE-BRIEF.md` revision 3; not built |",
+            "source": "Excerpt: GDD.md lines 56–56 · GDD.md v2.0 at e29ac3c · game source 2c48f55",
+            "status": "PENDING · CHANGE-BRIEF.md revision 3",
+            "visualLabel": "Explanation · audit SUMMARY.md \"After Run 7\"",
+            "layout": "cards",
+            "cards": [
+              {
+                "label": "Run 1 wrote",
+                "text": "Rivet ignores Bolt \"in front of him\""
+              },
+              {
+                "label": "Fact",
+                "text": "at least 144 px away: out of reach"
+              },
+              {
+                "label": "R6 (in reach)",
+                "text": "leaves that case unchanged"
+              },
+              {
+                "label": "Open",
+                "text": "step in? Not built. Tharun decides."
+              }
+            ],
+            "cues": [
+              {
+                "at": 2.5,
+                "card": 0
+              },
+              {
+                "at": 8.37,
+                "card": 1
+              },
+              {
+                "at": 10.88,
+                "card": 2
+              },
+              {
+                "at": 15.91,
+                "card": 3
+              }
+            ],
+            "image": "",
+            "durationSeconds": 21.53
+          },
+          "rendered": {
+            "out": "media/B25.mp4",
+            "at": "2026-12-18T17:37:27.004188+00:00"
+          }
+        },
+        "cue_times": {
+          "w": 2.5,
+          "f": 8.37,
+          "r": 10.88,
+          "o": 15.91
+        },
+        "cue_template": {
+          "show": [
+            {
+              "at": "0.00",
+              "event": "excerpt lines 56-56 and status banner"
+            },
+            {
+              "at": "w",
+              "event": "card 1 lights: Run 1 wrote"
+            },
+            {
+              "at": "f",
+              "event": "card 2 lights: Fact"
+            },
+            {
+              "at": "r",
+              "event": "card 3 lights: R6 (in reach)"
+            },
+            {
+              "at": "o",
+              "event": "card 4 lights: Open"
+            }
+          ],
+          "cues": [
+            {
+              "at": "w",
+              "card": 0
+            },
+            {
+              "at": "f",
+              "card": 1
+            },
+            {
+              "at": "r",
+              "card": 2
+            },
+            {
+              "at": "o",
+              "card": 3
+            }
+          ]
+        }
+      },
+      "engine": "kokoro",
+      "voice": "am_onyx",
+      "design_status": "pending",
+      "actual_duration_s": 21.53,
+      "audio_file": "mp3/beat-B25.mp3",
+      "render_duration_s": 21.533333333333335,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B25.mp4",
+        "filled_by": "remotion:GodotDesignBoard",
+        "at": "2026-12-18T14:11:13"
+      }
+    },
+    {
+      "beat_id": "B26",
+      "act": "BODY",
+      "role_note": "The save: one number, rules in order, written before any save code.",
+      "narration_text": "Assignment ten saves exactly one number: Bolt's fastest win. The rules were written before any save code, and their order is the design. Read the version before any other field. A newer file is never overwritten. Validate the whole file before anything live changes. A damaged file means a warning, and the game stays playable. And write a temporary file in full, then rename it over the old one, so a failed write can't leave half a save.",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "remotion",
+        "motion": "hold",
+        "show": [
+          {
+            "at": "0.00",
+            "event": "excerpt lines 585-585 and status banner"
+          },
+          {
+            "at": "5.98",
+            "event": "card 1 lights: Version first"
+          },
+          {
+            "at": "7.89",
+            "event": "card 2 lights: Newer version"
+          },
+          {
+            "at": "9.53",
+            "event": "card 3 lights: Validate the whole file"
+          },
+          {
+            "at": "14.99",
+            "event": "card 4 lights: Write"
+          }
+        ],
+        "anchors": [
+          [
+            "r",
+            "Read the version"
+          ],
+          [
+            "n",
+            "A newer file"
+          ],
+          [
+            "v",
+            "Validate the whole"
+          ],
+          [
+            "w",
+            "write a temporary"
+          ]
+        ],
+        "remotion": {
+          "pattern": "GodotDesignBoard",
+          "props": {
+            "title": "One number, five rules",
+            "section": "10. Technical Description · What the full game adds",
+            "excerpt": "| **Save** | *Proposed*: medals, unlocks, trial results, options. **Tested** at A10: one value, Bolt's fastest win, in `user://tin_knockout_save.json`, with versioned save rules (`CHANGE-BRIEF.md` §3; `test_save_store.gd`, `test_save_isolation.gd`). Quit, relaunch and confirm is **Human decision pending** (my check) |",
+            "source": "Excerpt: GDD.md lines 585–585 · GDD.md v2.0 at e29ac3c · game source 2c48f55",
+            "status": "OBSERVED · TESTED (test_save_store.gd 42/0) · relaunch check PENDING (F14)",
+            "visualLabel": "Rules: CHANGE-BRIEF.md §3 (ba996e7, before any save code)",
+            "layout": "flow",
+            "cards": [
+              {
+                "label": "Version first",
+                "text": "read before any other field"
+              },
+              {
+                "label": "Newer version",
+                "text": "read-only, never overwritten"
+              },
+              {
+                "label": "Validate the whole file",
+                "text": "then, and only then, set the best"
+              },
+              {
+                "label": "Write",
+                "text": ".tmp in full, close, rename over"
+              }
+            ],
+            "cues": [
+              {
+                "at": 5.98,
+                "card": 0
+              },
+              {
+                "at": 7.89,
+                "card": 1
+              },
+              {
+                "at": 9.53,
+                "card": 2
+              },
+              {
+                "at": 14.99,
+                "card": 3
+              }
+            ],
+            "image": "",
+            "durationSeconds": 21.29
+          },
+          "rendered": {
+            "out": "media/B26.mp4",
+            "at": "2026-12-18T17:53:24.117359+00:00"
+          }
+        },
+        "cue_times": {
+          "r": 5.98,
+          "n": 7.89,
+          "v": 9.53,
+          "w": 14.99
+        },
+        "cue_template": {
+          "show": [
+            {
+              "at": "0.00",
+              "event": "excerpt lines 585-585 and status banner"
+            },
+            {
+              "at": "r",
+              "event": "card 1 lights: Version first"
+            },
+            {
+              "at": "n",
+              "event": "card 2 lights: Newer version"
+            },
+            {
+              "at": "v",
+              "event": "card 3 lights: Validate the whole file"
+            },
+            {
+              "at": "w",
+              "event": "card 4 lights: Write"
+            }
+          ],
+          "cues": [
+            {
+              "at": "r",
+              "card": 0
+            },
+            {
+              "at": "n",
+              "card": 1
+            },
+            {
+              "at": "v",
+              "card": 2
+            },
+            {
+              "at": "w",
+              "card": 3
+            }
+          ]
+        }
+      },
+      "engine": "kokoro",
+      "voice": "am_onyx",
+      "design_status": "observed",
+      "actual_duration_s": 21.29,
+      "audio_file": "mp3/beat-B26.mp3",
+      "render_duration_s": 21.3,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B26.mp4",
+        "filled_by": "remotion:GodotDesignBoard",
+        "at": "2026-12-18T14:11:13"
+      }
+    },
+    {
+      "beat_id": "B27",
+      "act": "BODY",
+      "role_note": "The load order in save_store.gd.",
+      "narration_text": "Here's that order in the code. Version first, before any other field. Above one, the store goes read-only for the whole session: a new best is shown, never written. Version one is validated as a whole: the best must be empty, or a number up to an hour. Only then does anything live change. And the check that matters most compares bytes: a version two file is byte for byte unchanged after a new best.",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "remotion",
+        "motion": "hold",
+        "show": [
+          {
+            "at": "0.00",
+            "event": "godot/game/save_store.gd lines 61-72 at 2c48f55"
+          },
+          {
+            "at": "1.28",
+            "event": "line 61 highlighted: version first, before any other field"
+          },
+          {
+            "at": "2.86",
+            "event": "line 67 highlighted: newer → read_only for the session"
+          },
+          {
+            "at": "8.14",
+            "event": "line 70 highlighted: version 1: validate the whole file before touching live state"
+          }
+        ],
+        "anchors": [
+          [
+            "61",
+            "Version first"
+          ],
+          [
+            "67",
+            "Above one"
+          ],
+          [
+            "70",
+            "validated as a whole"
+          ]
+        ],
+        "remotion": {
+          "pattern": "GodotDevWorkbench",
+          "props": {
+            "mode": "code",
+            "title": "The order, in the code",
+            "project": "walker-tinknockout-tharun-m",
+            "path": "godot/game/save_store.gd @ 2c48f55",
+            "source": "Read from Git: save_store.gd at 2c48f55",
+            "code": "\t# version first, before any other field\n\tif not data.has(\"version\"):\n\t\treturn _corrupt(\"no version field\")\n\tvar v = data[\"version\"]\n\tif not _is_whole(v) or int(v) < 1:\n\t\treturn _corrupt(\"version %s is not a whole number >= 1\" % str(v))\n\tif int(v) > VERSION:\n\t\tread_only = true\n\t\treturn _fail(\"newer\", \"save file version %d is newer than this game's %d; it will not be overwritten\" % [int(v), VERSION])\n\t# version 1: validate the whole file before touching live state\n\tif not data.has(\"best_win_s\"):\n\t\treturn _corrupt(\"no best_win_s field\")",
+            "startLine": 61,
+            "codeFontSize": 23,
+            "inspectorLabel": "Source notes — not Inspector values",
+            "notes": [
+              {
+                "label": "test_save_store.gd 42/0, NV",
+                "value": "a version 2 file is byte for byte unchanged after a best"
+              },
+              {
+                "label": "Line 82",
+                "value": "\"valid: now, and only now, change live state\""
+              },
+              {
+                "label": "Unreadable = newer",
+                "value": "rev 1C: Tharun to confirm"
+              }
+            ],
+            "cues": [
+              {
+                "at": 1.28,
+                "line": 61,
+                "label": "version first, before any other field"
+              },
+              {
+                "at": 2.86,
+                "line": 67,
+                "label": "newer → read_only for the session"
+              },
+              {
+                "at": 8.14,
+                "line": 70,
+                "label": "version 1: validate the whole file before touching live state"
+              }
+            ],
+            "image": "",
+            "imageLabel": "",
+            "output": [],
+            "durationSeconds": 19.78
+          },
+          "rendered": {
+            "out": "media/B27.mp4",
+            "at": "2026-12-18T17:39:08.891480+00:00"
+          }
+        },
+        "cue_times": {
+          "61": 1.28,
+          "67": 2.86,
+          "70": 8.14
+        },
+        "cue_template": {
+          "show": [
+            {
+              "at": "0.00",
+              "event": "godot/game/save_store.gd lines 61-72 at 2c48f55"
+            },
+            {
+              "at": "61",
+              "event": "line 61 highlighted: version first, before any other field"
+            },
+            {
+              "at": "67",
+              "event": "line 67 highlighted: newer → read_only for the session"
+            },
+            {
+              "at": "70",
+              "event": "line 70 highlighted: version 1: validate the whole file before touching live state"
+            }
+          ],
+          "cues": [
+            {
+              "at": "61",
+              "line": 61,
+              "label": "version first, before any other field"
+            },
+            {
+              "at": "67",
+              "line": 67,
+              "label": "newer → read_only for the session"
+            },
+            {
+              "at": "70",
+              "line": 70,
+              "label": "version 1: validate the whole file before touching live state"
+            }
+          ]
+        }
+      },
+      "engine": "kokoro",
+      "voice": "am_onyx",
+      "design_status": "observed",
+      "actual_duration_s": 19.78,
+      "audio_file": "mp3/beat-B27.mp3",
+      "render_duration_s": 19.8,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B27.mp4",
+        "filled_by": "remotion:GodotDevWorkbench",
+        "at": "2026-12-18T14:11:13"
+      }
+    },
+    {
+      "beat_id": "B28",
+      "act": "BODY",
+      "role_note": "Isolation: injectable path, --script saves nothing, scratch HOME backstop.",
+      "narration_text": "Tests must never touch a player's real save, so isolation has two layers. In code, the save path is injectable, and any session started with dash dash script, which is every test, gets an empty path: saving off. As a backstop, every run gets a scratch home folder. One honest limit: the real-folder check so far compared absence with absence, because no real win exists yet. It needs a rerun after Tharun's first win.",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "remotion",
+        "motion": "hold",
+        "show": [
+          {
+            "at": "0.00",
+            "event": "godot/game/main.gd lines 162-171 at 2c48f55"
+          },
+          {
+            "at": "4.47",
+            "event": "line 162 highlighted: the save path is chosen here"
+          },
+          {
+            "at": "7.16",
+            "event": "line 166 highlighted: --script (every test) → empty path"
+          },
+          {
+            "at": "13.13",
+            "event": "line 171 highlighted: otherwise user:// — which a scratch HOME moves"
+          }
+        ],
+        "anchors": [
+          [
+            "162",
+            "save path is injectable"
+          ],
+          [
+            "166",
+            "dash dash script"
+          ],
+          [
+            "171",
+            "scratch home"
+          ]
+        ],
+        "remotion": {
+          "pattern": "GodotDevWorkbench",
+          "props": {
+            "mode": "code",
+            "title": "Tests never touch the real save",
+            "project": "walker-tinknockout-tharun-m",
+            "path": "godot/game/main.gd @ 2c48f55",
+            "source": "Read from Git: main.gd at 2c48f55 · TEST-REPORT A10-6",
+            "code": "## A10 save rule (CHANGE-BRIEF.md §3): a session started with --script (every test)\n## saves nothing unless the test sets a path. `-- --save-path=<p>` picks another file\n## (manual checks); otherwise the player's user:// file.\nstatic func save_path() -> String:\n\tif \"--script\" in OS.get_cmdline_args() or \"-s\" in OS.get_cmdline_args():\n\t\treturn \"\"\n\tfor a in OS.get_cmdline_user_args():\n\t\tif a.begins_with(\"--save-path=\"):\n\t\t\treturn a.get_slice(\"=\", 1)\n\treturn SaveStore.DEFAULT_PATH",
+            "startLine": 162,
+            "codeFontSize": 23,
+            "inspectorLabel": "Source notes — not Inspector values",
+            "notes": [
+              {
+                "label": "Primary",
+                "value": "injectable path; --script → saving off"
+              },
+              {
+                "label": "Backstop",
+                "value": "HOME=../scratch-home on every run"
+              },
+              {
+                "label": "Real-HOME check",
+                "value": "absent before, absent after: no real win yet"
+              }
+            ],
+            "cues": [
+              {
+                "at": 4.47,
+                "line": 162,
+                "label": "the save path is chosen here"
+              },
+              {
+                "at": 7.16,
+                "line": 166,
+                "label": "--script (every test) → empty path"
+              },
+              {
+                "at": 13.13,
+                "line": 171,
+                "label": "otherwise user:// — which a scratch HOME moves"
+              }
+            ],
+            "image": "",
+            "imageLabel": "",
+            "output": [],
+            "durationSeconds": 22.08
+          },
+          "rendered": {
+            "out": "media/B28.mp4",
+            "at": "2026-12-18T17:54:16.794832+00:00"
+          }
+        },
+        "cue_times": {
+          "162": 4.47,
+          "166": 7.16,
+          "171": 13.13
+        },
+        "cue_template": {
+          "show": [
+            {
+              "at": "0.00",
+              "event": "godot/game/main.gd lines 162-171 at 2c48f55"
+            },
+            {
+              "at": "162",
+              "event": "line 162 highlighted: the save path is chosen here"
+            },
+            {
+              "at": "166",
+              "event": "line 166 highlighted: --script (every test) → empty path"
+            },
+            {
+              "at": "171",
+              "event": "line 171 highlighted: otherwise user:// — which a scratch HOME moves"
+            }
+          ],
+          "cues": [
+            {
+              "at": "162",
+              "line": 162,
+              "label": "the save path is chosen here"
+            },
+            {
+              "at": "166",
+              "line": 166,
+              "label": "--script (every test) → empty path"
+            },
+            {
+              "at": "171",
+              "line": 171,
+              "label": "otherwise user:// — which a scratch HOME moves"
+            }
+          ]
+        }
+      },
+      "engine": "kokoro",
+      "voice": "am_onyx",
+      "design_status": "comparison",
+      "actual_duration_s": 22.08,
+      "audio_file": "mp3/beat-B28.mp3",
+      "render_duration_s": 22.1,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B28.mp4",
+        "filled_by": "remotion:GodotDevWorkbench",
+        "at": "2026-12-18T14:11:13"
+      }
+    },
+    {
+      "beat_id": "B29",
+      "act": "BODY",
+      "role_note": "The JSON float bug, found by a probe.",
+      "narration_text": "And the save found a real bug, through a probe rather than a test. Godot four point seven point two's JSON parse comes back one unit in the last place off for eighteen thousand three hundred and ninety-three of nearly two hundred sixteen thousand tick times. Seven sixtieths of a second doesn't survive the round trip. So equalling your best after a relaunch counted as a new best. The fix: write full precision, and treat times within a millionth of a second as equal.",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "remotion",
+        "motion": "hold",
+        "show": [
+          {
+            "at": "0.00",
+            "event": "Probe output, Run 2"
+          },
+          {
+            "at": "8.18",
+            "event": "card 1 lights: 18,393"
+          },
+          {
+            "at": "11.90",
+            "event": "card 2 lights: 7/60 s"
+          },
+          {
+            "at": "17.73",
+            "event": "card 3 lights: Fix"
+          },
+          {
+            "at": "19.85",
+            "event": "card 4 lights: Rev 1D"
+          }
+        ],
+        "anchors": [
+          [
+            "n",
+            "eighteen thousand"
+          ],
+          [
+            "s",
+            "Seven sixtieths"
+          ],
+          [
+            "f",
+            "The fix"
+          ],
+          [
+            "d",
+            "within a millionth"
+          ]
+        ],
+        "remotion": {
+          "pattern": "GodotDesignFigure",
+          "props": {
+            "title": "A bug found by a probe",
+            "status": "OBSERVED · pinned by test_save_store.gd GM (relaunch)",
+            "image": "media/panels/probe.png",
+            "imageLabel": "Probe output, Run 2",
+            "excerpt": "",
+            "source": "Verbatim · evidence/a10/save/json-float-roundtrip.txt at e29ac3c",
+            "cards": [
+              {
+                "label": "18,393",
+                "text": "of 215,999 tick times"
+              },
+              {
+                "label": "7/60 s",
+                "text": "does not survive the round trip"
+              },
+              {
+                "label": "Fix",
+                "text": "full precision + 1e-6 s = equal"
+              },
+              {
+                "label": "Rev 1D",
+                "text": "Tharun to confirm"
+              }
+            ],
+            "cues": [
+              {
+                "at": 8.18,
+                "card": 0
+              },
+              {
+                "at": 11.9,
+                "card": 1
+              },
+              {
+                "at": 17.73,
+                "card": 2
+              },
+              {
+                "at": 19.85,
+                "card": 3
+              }
+            ],
+            "durationSeconds": 22.27
+          },
+          "rendered": {
+            "out": "media/B29.mp4",
+            "at": "2026-12-18T17:55:38.904488+00:00"
+          }
+        },
+        "cue_times": {
+          "n": 8.18,
+          "s": 11.9,
+          "f": 17.73,
+          "d": 19.85
+        },
+        "cue_template": {
+          "show": [
+            {
+              "at": "0.00",
+              "event": "Probe output, Run 2"
+            },
+            {
+              "at": "n",
+              "event": "card 1 lights: 18,393"
+            },
+            {
+              "at": "s",
+              "event": "card 2 lights: 7/60 s"
+            },
+            {
+              "at": "f",
+              "event": "card 3 lights: Fix"
+            },
+            {
+              "at": "d",
+              "event": "card 4 lights: Rev 1D"
+            }
+          ],
+          "cues": [
+            {
+              "at": "n",
+              "card": 0
+            },
+            {
+              "at": "s",
+              "card": 1
+            },
+            {
+              "at": "f",
+              "card": 2
+            },
+            {
+              "at": "d",
+              "card": 3
+            }
+          ]
+        }
+      },
+      "engine": "kokoro",
+      "voice": "am_onyx",
+      "design_status": "observed",
+      "actual_duration_s": 22.27,
+      "audio_file": "mp3/beat-B29.mp3",
+      "render_duration_s": 22.3,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B29.mp4",
+        "filled_by": "remotion:GodotDesignFigure",
+        "at": "2026-12-18T14:11:13"
+      }
+    },
+    {
+      "beat_id": "B30",
+      "act": "BODY",
+      "role_note": "The export in five steps; the first error already named the next problem.",
+      "narration_text": "The export, step by step. First a pack, which needs no templates: a hundred and sixty-nine files, and nothing from tests, tools or audits. Then a release export without templates, which failed exactly as predicted. But look at that first error. It already named the next problem: an arm sixty-four build needs ETC2 ASTC textures. That one wasn't predicted. One project setting fixed it, and the final export from the A ten source is a universal app, ad-hoc signed.",
+      "shot": {
+        "type": "STILL",
+        "source": "own",
+        "motion": "hold",
+        "show": [
+          {
+            "at": "0.00",
+            "event": "excerpt lines 556-556 and status banner"
+          },
+          {
+            "at": "9.29",
+            "event": "card 1 lights: Predicted"
+          },
+          {
+            "at": "17.52",
+            "event": "card 2 lights: Not predicted"
+          }
+        ],
+        "anchors": [
+          [
+            "c0",
+            "without templates"
+          ],
+          [
+            "c1",
+            "ETC2 ASTC"
+          ]
+        ],
+        "remotion": {
+          "pattern": "GodotDesignBoard",
+          "props": {
+            "title": "Five steps to a build",
+            "section": "10. Technical Description · Platform and engine",
+            "excerpt": "| **Targets** | macOS: a release export is built and runs headless (**Implemented**, A10, `evidence/a10/export/`); playing the exported build is **Human decision pending**. Windows: *Proposed*. Web: dropped. |",
+            "source": "Excerpt: GDD.md lines 556–556 · GDD.md v2.0 at e29ac3c · game source 2c48f55",
+            "status": "IMPLEMENTED · F26 built and run headless · play PENDING",
+            "visualLabel": "Log lines, read from Git (evidence/a10/export/)",
+            "layout": "image",
+            "cards": [
+              {
+                "label": "Predicted",
+                "text": "no templates → exit 1"
+              },
+              {
+                "label": "Not predicted",
+                "text": "ETC2/ASTC refused; one project setting"
+              }
+            ],
+            "cues": [
+              {
+                "at": 9.29,
+                "card": 0
+              },
+              {
+                "at": 17.52,
+                "card": 1
+              }
+            ],
+            "image": "media/panels/export.png",
+            "durationSeconds": 27.07
+          },
+          "rendered": {
+            "out": "media/B30.mp4",
+            "at": "2026-12-18T17:42:11.765216+00:00"
+          }
+        },
+        "typecheck": {
+          "embedded_image": "media/panels/export.png",
+          "mask": [
+            1676,
+            545,
+            3629,
+            1285
+          ],
+          "checked_by": "_tools/selfcheck.py -> _qc/SELFCHECK.md"
+        },
+        "cue_times": {
+          "c0": 9.29,
+          "c1": 17.52
+        },
+        "cue_template": {
+          "show": [
+            {
+              "at": "0.00",
+              "event": "excerpt lines 556-556 and status banner"
+            },
+            {
+              "at": "c0",
+              "event": "card 1 lights: Predicted"
+            },
+            {
+              "at": "c1",
+              "event": "card 2 lights: Not predicted"
+            }
+          ],
+          "cues": [
+            {
+              "at": "c0",
+              "card": 0
+            },
+            {
+              "at": "c1",
+              "card": 1
+            }
+          ]
+        }
+      },
+      "engine": "kokoro",
+      "voice": "am_onyx",
+      "design_status": "implemented",
+      "actual_duration_s": 27.07,
+      "audio_file": "mp3/beat-B30.mp3",
+      "render_duration_s": 27.1,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B30.mp4",
+        "filled_by": "remotion:GodotDesignBoard",
+        "at": "2026-12-18T14:11:13"
+      }
+    },
+    {
+      "beat_id": "B31",
+      "act": "BODY",
+      "role_note": "The state claimed, and how narrow it is.",
+      "narration_text": "So here's the state claimed, and it's deliberately narrow. Export-ready on this Mac only, an Apple M four, with Tharun's play of the export still pending. The evidence: a zip with this hash, and a headless run of three hundred frames that exits clean. What it doesn't show: another Mac, an Intel Mac, a downloaded copy with Gatekeeper's quarantine. Until Tharun plays it, relaunches it and reads the frame rate, the claim stays exactly this size.",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "remotion",
+        "motion": "hold",
+        "show": [
+          {
+            "at": "0.00",
+            "event": "excerpt lines 72-72 and status banner"
+          },
+          {
+            "at": "7.82",
+            "event": "card 1 lights: TinKnockout.zip"
+          },
+          {
+            "at": "10.72",
+            "event": "card 2 lights: Headless, 300 frames"
+          },
+          {
+            "at": "12.46",
+            "event": "card 3 lights: Not shown"
+          },
+          {
+            "at": "16.81",
+            "event": "card 4 lights: Owed (Tharun)"
+          }
+        ],
+        "anchors": [
+          [
+            "h",
+            "a zip with this hash"
+          ],
+          [
+            "r",
+            "three hundred frames"
+          ],
+          [
+            "n",
+            "What it doesn't show"
+          ],
+          [
+            "o",
+            "Until Tharun plays it"
+          ]
+        ],
+        "remotion": {
+          "pattern": "GodotDesignBoard",
+          "props": {
+            "title": "The claim, and its size",
+            "section": "Status at A10 · F26",
+            "excerpt": "| F26 | macOS release export, Forward+ | **Implemented** | `evidence/a10/export/`: built, universal, headless smoke run; playing it is pending |",
+            "source": "Excerpt: GDD.md lines 72–72 · GDD.md v2.0 at e29ac3c · game source 2c48f55",
+            "status": "PENDING · \"export-ready on this Mac only, with Tharun's play of the export pending\"",
+            "visualLabel": "README \"State claimed\"; TEST-REPORT A10-10",
+            "layout": "cards",
+            "cards": [
+              {
+                "label": "TinKnockout.zip",
+                "text": "SHA-256 f60de182…cf9ed0"
+              },
+              {
+                "label": "Headless, 300 frames",
+                "text": "exit 0"
+              },
+              {
+                "label": "Not shown",
+                "text": "another Mac, Intel, Gatekeeper quarantine"
+              },
+              {
+                "label": "Owed (Tharun)",
+                "text": "a round, the save after relaunch, --print-fps"
+              }
+            ],
+            "cues": [
+              {
+                "at": 7.82,
+                "card": 0
+              },
+              {
+                "at": 10.72,
+                "card": 1
+              },
+              {
+                "at": 12.46,
+                "card": 2
+              },
+              {
+                "at": 16.81,
+                "card": 3
+              }
+            ],
+            "image": "",
+            "durationSeconds": 22.04
+          },
+          "rendered": {
+            "out": "media/B31.mp4",
+            "at": "2026-12-18T17:43:03.750046+00:00"
+          }
+        },
+        "cue_times": {
+          "h": 7.82,
+          "r": 10.72,
+          "n": 12.46,
+          "o": 16.81
+        },
+        "cue_template": {
+          "show": [
+            {
+              "at": "0.00",
+              "event": "excerpt lines 72-72 and status banner"
+            },
+            {
+              "at": "h",
+              "event": "card 1 lights: TinKnockout.zip"
+            },
+            {
+              "at": "r",
+              "event": "card 2 lights: Headless, 300 frames"
+            },
+            {
+              "at": "n",
+              "event": "card 3 lights: Not shown"
+            },
+            {
+              "at": "o",
+              "event": "card 4 lights: Owed (Tharun)"
+            }
+          ],
+          "cues": [
+            {
+              "at": "h",
+              "card": 0
+            },
+            {
+              "at": "r",
+              "card": 1
+            },
+            {
+              "at": "n",
+              "card": 2
+            },
+            {
+              "at": "o",
+              "card": 3
+            }
+          ]
+        }
+      },
+      "engine": "kokoro",
+      "voice": "am_onyx",
+      "design_status": "pending",
+      "actual_duration_s": 22.04,
+      "audio_file": "mp3/beat-B31.mp3",
+      "render_duration_s": 22.066666666666666,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B31.mp4",
+        "filled_by": "remotion:GodotDesignBoard",
+        "at": "2026-12-18T14:11:13"
+      }
+    },
+    {
+      "beat_id": "B32",
+      "act": "VERDICT",
+      "role_note": "VERDICT — the GDD as a contract: tested / implemented / corrected / pending / proposed; what AI did and what stays human.",
+      "narration_text": "Verdict. As a contract, this document is unusually honest. Seventeen rows are tested, and the export is built. One write-up was corrected in the open. Seven rows wait on a human, and most of the six-night game is still a proposal. Claude organised the requirements, traced the evidence and ran the checks. What no check can settle is whether the scope is right, whether Rivet is fair, and whether it's worth playing. That's Tharun's, and it isn't done yet.",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "remotion",
+        "motion": "hold",
+        "show": [
+          {
+            "at": "0.10",
+            "event": "verdict artifact lines land"
+          }
+        ],
+        "anchors": [],
+        "remotion": {
+          "pattern": "ClaudeVerdictArtifact",
+          "props": {
+            "artifactTitle": "walker-tinknockout-tharun-m · Assignment 10",
+            "artifactHeading": "VERDICT · game source 2c48f55 · GDD v2.0",
+            "brandLabel": "WALKER · GODOT 4.7.2 · GAME DESIGN DOCUMENT",
+            "artifactLines": [
+              "TESTED  17 of 35 rows · 34 check runs, 0 unexpected",
+              "IMPLEMENTED  macOS export, built and run headless",
+              "CORRECTED  audit 2's write-up, in the open (revision 3)",
+              "PENDING  7 human rows: fair and fun, relaunch, two looks, fps, untuned numbers, R6's open question",
+              "PROPOSED  six nights, five toys, pickups, Versus",
+              "AI organised, traced and ran · Tharun owns scope, fairness and whether it's worth playing"
+            ],
+            "durationSeconds": 21.78
+          },
+          "rendered": {
+            "out": "media/B32.mp4",
+            "at": "2026-12-18T17:43:55.713517+00:00"
+          }
+        },
+        "cue_template": {
+          "show": [
+            {
+              "at": "0.10",
+              "event": "verdict artifact lines land"
+            }
+          ],
+          "cues": []
+        }
+      },
+      "engine": "kokoro",
+      "voice": "am_onyx",
+      "actual_duration_s": 21.78,
+      "audio_file": "mp3/beat-B32.mp3",
+      "render_duration_s": 21.8,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B32.mp4",
+        "filled_by": "remotion:ClaudeVerdictArtifact",
+        "at": "2026-12-18T14:11:13"
+      }
+    },
+    {
+      "beat_id": "B33",
+      "act": "VERDICT",
+      "role_note": "VERDICT — the five Supervisory Capacities, moments chosen by Tharun (Claude drafts, approved as is 2026-12-17).",
+      "narration_text": "And the five supervisory capacities, with the moments Tharun chose. Plausibility auditing: an editor run in assignment nine that caught warnings and overlapping labels every headless check had passed. Problem formulation: rules R one to R five, written into the assignment nine brief before any brain code. Tool orchestration: eight runs in the brief's order, the audits before any change. Interpretive judgment: Rivet forgets his retreat, keeps his combo, and punishes only in reach. Executive integration: cutting the pitch to the overlay, which kept every pinned timing.",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "remotion",
+        "motion": "hold",
+        "show": [
+          {
+            "at": "0.10",
+            "event": "five capacity lines land"
+          }
+        ],
+        "anchors": [],
+        "remotion": {
+          "pattern": "ClaudeVerdictArtifact",
+          "props": {
+            "artifactTitle": "walker-tinknockout-tharun-m · Assignment 10",
+            "artifactHeading": "FIVE SUPERVISORY CAPACITIES · Claude's drafts, approved by Tharun",
+            "brandLabel": "WALKER · SUPERVISORY CAPACITIES",
+            "artifactLines": [
+              "PA  Plausibility Auditing · the A9 editor run that caught what headless passed · 1561260",
+              "PF  Problem Formulation · rules R1–R5 in the A9 brief, before any brain code · 76d21f6",
+              "TO  Tool Orchestration · runs 0–7 in the brief's order, audits first · e305253 → 2c48f55",
+              "IJ  Interpretive Judgment · forget the retreat, keep the combo; punish only in reach · 1abb64c",
+              "EI  Executive Integration · the pitch cut to the overlay; every pinned timing kept · ba996e7"
+            ],
+            "durationSeconds": 31.84
+          },
+          "rendered": {
+            "out": "media/B33.mp4",
+            "at": "2026-12-18T17:56:51.872335+00:00"
+          }
+        },
+        "cue_template": {
+          "show": [
+            {
+              "at": "0.10",
+              "event": "five capacity lines land"
+            }
+          ],
+          "cues": []
+        }
+      },
+      "engine": "kokoro",
+      "voice": "am_onyx",
+      "actual_duration_s": 31.84,
+      "audio_file": "mp3/beat-B33.mp3",
+      "render_duration_s": 31.866666666666667,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B33.mp4",
+        "filled_by": "remotion:ClaudeVerdictArtifact",
+        "at": "2026-12-18T14:11:13"
+      }
+    },
+    {
+      "beat_id": "B34",
+      "act": "YOUR_TURN",
+      "role_note": "YOUR TURN — revise one design hypothesis and specify its test; Liam signs off.",
+      "narration_text": "Your turn. Here's a prompt for your own design document. Please use Walker to take one row of my game design document marked human decision pending, rewrite it as a claim a player could prove wrong, and specify the one check, automated or human, that would move it to tested. Change no code. The rewrite is the point. \"Rivet is fair\" can't fail. \"A new player wins a round within five tries\" can. Look for a check you could run this week. Liam, in for Bear. Thanks for watching.",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "remotion",
+        "motion": "type-on",
+        "show": [
+          {
+            "at": "0.10",
+            "event": "composer types the suggested prompt; source and credits land"
+          }
+        ],
+        "anchors": [],
+        "remotion": {
+          "pattern": "ClaudeComposerAsk",
+          "props": {
+            "greeting": "Your turn.",
+            "topic": "WALKER · YOUR TURN",
+            "segment": "one design hypothesis",
+            "command": "Please use Walker to take one row of my game design document marked Human decision pending, rewrite it as a claim a player could prove wrong, and specify the one check, automated or human, that would move it to Tested. Change no code.",
+            "runningText": "over to you…",
+            "output": [
+              "■ predict first: which of your pending rows could fail?",
+              "  SOURCE     game source 2c48f55 · GDD.md v2.0 (e29ac3c)",
+              "  NARRATION  written by Claude; approved by Tharun, 2026-12-17",
+              "  VOICE      Liam — Kokoro am_onyx, AI text-to-speech"
+            ],
+            "durationSeconds": 26.55
+          },
+          "rendered": {
+            "out": "media/B34.mp4",
+            "at": "2026-12-18T17:46:06.115840+00:00"
+          }
+        },
+        "cue_template": {
+          "show": [
+            {
+              "at": "0.10",
+              "event": "composer types the suggested prompt; source and credits land"
+            }
+          ],
+          "cues": []
+        }
+      },
+      "engine": "kokoro",
+      "voice": "am_onyx",
+      "actual_duration_s": 26.55,
+      "audio_file": "mp3/beat-B34.mp3",
+      "render_duration_s": 26.566666666666666,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B34.mp4",
+        "filled_by": "remotion:ClaudeComposerAsk",
+        "at": "2026-12-18T14:11:13"
+      }
+    },
+    {
+      "beat_id": "B35",
+      "act": "OUTRO",
+      "role_note": "OUTRO-LOCK — exact title, @NikBearBrown, slug-seeded mascot. Spoken, never scored; 1.0 s silent tail.",
+      "narration_text": "Tin Knockout, the Design Contract. At Nik Bear Brown.",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "remotion",
+        "motion": "hold",
+        "show": [
+          {
+            "at": "0.10",
+            "event": "locked title card"
+          }
+        ],
+        "anchors": [],
+        "remotion": {
+          "pattern": "ClaudeTitleOutro",
+          "props": {
+            "title": "Tin Knockout, the Design Contract",
+            "slug": "claude-liam-walker-tinknockout-tharun-m-a10-gdd",
+            "durationSeconds": 4.88
+          },
+          "rendered": {
+            "out": "media/B35.mp4",
+            "at": "2026-12-18T17:46:20.184011+00:00"
+          }
+        },
+        "cue_template": {
+          "show": [
+            {
+              "at": "0.10",
+              "event": "locked title card"
+            }
+          ],
+          "cues": []
+        }
+      },
+      "engine": "kokoro",
+      "voice": "am_onyx",
+      "kind": "outro_voice",
+      "actual_duration_s": 4.88,
+      "audio_file": "mp3/beat-B35.mp3",
+      "voice_duration_s": 3.88,
+      "outro_tail_s": 1.0,
+      "render_duration_s": 4.9,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B35.mp4",
+        "filled_by": "remotion:ClaudeTitleOutro",
+        "at": "2026-12-18T14:11:13"
+      }
+    }
+  ]
+}

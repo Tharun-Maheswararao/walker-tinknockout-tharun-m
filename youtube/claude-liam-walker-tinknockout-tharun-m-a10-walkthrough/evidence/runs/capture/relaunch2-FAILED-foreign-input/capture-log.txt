@@ -1,0 +1,22 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+Vulkan 1.2.334 - Forward+ - Using Device #0: Apple - Apple M4
+
+Movie Maker mode enabled, recording movie in 3840×2160 @ 60 FPS...
+FILM case relaunch args { "film_case": "relaunch", "film_log": "/Users/tharunmaheswararao/Documents/csye7270/walker-tinknockout-tharun-m/youtube/claude-liam-walker-tinknockout-tharun-m-a10-walkthrough/evidence/runs/capture/relaunch2" }
+FILM user_data_dir /Users/tharunmaheswararao/Documents/csye7270/scratch-home-film1/Library/Application Support/Godot/app_userdata/walker-tinknockout
+FILM save path user://tin_knockout_save.json exists false best <null> warning ''
+FILM title text: No best yet
+EVENT tick 2 frame 2 fight_f -1: WINDOW focus in
+EVENT tick 2 frame 2 fight_f -1: FOREIGN mouse motion (first; counted, not fatal): Mouse motion at position ((319.1534, 183.7037)) with velocity ((0.0, 0.0))
+EVENT tick 5 frame 5 fight_f -1: WINDOW focus out (OS window focus left the game)
+WARNING: 4 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 2 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)
+--------------------------------------------------------------------------------
+Done recording movie at path: /private/tmp/claude-501/s/459297457493/scratchpad/frames/relaunch2/frame.png
+20 frames at 60 FPS (movie length: 00:00:00:20), recorded in 00:01:29 (1% of real-time speed).
+CPU render time: 0.01 seconds (average: 0.39 ms/frame)
+GPU render time: 0.23 seconds (average: 11.56 ms/frame)
+Encoding time: 83.88 seconds (average: 4193.91 ms/frame)
+--------------------------------------------------------------------------------

@@ -1,0 +1,207 @@
+{
+ "B02": {
+  "voice_lufs": -24.9,
+  "takes": {
+   "main2": {
+    "take_lufs": -12.5,
+    "bed_gain_db": -30.4,
+    "up_gain_db": -20.4
+   }
+  },
+  "up_segments": [],
+  "peak_before_limit": 0.361,
+  "played_frames": 76,
+  "held_frames": 522,
+  "mix_lufs": -25.2
+ },
+ "B03": {
+  "voice_lufs": -24.8,
+  "takes": {
+   "main2": {
+    "take_lufs": -12.5,
+    "bed_gain_db": -30.3,
+    "up_gain_db": -20.3
+   }
+  },
+  "up_segments": [],
+  "peak_before_limit": 0.544,
+  "played_frames": 230,
+  "held_frames": 869,
+  "mix_lufs": -25.1
+ },
+ "B04": {
+  "voice_lufs": -25.2,
+  "takes": {
+   "main2": {
+    "take_lufs": -12.5,
+    "bed_gain_db": -30.7,
+    "up_gain_db": -20.7
+   }
+  },
+  "up_segments": [],
+  "peak_before_limit": 0.473,
+  "played_frames": 91,
+  "held_frames": 475,
+  "mix_lufs": -25.5
+ },
+ "B05": {
+  "voice_lufs": -24.7,
+  "takes": {
+   "main2": {
+    "take_lufs": -12.5,
+    "bed_gain_db": -30.2,
+    "up_gain_db": -20.2
+   }
+  },
+  "up_segments": [],
+  "peak_before_limit": 0.414,
+  "played_frames": 118,
+  "held_frames": 562,
+  "mix_lufs": -25.0
+ },
+ "B06": {
+  "voice_lufs": -24.8,
+  "takes": {
+   "main2": {
+    "take_lufs": -12.5,
+    "bed_gain_db": -30.3,
+    "up_gain_db": -20.3
+   }
+  },
+  "up_segments": [],
+  "peak_before_limit": 0.502,
+  "played_frames": 68,
+  "held_frames": 1077,
+  "mix_lufs": -25.1
+ },
+ "B07": {
+  "voice_lufs": -24.7,
+  "takes": {
+   "main2": {
+    "take_lufs": -12.5,
+    "bed_gain_db": -30.2,
+    "up_gain_db": -20.2
+   }
+  },
+  "up_segments": [],
+  "peak_before_limit": 0.377,
+  "played_frames": 86,
+  "held_frames": 459,
+  "mix_lufs": -25.0
+ },
+ "B08": {
+  "voice_lufs": -24.5,
+  "takes": {
+   "main2": {
+    "take_lufs": -12.5,
+    "bed_gain_db": -30.0,
+    "up_gain_db": -20.0
+   }
+  },
+  "up_segments": [],
+  "peak_before_limit": 0.722,
+  "played_frames": 161,
+  "held_frames": 721,
+  "mix_lufs": -24.8
+ },
+ "B09": {
+  "voice_lufs": -24.8,
+  "takes": {
+   "main2": {
+    "take_lufs": -12.5,
+    "bed_gain_db": -30.3,
+    "up_gain_db": -20.3
+   }
+  },
+  "up_segments": [],
+  "peak_before_limit": 0.515,
+  "played_frames": 145,
+  "held_frames": 423,
+  "mix_lufs": -25.1
+ },
+ "B10": {
+  "voice_lufs": -24.2,
+  "takes": {
+   "relaunch2": {
+    "take_lufs": -33.8,
+    "bed_gain_db": -8.4,
+    "up_gain_db": 1.6
+   }
+  },
+  "up_segments": [],
+  "peak_before_limit": 0.345,
+  "played_frames": 121,
+  "held_frames": 190,
+  "mix_lufs": -24.5
+ },
+ "B11": {
+  "voice_lufs": -24.6,
+  "takes": {
+   "save_corrupt": {
+    "take_lufs": -33.8,
+    "bed_gain_db": -8.8,
+    "up_gain_db": 1.2
+   },
+   "save_newer": {
+    "take_lufs": -33.8,
+    "bed_gain_db": -8.8,
+    "up_gain_db": 1.2
+   }
+  },
+  "up_segments": [],
+  "peak_before_limit": 0.548,
+  "played_frames": 242,
+  "held_frames": 703,
+  "mix_lufs": -24.9
+ },
+ "B12": {
+  "voice_lufs": -24.6,
+  "takes": {
+   "restart": {
+    "take_lufs": -15.4,
+    "bed_gain_db": -27.2,
+    "up_gain_db": -17.2
+   }
+  },
+  "up_segments": [],
+  "peak_before_limit": 0.467,
+  "played_frames": 403,
+  "held_frames": 487,
+  "mix_lufs": -24.9
+ },
+ "B13": {
+  "voice_lufs": -24.4,
+  "takes": {
+   "extras": {
+    "take_lufs": -15.0,
+    "bed_gain_db": -27.4,
+    "up_gain_db": -17.4
+   }
+  },
+  "up_segments": [
+   1,
+   2,
+   3
+  ],
+  "peak_before_limit": 0.518,
+  "played_frames": 379,
+  "held_frames": 414,
+  "mix_lufs": -24.7
+ },
+ "B14": {
+  "voice_lufs": -24.8,
+  "takes": {
+   "export": {
+    "take_lufs": -33.1,
+    "bed_gain_db": -9.7,
+    "up_gain_db": 0.3
+   }
+  },
+  "up_segments": [],
+  "peak_before_limit": 0.458,
+  "played_frames": 121,
+  "held_frames": 361,
+  "mix_lufs": -25.1
+ },
+ "_rule": "game sound from each take's frame.wav on the same frames as the picture (silence on held frames), 18 LU under the voice; 8 LU under it in B13 segments m, n, back"
+}

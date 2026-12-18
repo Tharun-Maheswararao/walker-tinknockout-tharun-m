@@ -1,0 +1,8 @@
+after export: 2026-12-18T13:23:18-05:00
+total 0
+drwxr-xr-x@  6 tharunmaheswararao  staff   192 Dec 18 13:18 .
+drwxr-xr-x@  3 tharunmaheswararao  staff    96 Dec 17 22:05 ..
+drwxr-xr-x@  7 tharunmaheswararao  staff   224 Dec 18 13:20 logs
+drwxr-xr-x@  2 tharunmaheswararao  staff    64 Dec 17 22:05 objectdb_snapshots
+drwxr-xr-x@ 71 tharunmaheswararao  staff  2272 Dec 17 22:13 shader_cache
+drwxr-xr-x@  3 tharunmaheswararao  staff    96 Dec 17 22:13 vulkan

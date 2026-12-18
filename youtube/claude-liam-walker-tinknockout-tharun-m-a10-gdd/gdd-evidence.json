@@ -1,0 +1,282 @@
+{
+ "schema_version": 1,
+ "document": {
+  "path": "GDD.md",
+  "revision": "e29ac3c",
+  "sha256": "a4636abe00e0f30d5d6c74d466459af936892c84765d9cb380fb811e9a4ecb64",
+  "version": "2.0 (2026-12-17)"
+ },
+ "game_source": "2c48f55",
+ "sections": [
+  {
+   "heading": "Contents",
+   "exclusion": "A navigation list with no design content; the film follows its order instead."
+  },
+  {
+   "heading": "Status at A10",
+   "beat_ids": [
+    "B02",
+    "B03",
+    "B04",
+    "B09",
+    "B17",
+    "B25",
+    "B31",
+    "B32"
+   ]
+  },
+  {
+   "heading": "1. Name of the Game",
+   "beat_ids": [
+    "B05"
+   ]
+  },
+  {
+   "heading": "2. Concept",
+   "beat_ids": [
+    "B05",
+    "B06"
+   ]
+  },
+  {
+   "heading": "3. Game Flow",
+   "beat_ids": [
+    "B07"
+   ]
+  },
+  {
+   "heading": "4. Game Elements and Assets",
+   "beat_ids": [
+    "B08"
+   ]
+  },
+  {
+   "heading": "5. Main Characters",
+   "beat_ids": [
+    "B09",
+    "B21",
+    "B22",
+    "B23",
+    "B24",
+    "B25"
+   ]
+  },
+  {
+   "heading": "6. Story",
+   "beat_ids": [
+    "B10"
+   ]
+  },
+  {
+   "heading": "7. Gameplay",
+   "beat_ids": [
+    "B11",
+    "B12",
+    "B13"
+   ]
+  },
+  {
+   "heading": "8. Graphics and Styling",
+   "beat_ids": [
+    "B14"
+   ]
+  },
+  {
+   "heading": "9. Music and Sound Effects",
+   "beat_ids": [
+    "B15"
+   ]
+  },
+  {
+   "heading": "10. Technical Description",
+   "beat_ids": [
+    "B16",
+    "B17",
+    "B26",
+    "B27",
+    "B28",
+    "B29",
+    "B30",
+    "B31"
+   ]
+  }
+ ],
+ "excerpts": [
+  {
+   "beat_id": "B02",
+   "start_line": 17,
+   "end_line": 20,
+   "text": "> - *Proposed*: designed here, not in the game. Its numbers are starting values that playtests would tune.\n> - **Implemented**: in the game at tag `a10`, but no automated test checks it. Seen in play, or not at all.\n> - **Tested**: in the game, and a named automated check covers it. That shows the rule holds for the cases tested, not that it feels right.\n> - **Human decision pending**: needs a decision or a judgement from me (Tharun) that no check can make."
+  },
+  {
+   "beat_id": "B03",
+   "start_line": 22,
+   "end_line": 22,
+   "text": "> Numbers for implemented features are copied from the code (`godot/fighter/fighter.gd`). The [status table](#status-at-a10) lists every feature with an ID, and the evidence for its label. Labels were drafted by Claude from the tests at `2c48f55`; I have not yet reviewed them."
+  },
+  {
+   "beat_id": "B04",
+   "start_line": 11,
+   "end_line": 12,
+   "text": "| **Version** | 1.0 · 2026-10-19 |\n| **Engine** | Godot 4.7.2 (GDScript, GL Compatibility renderer) |"
+  },
+  {
+   "beat_id": "B05",
+   "start_line": 115,
+   "end_line": 115,
+   "text": "One full spring can't knock out a full-health opponent. With 100 wind the best you can deal is about 59 damage (88 if every hit lands while they are stalled). So **every round forces at least one rewind**, and the fight becomes a series of small bets: *spend now, or step back and wind?*"
+  },
+  {
+   "beat_id": "B06",
+   "start_line": 121,
+   "end_line": 121,
+   "text": "| **1. Every move costs wind** | The spring is the whole strategy. The player must always know how much wind is left, and spending it must always be a choice. |"
+  },
+  {
+   "beat_id": "B07",
+   "start_line": 149,
+   "end_line": 149,
+   "text": "| **Pause** | Music muffled under a low-pass filter and 10 dB quieter, as if heard from underwater | Resume, restart bout, move list, quit to the map | **Built** (resume only) |"
+  },
+  {
+   "beat_id": "B09",
+   "start_line": 208,
+   "end_line": 208,
+   "text": "Every fighter is a wind-up tin toy with a key on its back, so every fighter plays by the same spring rules. What changes is the spring size, the moves, and one **tell**: something you can see before their big attack lands."
+  },
+  {
+   "beat_id": "B10",
+   "start_line": 263,
+   "end_line": 263,
+   "text": "In a toy shop that closes for good on Sunday, a half-price tin diver has six nights to fight his way up the shelves, win the Golden Key that never runs down, and wind every toy in the shop for one last, shop-saving night."
+  },
+  {
+   "beat_id": "B11",
+   "start_line": 333,
+   "end_line": 333,
+   "text": "- **Vulnerable states hurt more.** A hit while REWIND or EMPTY does **1.5× damage** and a **0.80 s knockdown** instead of the normal 0.32 s stun, with a bigger push and a camera roll."
+  },
+  {
+   "beat_id": "B12",
+   "start_line": 377,
+   "end_line": 377,
+   "text": "| **1 · Mon** | **The Goldfish Bowl** on the counter (**Built**) | Rivet | Spend, back off, rewind. Punish the opponent who stops to wind. | None (the sunken castle is scenery) | Winding-key pickups |"
+  },
+  {
+   "beat_id": "B13",
+   "start_line": 411,
+   "end_line": 411,
+   "text": "**What is not a loss:** running out of wind. EMPTY is a punishable stall, never a defeat. A round can only be lost through health or the clock, so the spring always stays a risk you choose to take."
+  },
+  {
+   "beat_id": "B14",
+   "start_line": 472,
+   "end_line": 472,
+   "text": "6. **Contrast check before generating.** The slice found that Rivet's verdigris suit almost vanished against the planned gravel (1.07:1), and Bolt's helmet against the pink castle is 1.02:1. Every new fighter is checked against its arena's colours first."
+  },
+  {
+   "beat_id": "B15",
+   "start_line": 539,
+   "end_line": 539,
+   "text": "1. **Sound never decides game state.** Gameplay sends signals and the audio code listens; a muted or missing sound changes nothing that happens. A test runs the same fight muted and unmuted and checks the end state is identical."
+  },
+  {
+   "beat_id": "B16",
+   "start_line": 568,
+   "end_line": 568,
+   "text": "- **Fighter (`fighter/fighter.gd`)** is one class for every fighter. All tuning (costs, frame timings, damage, hitboxes) lives in one table at the top of the file. A human, the AI or a second player all control a fighter the same way, by filling in its `intent`, so a new controller never needs new fighter code."
+  },
+  {
+   "beat_id": "B17",
+   "start_line": 647,
+   "end_line": 647,
+   "text": "| **Fair AI** | Pattern opponents can feel either cheap or brainless | Every opponent has a visible tell; only seeded randomness, so problems can be reproduced; at least two outside playtesters per night |"
+  },
+  {
+   "beat_id": "B18",
+   "start_line": 82,
+   "end_line": 82,
+   "text": "**Pitch items not built** (A8 \"will exist\"): a reusable `Fighter.tscn` and training room, animated cutlass/block/hurt, the input buffer, and the `AnimationTree` comparison were dropped. Reasons are in the [README's pitch ledger](README.md#pitch-ledger-a8-pitchproject-briefmd-will-exist)."
+  },
+  {
+   "beat_id": "B25",
+   "start_line": 56,
+   "end_line": 56,
+   "text": "| F11 | Low-wind Rivet steps in toward a defenceless Bolt just out of reach | **Human decision pending** | `CHANGE-BRIEF.md` revision 3; not built |"
+  },
+  {
+   "beat_id": "B26",
+   "start_line": 585,
+   "end_line": 585,
+   "text": "| **Save** | *Proposed*: medals, unlocks, trial results, options. **Tested** at A10: one value, Bolt's fastest win, in `user://tin_knockout_save.json`, with versioned save rules (`CHANGE-BRIEF.md` §3; `test_save_store.gd`, `test_save_isolation.gd`). Quit, relaunch and confirm is **Human decision pending** (my check) |"
+  },
+  {
+   "beat_id": "B30",
+   "start_line": 556,
+   "end_line": 556,
+   "text": "| **Targets** | macOS: a release export is built and runs headless (**Implemented**, A10, `evidence/a10/export/`); playing the exported build is **Human decision pending**. Windows: *Proposed*. Web: dropped. |"
+  },
+  {
+   "beat_id": "B31",
+   "start_line": 72,
+   "end_line": 72,
+   "text": "| F26 | macOS release export, Forward+ | **Implemented** | `evidence/a10/export/`: built, universal, headless smoke run; playing it is pending |"
+  }
+ ],
+ "evidence": [
+  {
+   "path": "evidence/gdd-sha256.txt",
+   "sha256": "5ae5eec46d1edffba89a1791cfaf323b83e155ee82cc1d760d34b743fc704dca",
+   "method": "sha256 of GDD.md at e29ac3c and in the working tree",
+   "supports": "the document version the excerpts come from"
+  },
+  {
+   "path": "evidence/source-identity.txt",
+   "sha256": "e5c5c8af1ab9c220da0069afdba053f3a6bf47bc5cae5750f6ac7e8523306532",
+   "method": "git rev-parse, git diff --stat 2c48f55 HEAD -- godot teach scripts, git archive hash",
+   "supports": "every code panel and capture shows game source 2c48f55"
+  },
+  {
+   "path": "evidence/status-counts.txt",
+   "sha256": "4572ee6d64fb67f920efe30de79290751e93d808cc309e08ba5b4654ce88572e",
+   "method": "script count of GDD lines 46-80 status column",
+   "supports": "B03 and B32 counts (17/5/7/6 of 35)"
+  },
+  {
+   "path": "evidence/export-final-zip-check.txt",
+   "sha256": "51e5090da1a89f4018b05f3097f51231fb4410671b4751e6bf4f0fb787289d94",
+   "method": "read-only unzip of build/macos/TinKnockout.zip in the scratchpad; shasum, file, codesign -dv, diff -rq",
+   "supports": "B30: the final zip is universal and ad-hoc signed (app-inspection.txt covers the earlier zip)"
+  },
+  {
+   "path": "evidence/capture/front_door-capture-log.txt",
+   "sha256": "3b5e349b5da25ca2778a41fe4d80e47ea27400b0d2ed6d74842c5af6627fe129",
+   "method": "Movie Maker windowed capture log, scripted input",
+   "supports": "B05, B07, B11, B20 footage and held frames"
+  },
+  {
+   "path": "evidence/capture/f2_overlay-capture-log.txt",
+   "sha256": "4d8ca7377d7aa8988ad0e9af449caee3fcd2471d2c73bcce156a820dbf1c5424",
+   "method": "Movie Maker windowed capture log, scripted input",
+   "supports": "B21 held frame"
+  },
+  {
+   "path": "evidence/capture/prop_room-capture-log.txt",
+   "sha256": "ca5b57ca67f1906e2ddf5d795bebddbaccf4b6cabdc6d5695e8f69fef08da3c1",
+   "method": "Movie Maker windowed capture log, scripted input",
+   "supports": "B08 footage"
+  },
+  {
+   "path": "evidence/capture/captures.sha256",
+   "sha256": "3569d0dd787b984c474bee168a269ac78e4eb5348958a665888b1506c7e4ae59",
+   "method": "sha256 of the encoded takes and stills (media gitignored)",
+   "supports": "which media each beat used"
+  },
+  {
+   "path": "evidence/panels.sha256",
+   "sha256": "93b871296912e7db07785a570de67726f2730b245be4ef439c60384d0daffd44",
+   "method": "sha256 of media/panels/*.png built by _tools/make_panels.py from git",
+   "supports": "B18, B22, B29, B30 panels"
+  }
+ ]
+}

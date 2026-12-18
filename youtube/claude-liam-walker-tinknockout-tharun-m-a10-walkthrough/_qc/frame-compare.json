@@ -1,0 +1,244 @@
+{
+ "master": "/Users/tharunmaheswararao/Documents/csye7270/walker-tinknockout-tharun-m/youtube/claude-liam-walker-tinknockout-tharun-m-a10-walkthrough/exports/landscape/claude-liam-walker-tinknockout-tharun-m-a10-walkthrough.mp4",
+ "frames_compared": 12093,
+ "frames_expected": 12093,
+ "beats": {
+  "B00": {
+   "first": 0,
+   "last": 526,
+   "min_psnr": 38.32,
+   "mean_psnr": 38.33,
+   "frames_below_30db": 0,
+   "first_low": []
+  },
+  "B01": {
+   "first": 527,
+   "last": 1153,
+   "min_psnr": 61.87,
+   "mean_psnr": 68.11,
+   "frames_below_30db": 0,
+   "first_low": []
+  },
+  "B02": {
+   "first": 1154,
+   "last": 1751,
+   "min_psnr": 60.39,
+   "mean_psnr": 60.76,
+   "frames_below_30db": 0,
+   "first_low": []
+  },
+  "B03": {
+   "first": 1752,
+   "last": 2850,
+   "min_psnr": 57.4,
+   "mean_psnr": 62.96,
+   "frames_below_30db": 0,
+   "first_low": []
+  },
+  "B04": {
+   "first": 2851,
+   "last": 3416,
+   "min_psnr": 55.2,
+   "mean_psnr": 58.58,
+   "frames_below_30db": 0,
+   "first_low": []
+  },
+  "B05": {
+   "first": 3417,
+   "last": 4096,
+   "min_psnr": 54.5,
+   "mean_psnr": 57.05,
+   "frames_below_30db": 0,
+   "first_low": []
+  },
+  "B06": {
+   "first": 4097,
+   "last": 5241,
+   "min_psnr": 53.95,
+   "mean_psnr": 59.17,
+   "frames_below_30db": 0,
+   "first_low": []
+  },
+  "B07": {
+   "first": 5242,
+   "last": 5786,
+   "min_psnr": 56.18,
+   "mean_psnr": 58.43,
+   "frames_below_30db": 0,
+   "first_low": []
+  },
+  "B08": {
+   "first": 5787,
+   "last": 6668,
+   "min_psnr": 54.29,
+   "mean_psnr": 58.77,
+   "frames_below_30db": 0,
+   "first_low": []
+  },
+  "B09": {
+   "first": 6669,
+   "last": 7236,
+   "min_psnr": 53.88,
+   "mean_psnr": 57.58,
+   "frames_below_30db": 0,
+   "first_low": []
+  },
+  "B10": {
+   "first": 7237,
+   "last": 7547,
+   "min_psnr": 57.91,
+   "mean_psnr": 59.14,
+   "frames_below_30db": 0,
+   "first_low": []
+  },
+  "B11": {
+   "first": 7548,
+   "last": 8492,
+   "min_psnr": 57.29,
+   "mean_psnr": 59.53,
+   "frames_below_30db": 0,
+   "first_low": []
+  },
+  "B12": {
+   "first": 8493,
+   "last": 9382,
+   "min_psnr": 53.75,
+   "mean_psnr": 58.17,
+   "frames_below_30db": 0,
+   "first_low": []
+  },
+  "B13": {
+   "first": 9383,
+   "last": 10175,
+   "min_psnr": 54.17,
+   "mean_psnr": 58.52,
+   "frames_below_30db": 0,
+   "first_low": []
+  },
+  "B14": {
+   "first": 10176,
+   "last": 10657,
+   "min_psnr": 55.78,
+   "mean_psnr": 58.32,
+   "frames_below_30db": 0,
+   "first_low": []
+  },
+  "B15": {
+   "first": 10658,
+   "last": 11528,
+   "min_psnr": 60.64,
+   "mean_psnr": 63.37,
+   "frames_below_30db": 0,
+   "first_low": []
+  },
+  "B16": {
+   "first": 11529,
+   "last": 11950,
+   "min_psnr": 63.56,
+   "mean_psnr": 65.89,
+   "frames_below_30db": 0,
+   "first_low": []
+  },
+  "B17": {
+   "first": 11951,
+   "last": 12092,
+   "min_psnr": 66.86,
+   "mean_psnr": 69.95,
+   "frames_below_30db": 0,
+   "first_low": []
+  }
+ },
+ "frames_below_30db": 0,
+ "audio": {
+  "B00": {
+   "start_s": 0.0,
+   "corr": 0.9998,
+   "best_lag_ms": 0.0
+  },
+  "B01": {
+   "start_s": 17.567,
+   "corr": 0.9906,
+   "best_lag_ms": 0.0
+  },
+  "B02": {
+   "start_s": 38.467,
+   "corr": 0.9916,
+   "best_lag_ms": 0.0
+  },
+  "B03": {
+   "start_s": 58.4,
+   "corr": 0.9998,
+   "best_lag_ms": 0.0
+  },
+  "B04": {
+   "start_s": 95.033,
+   "corr": 0.991,
+   "best_lag_ms": 0.0
+  },
+  "B05": {
+   "start_s": 113.9,
+   "corr": 0.9998,
+   "best_lag_ms": 0.0
+  },
+  "B06": {
+   "start_s": 136.567,
+   "corr": 0.9904,
+   "best_lag_ms": 0.0
+  },
+  "B07": {
+   "start_s": 174.733,
+   "corr": 0.9911,
+   "best_lag_ms": 0.0
+  },
+  "B08": {
+   "start_s": 192.9,
+   "corr": 0.9998,
+   "best_lag_ms": 0.0
+  },
+  "B09": {
+   "start_s": 222.3,
+   "corr": 0.9998,
+   "best_lag_ms": 0.0
+  },
+  "B10": {
+   "start_s": 241.233,
+   "corr": 0.9889,
+   "best_lag_ms": 0.0
+  },
+  "B11": {
+   "start_s": 251.6,
+   "corr": 0.9999,
+   "best_lag_ms": 0.0
+  },
+  "B12": {
+   "start_s": 283.1,
+   "corr": 0.9999,
+   "best_lag_ms": 0.0
+  },
+  "B13": {
+   "start_s": 312.767,
+   "corr": 0.991,
+   "best_lag_ms": 0.0
+  },
+  "B14": {
+   "start_s": 339.2,
+   "corr": 0.9998,
+   "best_lag_ms": 0.0
+  },
+  "B15": {
+   "start_s": 355.267,
+   "corr": 0.9914,
+   "best_lag_ms": 0.0
+  },
+  "B16": {
+   "start_s": 384.3,
+   "corr": 0.9998,
+   "best_lag_ms": 0.0
+  },
+  "B17": {
+   "start_s": 398.367,
+   "corr": 0.9897,
+   "best_lag_ms": 0.0
+  }
+ }
+}

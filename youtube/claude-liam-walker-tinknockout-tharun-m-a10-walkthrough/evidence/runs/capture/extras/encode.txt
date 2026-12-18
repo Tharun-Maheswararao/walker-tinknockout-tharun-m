@@ -1,0 +1,7 @@
+take extras
+png frames 1764 (first index 0)
+decoded (width,height,frames) 3840,2160,1764
+wav duration 29.400000
+mp4 /Users/tharunmaheswararao/Documents/csye7270/walker-tinknockout-tharun-m/youtube/claude-liam-walker-tinknockout-tharun-m-a10-walkthrough/capture/extras-4k60.mp4
+sha256 94411fa3792a08597705b8ebd02857fa3ab2b12c7a93c83a08a653082dc8345c
+bytes 22687637

@@ -1,0 +1,7 @@
+take export
+png frames 240 (first index 0)
+decoded (width,height,frames) 3840,2160,240
+wav duration 4.000000
+mp4 /Users/tharunmaheswararao/Documents/csye7270/walker-tinknockout-tharun-m/youtube/claude-liam-walker-tinknockout-tharun-m-a10-walkthrough/capture/export-4k60.mp4
+sha256 b6b4536ea48a22b92ba2c21d4d60e9ba7b7f3146ea2678a9bf9388766f06f33f
+bytes 923494

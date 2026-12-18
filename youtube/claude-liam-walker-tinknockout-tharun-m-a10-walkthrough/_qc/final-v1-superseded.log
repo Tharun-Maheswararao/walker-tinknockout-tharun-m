@@ -1,0 +1,44 @@
+[typecheck] wrote /Users/tharunmaheswararao/Documents/csye7270/walker-tinknockout-tharun-m/youtube/claude-liam-walker-tinknockout-tharun-m-a10-walkthrough/TYPECHECK.md
+[typecheck] §8.10 B00: SKIP
+[typecheck] §8.10 B01: SKIP
+[typecheck] §8.10 B02: SKIP
+[typecheck] §8.10 B03: SKIP
+[typecheck] §8.10 B04: SKIP
+[typecheck] §8.10 B05: SKIP
+[typecheck] §8.10 B06: SKIP
+[typecheck] §8.10 B07: SKIP
+[typecheck] §8.10 B08: SKIP
+[typecheck] §8.10 B09: SKIP
+[typecheck] §8.10 B10: SKIP
+[typecheck] §8.10 B11: SKIP
+[typecheck] §8.10 B12: SKIP
+[typecheck] §8.10 B13: SKIP
+[typecheck] §8.10 B14: SKIP
+[typecheck] §8.10 B15: 0.70
+[typecheck] §8.10 B16: SKIP
+[typecheck] §8.10 B17: SKIP
+[typecheck] GATE T: PASS
+[art] compiled B00  VIDEO    17.6s  ← B00.mp4
+[art] compiled B01  VIDEO    20.9s  ← B01.mp4
+[art] compiled B02  VIDEO    19.9s  ← B02.mp4
+[art] compiled B03  VIDEO    36.6s  ← B03.mp4
+[art] compiled B04  VIDEO    18.9s  ← B04.mp4
+[art] compiled B05  VIDEO    22.7s  ← B05.mp4
+[art] compiled B06  VIDEO    38.2s  ← B06.mp4
+[art] compiled B07  VIDEO    18.2s  ← B07.mp4
+[art] compiled B08  VIDEO    29.4s  ← B08.mp4
+[art] compiled B09  VIDEO    18.9s  ← B09.mp4
+[art] compiled B10  VIDEO    10.4s  ← B10.mp4
+[art] compiled B11  VIDEO    31.5s  ← B11.mp4
+[art] compiled B12  VIDEO    29.7s  ← B12.mp4
+[art] compiled B13  VIDEO    26.4s  ← B13.mp4
+[art] compiled B14  VIDEO    16.1s  ← B14.mp4
+[art] compiled B15  VIDEO    29.0s  ← B15.mp4
+[art] compiled B16  VIDEO    14.1s  ← B16.mp4
+[art] compiled B17  VIDEO     4.7s  ← B17.mp4
+[art] motion histogram: hold:16  type-on:2
+[art] build stamp → beat_sheet.json (18/18 filled)
+[art] wrote /Users/tharunmaheswararao/Documents/csye7270/walker-tinknockout-tharun-m/youtube/claude-liam-walker-tinknockout-tharun-m-a10-walkthrough/exports/landscape/claude-liam-walker-tinknockout-tharun-m-a10-walkthrough.mp4  (403.1s, audio: per-beat timeline (source audio preserved), drawtext: no — PIL overlays)
+[art] slots: 18/18 filled — B00:VIDEO B01:VIDEO B02:VIDEO B03:VIDEO B04:VIDEO B05:VIDEO B06:VIDEO B07:VIDEO B08:VIDEO B09:VIDEO B10:VIDEO B11:VIDEO B12:VIDEO B13:VIDEO B14:VIDEO B15:VIDEO B16:VIDEO B17:VIDEO
+./art final $R --height 2160 --fps 30 --out $R/exports/landscape  1936.08s user 130.88s system 626% cpu 5:29.67 total
+final exit 0

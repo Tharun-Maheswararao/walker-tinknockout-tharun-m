@@ -1,0 +1,37 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+Vulkan 1.2.334 - Forward+ - Using Device #0: Apple - Apple M4
+
+Movie Maker mode enabled, recording movie in 3840×2160 @ 60 FPS...
+FILM case restart args { "film_case": "restart", "film_log": "/Users/tharunmaheswararao/Documents/csye7270/walker-tinknockout-tharun-m/youtube/claude-liam-walker-tinknockout-tharun-m-a10-walkthrough/evidence/runs/capture/restart" }
+FILM user_data_dir /Users/tharunmaheswararao/Documents/csye7270/scratch-home-film1/Library/Application Support/Godot/app_userdata/walker-tinknockout
+FILM save path user://tin_knockout_save.json exists true best 14.8333333333333 warning ''
+FILM title text: Fastest win: 14.83 s
+EVENT tick 95 frame 94 fight_f -1: round 1 INTRO
+EVENT tick 117 frame 116 fight_f -1: F2: Rivet AI overlay on
+EVENT tick 272 frame 272 fight_f 101: HIT rivet jab blocked true -> bolt hp 98.6 (state BLOCK) | rivet choice idle retreating false
+EVENT tick 273 frame 272 fight_f 102: HP bolt 100.0 -> 98.6 (state BLOCK)
+EVENT tick 317 frame 317 fight_f 146: HIT rivet jab blocked true -> bolt hp 97.2 (state BLOCK) | rivet choice idle retreating false
+EVENT tick 318 frame 317 fight_f 147: HP bolt 98.6 -> 97.2 (state BLOCK)
+EVENT tick 366 frame 366 fight_f 195: HIT rivet cutlass blocked true -> bolt hp 94.6 (state BLOCK) | rivet choice idle retreating false
+EVENT tick 367 frame 366 fight_f 196: HP bolt 97.2 -> 94.6 (state BLOCK)
+EVENT tick 407 frame 407 fight_f 236: HIT rivet jab blocked true -> bolt hp 93.2 (state BLOCK) | rivet choice idle retreating false
+EVENT tick 408 frame 407 fight_f 237: HP bolt 94.6 -> 93.2 (state BLOCK)
+EVENT tick 452 frame 452 fight_f 281: HIT rivet jab blocked true -> bolt hp 91.8 (state BLOCK) | rivet choice idle retreating false
+EVENT tick 453 frame 452 fight_f 282: HP bolt 93.2 -> 91.8 (state BLOCK)
+EVENT tick 494 frame 493 fight_f 323: Rivet retreating (wind 13.1); waiting 40 ticks
+EVENT tick 497 frame 497 fight_f 326: HIT rivet jab blocked false -> bolt hp 84.8 (state HURT) | rivet choice retreat retreating true
+EVENT tick 498 frame 497 fight_f 327: HP bolt 91.8 -> 84.8 (state HURT)
+EVENT tick 534 frame 533 fight_f 363: before restart: retreating true wind 12.3 choice retreat
+EVENT tick 538 frame 537 fight_f 363: paused: pause menu, Resume focused
+FILM restart: FAIL focus expected RestartButton, got '' at tick 670 at tick 670 frame 669
+WARNING: 8 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 4 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)
+--------------------------------------------------------------------------------
+Done recording movie at path: /private/tmp/claude-501/s/459297457493/scratchpad/frames/restart/frame.png
+670 frames at 60 FPS (movie length: 00:00:11:10), recorded in 00:12:53 (1% of real-time speed).
+CPU render time: 0.07 seconds (average: 0.10 ms/frame)
+GPU render time: 1.40 seconds (average: 2.09 ms/frame)
+Encoding time: 730.61 seconds (average: 1090.47 ms/frame)
+--------------------------------------------------------------------------------

@@ -1,0 +1,4 @@
+EVENT tick 2 frame 2 fight_f -1: WINDOW focus out (OS window focus left the game)
+EVENT tick 2 frame 2 fight_f -1: FOREIGN mouse motion (first; counted, not fatal): Mouse motion at position ((173.7566, 125.291)) with velocity ((0.734668, -0.734668))
+EVENT tick 4 frame 4 fight_f -1: FOREIGN INPUT, not sent by the driver: InputEventKey CapsLock
+EVENT tick 4 frame 4 fight_f -1: guard: foreign mouse motion events 1; driver key events not seen by _input 0

@@ -1,0 +1,2 @@
+EVENT tick 100 frame 100 fight_f -1: FOREIGN INPUT, not sent by the driver: InputEventKey Q
+EVENT tick 100 frame 100 fight_f -1: guard: foreign mouse motion events 0; foreign modifier keys 0; driver key events not seen by _input 0

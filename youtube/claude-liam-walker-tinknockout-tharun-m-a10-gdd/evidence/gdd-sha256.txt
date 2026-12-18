@@ -1,0 +1,6 @@
+# GDD.md hash, 2026-12-18 12:03 EST
+git show e29ac3c:GDD.md | shasum -a 256
+a4636abe00e0f30d5d6c74d466459af936892c84765d9cb380fb811e9a4ecb64  -
+shasum -a 256 GDD.md (working tree)
+a4636abe00e0f30d5d6c74d466459af936892c84765d9cb380fb811e9a4ecb64  GDD.md
+lines:      651

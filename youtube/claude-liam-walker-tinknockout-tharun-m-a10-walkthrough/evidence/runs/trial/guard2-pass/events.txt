@@ -1,0 +1,3 @@
+EVENT tick 241 frame 240 fight_f -1: title after relaunch reads 'Fastest win: 14.83 s'
+EVENT tick 305 frame 304 fight_f -1: Quit focused; pressing Enter (a real quit)
+EVENT tick 305 frame 304 fight_f -1: guard: foreign mouse motion events 0; foreign modifier keys 0; driver key events not seen by _input 0
