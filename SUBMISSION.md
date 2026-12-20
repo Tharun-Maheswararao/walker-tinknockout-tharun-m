@@ -9,7 +9,7 @@
 - **Project name:** Tin Knockout (`walker-tinknockout-tharun-m`)
 - **GitHub repository URL:** https://github.com/Tharun-Maheswararao/walker-tinknockout-tharun-m
 - **Tag a10 commit SHA:** given in the Canvas copy of this note, because a commit cannot contain its own hash.
-- **Game-source revision shown in both films:** `2c48f55` ⟨TODO: confirm, or update if a human check changes the game⟩. Later commits add only documents, evidence and film records; `git diff 2c48f55 a10 -- godot teach scripts` must be empty.
+- **Game-source revision shown in both films:** `2c48f55`, confirmed: no human check changed the game, and `git diff 2c48f55 HEAD -- godot teach scripts` was empty on 2026-12-20 (to recheck against the tag). Later commits add only documents, evidence and film records; `git diff 2c48f55 a10 -- godot teach scripts` must be empty.
 - **Godot version, renderer, and operating system:** Godot 4.7.2.stable.official.ed1daf0bf · Forward+ on Vulkan (MoltenVK) · macOS 15.6.1, Apple M4. The `teach/` projects use Compatibility.
 - **Renderer changed for export (yes/no; if yes, from what):** no. Forward+ since A5. Export needed one texture-import setting (ETC2/ASTC), not a renderer change.
 - **Game-AI or systems element (from Assignment 9, or changed and why), in one sentence:** the A9 utility AI for Rivet, unchanged in technique, now running in every real fight. After my audits it resets its retreat and opening guard every round, and it punishes a defenceless Bolt in reach (rule R6).
