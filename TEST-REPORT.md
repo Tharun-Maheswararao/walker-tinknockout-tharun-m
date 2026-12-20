@@ -1346,5 +1346,5 @@ Two things went wrong that §8 did not predict: the Enter fallback (A10-7) and E
 - **The isolation test** has so far compared absence with absence on the real save path.
 - **Headless runs draw nothing,** so no test here judges a colour, a texture, an overlay's readability or whether the key looks at rest.
 - **Screen reader:** not tried; accessible names are set, but announcing them is unverified.
-- **The A10 brain** answers only what the audits found. A low-wind Rivet still does not step in toward a defenceless Bolt just out of reach (an open decision).
+- **The A10 brain** answers only what the audits found. A low-wind Rivet still does not step in toward a defenceless Bolt just out of reach; Tharun decided on 2026-12-20 to keep that for A10 (brief revision 4).
 - **Leak notices at exit** ("ObjectDB instances leaked", "resources still in use") appear in most logs, as before A10; no result depends on them.

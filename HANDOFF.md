@@ -31,9 +31,9 @@ timeout 120 godot --headless --path godot --quit-after 120
 ### Unverified (Tharun's)
 
 - Every A10 HUMAN CHECK (TEST-REPORT A10-4 to A10-13); the claimed state depends on playing the exported build.
-- Brief revisions 1C, 1D, 2 and 3, to confirm; the open question in revision 3.
+- Brief revisions 1C, 1D, 2 and 3: confirmed by Tharun on 2026-12-20, with the step-in question answered (keep the current behavior), in brief revision 4.
 - The clean clone of the pushed tag `a10` (only the local rehearsal has run).
-- Both A10 films.
+- Both A10 films: rendered, records committed, uploaded by Tharun to Google Drive (links in README).
 
 ---
 

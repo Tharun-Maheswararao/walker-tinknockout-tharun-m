@@ -197,7 +197,7 @@ Counts: delivered 1, changed 1, dropped 3. This matches the brief's prediction (
 ## Known limitations
 
 1. **Export state:** checked on one Mac only, and my play of the exported build is still owed (above).
-2. **Rivet** is one utility-AI agent with fixed weights. With low wind he still does not step in toward a defenceless Bolt who is just out of reach; that is an open question in brief revision 3, not built.
+2. **Rivet** is one utility-AI agent with fixed weights. With low wind he still does not step in toward a defenceless Bolt who is just out of reach; I decided on 2026-12-20 to keep that behavior for A10 (brief revision 4), so it is not built.
 3. **One opponent, one round format:** no other toys, no pickups, no story nights (the GDD marks them proposed).
 4. **The sound effects and music** were picked by Claude's signal analysis, not by ear (A2).
 5. **Two pitch items** (Fighter scene, more animations) and the input buffer were dropped.

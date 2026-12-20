@@ -433,7 +433,7 @@ The Claude app was closed overnight for longer than either of us realised. Work 
   - **My decisions, in chat:** export to macOS with templates downloaded; save Bolt's fastest win; Claude drafts the brief; of the unbuilt pitch items, build only the frame-data overlay; a small 3D interaction in the prop room, linked from the title.
   - **The brief:** Claude drafted it from those answers and the repository at `a9`. I approved it unedited ("commit it as is under my name"), and it was committed under my name before any agent run (`ba996e7`). Its save rules were written before any save code.
   - **Baseline:** green (`e305253`). Claude logged it as 31 runs; the file holds 27. Claude caught the miscount while writing TEST-REPORT A10-1.
-- **In my words:** _(Tharun)_
+- **In my words:** My priority was to turn Tin Knockout into a complete, playable game rather than keep adding features. Defining the scope, save behavior, export target and testing boundaries before implementation helped keep the final assignment focused.
 
 ## 12-17 — Run 1: the audits, before any game change
 
@@ -442,7 +442,7 @@ The Claude app was closed overnight for longer than either of us realised. Work 
   - **Audit 2** (a defenceless Bolt) found Rivet retreating and rewinding through Bolt's whole 97-tick EMPTY window at 20 wind.
   - **Claude's instrument was wrong twice before either result was usable.** Audit 1's Spy hid `pop_cd` and `reseed`, so it read a reset that never happened. Audit 2 tapped a key on tick 0, which arrives held during INTRO.
   - **My decisions after reading the summary:** reset the retreat only and keep the combo carry-over; punish a defenceless Bolt if he is in reach. Recorded in revision 1 (`1abb64c`).
-- **In my words:** _(Tharun)_
+- **In my words:** Auditing the existing AI before changing it helped separate actual behavioral problems from assumptions. I wanted each round to begin fairly while preserving Rivet's intended attack variation, and I wanted him to punish vulnerable opponents only when the opportunity was realistic.
 
 ## 12-17 — Runs 2–5: save, menus, prop room, overlay
 
@@ -451,7 +451,7 @@ The Claude app was closed overnight for longer than either of us realised. Work 
     - **A real bug from a probe:** Godot 4.7.2's JSON parse loses one unit in the last place for 18,393 of 215,999 tick times, so equalling a stored best after a relaunch counted as a new best. Fix: full precision plus a 1e-6 s tolerance (revision 1D, Claude's proposal; mine to confirm).
   - **Menus** (`217da20`): `test_menus.gd` failed "Enter on Quit" with 0 calls. A Button fires on the key's release, but the A2 "Enter starts the round" fallback acted on the press, so Enter on Quit started a fight. The fallback is now gated on no button having focus (`evidence/a10/run3/quit-fallback-bug.md`). The predicted failure (a focused button eating Bolt's arrows) did not happen.
   - **Prop room and overlay** (`1b1dcc7`): the key rests on the lid at −0.0014 m clearance. With the toy box's collider removed it falls 0.75 m and 3 checks fail, while a centre-over-lid check alone would still pass. The overlay leaves a 360-tick fight identical.
-- **In my words:** _(Tharun)_
+- **In my words:** These features showed me why testing individual components is not enough. Persistence, keyboard focus, physics and debugging tools must work together without interfering with the original gameplay.
 
 ## 12-17 — Run 6: the export
 
@@ -460,7 +460,7 @@ The Claude app was closed overnight for longer than either of us realised. Work 
   - **Templates:** I approved the 1.3 GB download. Its SHA-512 matched the release's sums file.
   - **Not predicted:** the release export refused universal/arm64 until ETC2/ASTC texture import was on. One `project.godot` line changed, and the four toy-box texture imports were redone (revision 2, mine to confirm). Every suite was rerun green.
   - **Result:** a universal, ad-hoc-signed app that runs headless.
-- **In my words:** _(Tharun)_
+- **In my words:** I learned that a working editor project does not automatically guarantee a successful export. Enabling the required texture format while preserving the existing renderer was a better solution than changing the rendering pipeline.
 
 ## 12-17 — Run 7: the brain changes, and a correction
 
@@ -471,7 +471,7 @@ The Claude app was closed overnight for longer than either of us realised. Work 
   - **An open question for me:** should a low-wind Rivet step in toward a defenceless Bolt who is just out of reach?
   - **Test quality:** `test_a10_round_rules` v1 let the a9 brain pass by jabbing after the window had closed. v2 bounds the check to the window, and fails 4 checks on the a9 brain.
   - **Cost:** 0.0057 ms per think, against 0.0054 at a9 (PERFORMANCE.md).
-- **In my words:** _(Tharun)_
+- **In my words:** The distinction between a vulnerable opponent and a reachable opponent matters. I prefer a predictable AI rule that respects combat distance rather than forcing aggressive behavior whenever Bolt runs out of wind.
 
 ## 12-17 — the clean-clone rehearsal and the documents
 
@@ -479,7 +479,7 @@ The Claude app was closed overnight for longer than either of us realised. Work 
   - **Rehearsal:** a local clone at `2c48f55` imported clean, with `git status` empty, and ran 34 checks with 0 unexpected (`evidence/a10/clean-clone-rehearsal/`).
   - **My prediction about generated files was half wrong:** no `teach/*/.godot` appeared, since it is already ignored, and the tracked logs were not modified. The current wrapper writes new, untracked `godot_*` / `solution_*` / `starter_*` logs instead.
   - **Documents:** README, GDD v2.0 status labels, TEST-REPORT A10, PERFORMANCE, LICENSE, and the SOURCES A10 section, all drafted by Claude.
-- **In my words:** _(Tharun)_
+- **In my words:** A reproducible project is as important as a working local copy. The clean-clone rehearsal helped establish that the project could be reconstructed without relying on generated files or hidden local dependencies.
 
 ## The pitch ledger: changed and dropped items
 
@@ -488,16 +488,16 @@ Facts by Claude, from the brief §6 and the commits. The reasons in "In my words
 1. **`Fighter.tscn` without `main.gd`, and the training room: dropped.**
    - A9's utility AI and its teaching projects took the time planned for it (A9, `76d21f6` to `2b00ea2`). Fighter is still built in code by `main.gd`.
    - Building it now would rewrite the file that 196 pinned checks run through, in the last week.
-   - **In my words:** _(Tharun)_
+   - **In my words:** I prioritized finishing and stabilizing the existing game over restructuring the fighter architecture. Introducing a major refactor at this stage would have created unnecessary regression risk.
 2. **Animated cutlass, block and hurt: dropped.**
    - Only the jab has a body clip (A7, `a0c95cc`). Each new clip would need its own edge suite and tuning entry, as A7's did.
-   - **In my words:** _(Tharun)_
+   - **In my words:** Additional animations would improve presentation, but each would also require timing validation. I preferred preserving reliable combat behavior over introducing partially tested animations.
 3. **The input buffer and the frame-data overlay: changed.**
    - The overlay is delivered (F3, `1b1dcc7`, `test_frame_overlay.gd`). The buffer is dropped: it changes when a press counts, which `test_a7_pins.gd` P5 and `test_a7_edges.gd` E1 pin as "lost".
-   - **In my words:** _(Tharun)_
+   - **In my words:** I chose the frame-data overlay because it makes combat behavior easier to understand without changing how the game processes inputs. An input buffer would have changed established timing rules and required broader regression testing.
 4. **The macOS export: delivered.** The frame rate on the M4 is not measured yet; that is my `--print-fps` run.
 5. **The `AnimationTree` comparison: dropped.** It needed item 2's cutlass clip.
-   - **In my words:** _(Tharun)_
+   - **In my words:** Without the additional cutlass animation, the comparison would not have provided meaningful evidence. I would rather defer the experiment than claim a result from an incomplete implementation.
 
 ## The five Supervisory Capacities (Tharun's)
 
@@ -508,25 +508,25 @@ Facts by Claude, from the brief §6 and the commits. The reasons in "In my words
     - A9: your F6 run in the editor found hidden warnings and overlapping labels that every headless check had passed (`1561260`).
     - A7: the key-cycle preview showed 7 → 1 → 0 at each wrap, which the suite had missed (`b4046b1`).
     - A6: the rewind squash, fixed after your check in play (TUNING.md, Effect B revision 1).
-  - **Mine:** _(Tharun)_
+  - **Mine:** During Assignment 9, I ran the teaching project directly in the Godot editor using F6. Although the automated tests had passed, I found overlapping labels and 11 debugger warnings that the headless logs had missed. The fixes in `1561260` showed me that successful automated checks do not guarantee a usable visual experience.
 - **PF — Problem Formulation** (a task you defined before the agent saw it):
   - Candidates:
     - A9: rules R1–R5 and the budget, in the brief before any brain code (`76d21f6`).
     - A10: the save rules (missing, corrupt, newer, unwritable) before any save code (`ba996e7`).
-  - **Mine:** _(Tharun)_
+  - **Mine:** Before implementing persistence in Assignment 10, I established that the game should save Bolt's fastest win and handle missing, corrupt, newer-version and unwritable files safely. Recording these requirements in `ba996e7` gave the implementation clear boundaries and measurable acceptance criteria.
 - **TO — Tool Orchestration** (an order of tasks, and the context each run got):
   - Candidates:
     - A10: Runs 0–7 in the brief's order, audits before any game change, each run starting from HANDOFF.md (`e305253` … `2c48f55`).
     - A9: the pin before the swap (`c7fd378`, then `4b084b0`).
-  - **Mine:** _(Tharun)_
+  - **Mine:** For Assignment 10, I organized the work into dependent runs, starting with a baseline and AI audits before implementing persistence, menus, physics, debugging tools and export. Using `HANDOFF.md` between runs helped maintain context and preserve earlier functionality (`e305253` through `2c48f55`).
 - **IJ — Interpretive Judgment** (meaning you supplied that no check could detect):
   - Candidates:
     - A10: deciding that a rematched Rivet should forget his retreat but keep his combo, and that punishing a defenceless Bolt is only fair "in reach" (`1abb64c`).
     - A5: the controlled-values verdict.
     - A7: keeping jab revision 1 after play (`247d64c`).
-  - **Mine:** _(Tharun)_
+  - **Mine:** After reviewing the AI audits, I decided that Rivet should reset his retreat behavior between rounds while retaining his combo variation. I also limited the new punishment rule to opponents within striking distance. These decisions in `1abb64c` reflect my intended balance between fairness, consistency and challenge.
 - **EI — Executive Integration** (how you held the semester's layers toward one game):
   - Candidates:
     - A10: keeping Forward+ and rejecting Web, because Compatibility would put the A5 shaders and A6 particles at risk (brief §5).
     - A10: cutting the pitch to the overlay alone, so that every earlier test stayed pinned (brief §6).
-  - **Mine:** _(Tharun)_
+  - **Mine:** In Assignment 10, I prioritized integrating the semester's existing assets, shaders, particles, animations and AI into one finished game. Keeping Forward+ and limiting the remaining pitch work to the frame-data overlay reduced the risk of breaking earlier assignments. The final implementation at `2c48f55` reflects that scope.

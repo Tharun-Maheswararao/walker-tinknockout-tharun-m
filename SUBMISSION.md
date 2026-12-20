@@ -25,7 +25,7 @@
 - **Known limitations:**
   - The export was checked on one Mac only: not on an Intel Mac, not as a quarantined download, and not notarized.
   - Headless tests draw nothing. Feel, look and readability rest on my human checks (TEST-REPORT.md A10).
-  - A low-wind Rivet does not step in toward a defenceless Bolt just out of reach (an open design question).
+  - A low-wind Rivet does not step in toward a defenceless Bolt just out of reach; I decided to keep that behavior for A10 (brief revision 4).
   - One opponent, one round format. Two pitch items, and the input buffer, were dropped.
   - No screen reader was tried; the menu buttons carry accessible names.
   - The save holds one number.
