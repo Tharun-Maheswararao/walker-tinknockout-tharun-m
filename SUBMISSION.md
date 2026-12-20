@@ -19,8 +19,8 @@
 - **Export package filename and SHA-256 (if built):** `TinKnockout.zip`, `f60de182f51fd13a9f852b282596525abe459f19d5623afa2b8b56b29bcf9ed0` (66,655,976 bytes, from `2c48f55`); not in GitHub ⟨TODO: link if uploaded to course media storage⟩.
 - **Pitch ledger (delivered / changed / dropped counts):** 1 / 1 / 3.
 - **License for my contributions:** MIT (`LICENSE`). `teach/` has its own licence: MIT code, CC BY 4.0 text. The generated assets keep their models' non-commercial terms.
-- **Walkthrough film URL, filename, SHA-256:** ⟨TODO: URL⟩ · `claude-liam-walker-tinknockout-tharun-m-a10-walkthrough.mp4`, 6:43, 3840×2160, 30 fps · SHA-256 `f5712bf9cf53229deb5d5a9afa3964ff1268f2a1613331c1d14b62f68e4d169b`
-- **GDD film URL, filename, SHA-256:** ⟨TODO: URL⟩ · `claude-liam-walker-tinknockout-tharun-m-a10-gdd.mp4`, 12:24, 3840×2160, 30 fps · SHA-256 `abb76fc417c3d3f5e68fcfd923b9683aac5e24345996e8c5b20b4f0b8a9f8698`
+- **Walkthrough film URL, filename, SHA-256:** https://drive.google.com/file/d/1K1lyn0HwkzYGtnBkGJ48hImQwPb9THAX/view?usp=sharing · `claude-liam-walker-tinknockout-tharun-m-a10-walkthrough.mp4`, 6:43, 3840×2160, 30 fps · SHA-256 `f5712bf9cf53229deb5d5a9afa3964ff1268f2a1613331c1d14b62f68e4d169b`
+- **GDD film URL, filename, SHA-256:** https://drive.google.com/file/d/1FqwbUM1HxFLheBYfhezOkF93sgve97YZ/view?usp=sharing · `claude-liam-walker-tinknockout-tharun-m-a10-gdd.mp4`, 12:24, 3840×2160, 30 fps · SHA-256 `abb76fc417c3d3f5e68fcfd923b9683aac5e24345996e8c5b20b4f0b8a9f8698`
 - **Summary of my work:** ⟨TODO: Tharun, in your words. SOURCES.md "Who did what (A10)" has the facts.⟩
 - **Known limitations:**
   - The export was checked on one Mac only: not on an Intel Mac, not as a quarantined download, and not notarized.
