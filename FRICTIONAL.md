@@ -513,7 +513,7 @@ Facts by Claude, from the brief §6 and the commits. The reasons in "In my words
   - Candidates:
     - A9: rules R1–R5 and the budget, in the brief before any brain code (`76d21f6`).
     - A10: the save rules (missing, corrupt, newer, unwritable) before any save code (`ba996e7`).
-  - **Mine:** Before implementing persistence in Assignment 10, I established that the game should save Bolt's fastest win and handle missing, corrupt, newer-version and unwritable files safely. Recording these requirements in `ba996e7` gave the implementation clear boundaries and measurable acceptance criteria.
+  - **Mine:** I defined Rivet's five behavioral rules (R1–R5) in the Assignment 9 change brief (`76d21f6`) before any AI implementation code was written. I established clear behavioral requirements and acceptance criteria to ensure that the implementation matched my intended game design.
 - **TO — Tool Orchestration** (an order of tasks, and the context each run got):
   - Candidates:
     - A10: Runs 0–7 in the brief's order, audits before any game change, each run starting from HANDOFF.md (`e305253` … `2c48f55`).
