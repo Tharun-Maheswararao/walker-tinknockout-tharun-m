@@ -148,7 +148,7 @@ Known `ERROR:` lines, all present before A10: "N resources still in use at exit"
 
 ## State claimed and its evidence
 
-**Export-ready on this Mac only:** macOS, an Apple M4 on macOS 15.6.1, with the official 4.7.2 templates. **One part is still open: my own play of the exported build** (HUMAN CHECK, below).
+**Export-ready on this Mac only:** macOS, an Apple M4 on macOS 15.6.1, with the official 4.7.2 templates. I played the exported build on 2026-12-20: full rounds, a saved best kept across a relaunch, and the frame rate measured (HUMAN CHECK, below; TEST-REPORT.md A10-10).
 
 | Step | Result | Evidence |
 |---|---|---|
@@ -159,11 +159,11 @@ Known `ERROR:` lines, all present before A10: "N resources still in use at exit"
 | `--export-release` with templates, first try | refused: universal/arm64 needs ETC2/ASTC; fixed in `project.godot` (brief revision 2) | `export-release-v1-etc2-astc-off.log` |
 | `--export-release` from `2c48f55` | exit 0: `TinKnockout.zip`, 66,655,976 bytes, universal (x86_64 + arm64), ad-hoc signed | `export-release-final.log`, `app-inspection-final.txt` (`app-inspection.txt` covers the earlier `734b59d` zip) |
 | Exported binary, headless 300 frames | exit 0, no script errors | `exported-headless-run-final.log` |
-| **HUMAN CHECK: play the exported app** (a round, the save kept after relaunch, `--print-fps`) | **not done yet** | to be recorded in TEST-REPORT.md A10 |
+| **HUMAN CHECK: play the exported app** (a round, the save kept after relaunch, `--print-fps`) | **done 2026-12-20**: wins and a loss; best 21.38 s saved and shown after relaunch; median 120 FPS over an 851-second session (V-Sync on; plateaus at 120 and about 145; 14 one-second dips below 60) | TEST-REPORT.md A10-6, A10-10; `exported-play-print-fps-2026-12-20.log`, `exported-relaunch-print-fps-2026-12-20.log`, `real-save-after-play-2026-12-20.txt` |
 
 **Export package:** `TinKnockout.zip`, SHA-256 `f60de182f51fd13a9f852b282596525abe459f19d5623afa2b8b56b29bcf9ed0`, built from `2c48f55`. It is not in GitHub (course rule on export packages).
 
-**What this does not show:** that the build runs on another Mac, an Intel Mac, or with Gatekeeper's quarantine flag set by a download.
+**What this does not show:** that the build runs on another Mac, an Intel Mac, or with Gatekeeper's quarantine flag set by a download (the copy I played was unzipped locally, so it had none).
 
 ## Pitch ledger (A8 `pitch/PROJECT-BRIEF.md`, "Will exist")
 
@@ -172,7 +172,7 @@ Known `ERROR:` lines, all present before A10: "N resources still in use at exit"
 | 1 | `Fighter.tscn` usable without `main.gd`, and the training room scene | **Dropped** | A9's utility AI took that time; Fighter is still built in code. FRICTIONAL.md A10 |
 | 2 | Animated cutlass, block and hurt, each with an edge suite and a tuning entry | **Dropped** | only the jab is animated (A7). FRICTIONAL.md A10 |
 | 3 | An input buffer (with its own pins), and the frame-data overlay | **Changed**: overlay delivered, buffer dropped | F3 overlay, `godot/ui/frame_data_overlay.gd`; `test_frame_overlay.gd` 6/0 (the fight is identical with it on and off). The buffer would change `fighter.gd` timings that 196 pinned checks depend on. FRICTIONAL.md A10 |
-| 4 | A macOS desktop export, with its frame rate measured on the Apple M4 | **Delivered, frame rate pending** | the export above; the frame-rate measurement is a HUMAN CHECK still to do (PERFORMANCE.md §3) |
+| 4 | A macOS desktop export, with its frame rate measured on the Apple M4 | **Delivered** | the export above; frame rate on the M4: median 120 FPS over an 851-second session (V-Sync on; plateaus at 120 and about 145; 14 one-second dips below 60) (TEST-REPORT.md A10-10) (PERFORMANCE.md §3) |
 | 5 | An `AnimationTree` comparison on the cutlass, kept or dropped on evidence | **Dropped** | depends on item 2 |
 
 Counts: delivered 1, changed 1, dropped 3. This matches the brief's prediction (§6).
@@ -196,7 +196,7 @@ Counts: delivered 1, changed 1, dropped 3. This matches the brief's prediction (
 
 ## Known limitations
 
-1. **Export state:** checked on one Mac only, and my play of the exported build is still owed (above).
+1. **Export state:** checked and played on one Mac only (above).
 2. **Rivet** is one utility-AI agent with fixed weights. With low wind he still does not step in toward a defenceless Bolt who is just out of reach; I decided on 2026-12-20 to keep that behavior for A10 (brief revision 4), so it is not built.
 3. **One opponent, one round format:** no other toys, no pickups, no story nights (the GDD marks them proposed).
 4. **The sound effects and music** were picked by Claude's signal analysis, not by ear (A2).

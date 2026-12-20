@@ -18,6 +18,7 @@
 > - **Implemented**: in the game at tag `a10`, but no automated test checks it. Seen in play, or not at all.
 > - **Tested**: in the game, and a named automated check covers it. That shows the rule holds for the cases tested, not that it feels right.
 > - **Human decision pending**: needs a decision or a judgement from me (Tharun) that no check can make.
+> - **Human check done**: I made that judgement in play and recorded it in `TEST-REPORT.md` A10 (2026-12-20). It is one player's view, mine, not a playtest.
 >
 > Numbers for implemented features are copied from the code (`godot/fighter/fighter.gd`). The [status table](#status-at-a10) lists every feature with an ID, and the evidence for its label. Labels were drafted by Claude from the tests at `2c48f55`; I have not yet reviewed them.
 
@@ -54,13 +55,13 @@ At tag `a10`, game source `2c48f55`, Godot 4.7.2, Forward+, macOS 15.6.1. The la
 | F09 | A new round resets Rivet's retreat and restores the 0.6 s opening guard (A10, after audit 1) | **Tested** | `test_a10_round_rules.gd` N1; `evidence/a10/audit/` |
 | F10 | R6: Rivet jabs a defenceless Bolt in reach (A10, after audit 2) | **Tested** | `test_a10_round_rules.gd` R6; it fails 4 checks on the A9 brain |
 | F11 | Low-wind Rivet steps in toward a defenceless Bolt just out of reach | *Proposed* | not built: I decided on 2026-12-20 to keep the current behavior for A10 (`CHANGE-BRIEF.md` revision 4) |
-| F12 | Rivet is fair and fun to fight | **Human decision pending** | my play check, `TEST-REPORT.md` A10 |
+| F12 | Rivet is fair to fight (R6 in particular) | **Human check done** | `TEST-REPORT.md` A10-5: R6 "feels fair"; whether he is fun over many sessions is not yet tested with other players |
 | F13 | Best time saved across restarts, under versioned save rules | **Tested** | `test_save_store.gd` 42/0 (round trip, missing, corrupt, newer, unwritable); `test_save_isolation.gd` |
-| F14 | Quit, relaunch, best time still shown | **Human decision pending** | my check |
+| F14 | Quit, relaunch, best time still shown | **Human check done** | `TEST-REPORT.md` A10-6: 21.38 s shown after relaunch in the exported app; save file unchanged across both launches |
 | F15 | Prop room: the A3 props with static collision; the winding key drops onto the toy box and rests on the lid | **Tested** | `test_prop_room.gd` 15/0, clearance −0.0014 m |
-| F16 | The key reads as resting, without jitter; the toy box's look after ETC2/ASTC | **Human decision pending** | my look check |
+| F16 | The key reads as resting, without jitter; the toy box's look after ETC2/ASTC | **Human check done** (export only) | `TEST-REPORT.md` A10-8, A10-4: settles without jitter; toy boxes read clearly; no side-by-side with A5's verdict |
 | F17 | F3 frame-data overlay, read-only | **Tested** | `test_frame_overlay.gd` 6/0 |
-| F18 | Overlay text readable | **Human decision pending** | my look check |
+| F18 | Overlay text readable | **Human check done** | `TEST-REPORT.md` A10-9: F3 "stayed legible" |
 | F19 | F2 AI overlay, read-only (A9) | **Tested** | `test_a9_utility_rules.gd` B2: the fight ends identically with it on |
 | F19b | F1 hitboxes, M / N mute keys | **Implemented** | no dedicated test |
 | F20 | Generated art, 11 poses per fighter, runtime flip | **Tested** (flip), **Implemented** (art) | `test_slice.gd`; A2 human check |
@@ -69,8 +70,8 @@ At tag `a10`, game source `2c48f55`, Godot 4.7.2, Forward+, macOS 15.6.1. The la
 | F23 | A5 rewind-tint shader and painted-tin material | **Tested** (values); look is A5's human check | `test_rewind_tint.gd` (30, 60, 144), `test_materials.gd` |
 | F24 | A6 impact bursts and wind steam | **Tested** (config and state); look is A6's human check | `test_impact_effect_*`, `test_wind_steam_*` |
 | F25 | A7 jab and winding-key clips wired to actions | **Tested** | `test_a7_pins.gd`, `test_a7_structure.gd`, `test_a7_edges.gd`, the two read-back tests |
-| F26 | macOS release export, Forward+ | **Implemented** | `evidence/a10/export/`: built, universal, headless smoke run; playing it is pending |
-| F27 | Frame rate of the export on the Apple M4 | **Human decision pending** | `PERFORMANCE.md` §3 |
+| F26 | macOS release export, Forward+ | **Implemented** | `evidence/a10/export/`: built, universal, headless smoke run; played by me on 2026-12-20 (`TEST-REPORT.md` A10-10) |
+| F27 | Frame rate of the export on the Apple M4 | **Human check done** | median 120 FPS over 851 s (`TEST-REPORT.md` A10-10, `PERFORMANCE.md`) |
 | F28 | Main menu with five modes, night map, story panels, VS card, victory, "Wound down", ending | *Proposed* | §3 |
 | F29 | Best of 3 bouts, shop clock, sudden death, double K.O., Spring Steel mode | *Proposed* | §3, §7.5 |
 | F30 | Hop, Overwind, Wind-Up Specials | *Proposed* | §7.3 |
@@ -553,7 +554,7 @@ The whole game uses one melody, the **shop waltz** (the slice's loop), arranged 
 |---|---|
 | **Engine** | Godot **4.7.2** stable, GDScript only, no plugins, no .NET |
 | **Renderer** | **Forward+** on Vulkan (MoltenVK on macOS) since A5, unchanged for export. v1.0 chose GL Compatibility for the web; the A5 shaders and A6 GPU particles made Forward+ the renderer, and the web target was dropped (`CHANGE-BRIEF.md` §5) |
-| **Targets** | macOS: a release export is built and runs headless (**Implemented**, A10, `evidence/a10/export/`); playing the exported build is **Human decision pending**. Windows: *Proposed*. Web: dropped. |
+| **Targets** | macOS: a release export is built and runs headless (**Implemented**, A10, `evidence/a10/export/`); playing the exported build is a **Human check done** (2026-12-20, `TEST-REPORT.md` A10-10). Windows: *Proposed*. Web: dropped. |
 | **Display** | 640×360 viewport, `canvas_items` stretch mode, 1280×720 default window |
 | **Input** | Keyboard and gamepad. Actions are registered in code by an autoload (`game/controls.gd`), so all bindings are in one readable file. Proposed: player 2 bindings and rebinding. |
 | **Simulation** | Fixed 60 Hz physics step; the whole fight runs inside `_physics_process` |

@@ -30,7 +30,7 @@ timeout 120 godot --headless --path godot --quit-after 120
 
 ### Unverified (Tharun's)
 
-- Every A10 HUMAN CHECK (TEST-REPORT A10-4 to A10-13); the claimed state depends on playing the exported build.
+- Every A10 HUMAN CHECK: done by Tharun on 2026-12-20 in the exported app (TEST-REPORT A10-4 to A10-13); `test_save_isolation.gd` rerun against his real save, 4/0. Not covered: the editor look of the toy box, a quarantined download, other players.
 - Brief revisions 1C, 1D, 2 and 3: confirmed by Tharun on 2026-12-20, with the step-in question answered (keep the current behavior), in brief revision 4.
 - The clean clone of the pushed tag `a10` (only the local rehearsal has run).
 - Both A10 films: rendered, records committed, uploaded by Tharun to Google Drive (links in README).

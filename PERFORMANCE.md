@@ -52,11 +52,10 @@ Time inside Rivet's `think(dt)` per agent per frame, in ms. 60 warm-up frames, t
 ## 3. What these numbers do not cover
 
 - **The exported build.** Both scripts ran on the editor binary. The release export (`build/macos/TinKnockout.zip`) was only smoke-run headless for 300 frames (`evidence/a10/export/exported-headless-run-final.log`), with no timing.
-- **The frame rate on screen.** Pitch item 4 promised the macOS export's frame rate measured on the Apple M4. That needs a windowed run of the exported app. **HUMAN CHECK, not done yet:**
+- **The frame rate on screen.** Pitch item 4 promised the macOS export's frame rate measured on the Apple M4. **Measured on 2026-12-20 (HUMAN CHECK, Tharun's play):** median 120 FPS over an 851-second session (V-Sync on; plateaus at 120 and about 145; 14 one-second dips below 60). The relaunch, on the title, ran at a median of 145 FPS for 34 s. Logs: `evidence/a10/export/exported-play-print-fps-2026-12-20.log`, `exported-relaunch-print-fps-2026-12-20.log`; table in `TEST-REPORT.md` A10-10. The log does not record which scene or display each second belongs to. The command (the same binary, run from a scratch copy of the final zip):
 
 ```bash
 build/macos/unzipped/walker-tinknockout.app/Contents/MacOS/walker-tinknockout --print-fps
 ```
 
-  Play one round with it, and record the FPS lines it prints here, with the date.
 - **GPU cost** of the A5 shaders and A6 particles. That would need the Visual Profiler in a window. The A6 GPU price was skipped in A6 (`TEST-REPORT.md` A6-4), and it is still not measured.

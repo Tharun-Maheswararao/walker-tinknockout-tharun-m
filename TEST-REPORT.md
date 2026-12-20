@@ -1120,7 +1120,7 @@ Each is set out in `teach/REPORT.md` §4.
 
 # Assignment 10 — the final project: from brief to export
 
-*Drafted by Claude from the logs and commits named in each section. Every HUMAN CHECK below is Tharun's to do and record in his own words; none has been done yet, and none is filled in by Claude.*
+*Drafted by Claude from the logs and commits named in each section. Every HUMAN CHECK below is Tharun's. They were done on 2026-12-20 in the exported app; each one quotes Tharun's notes as he gave them in chat, and Claude added only the machine evidence beside them (logs, the save file, test reruns), labelled as such.*
 
 **Environment for every A10 result:**
 - **Revision:** game source `2c48f55` (the last commit that changes `godot/`, `teach/` or `scripts/`). Later commits change documents and evidence only.
@@ -1176,7 +1176,7 @@ In the rehearsal clone, and in every A10 run: `test_ex1_considerations.gd` 7/0, 
 - **Shipped on:** Forward+ (Vulkan/MoltenVK), the same as A5–A9. No renderer switch, so the A5 and A6 look checks keep their verdicts.
 - **One change the export forced:** `textures/vram_compression/import_etc2_astc=true` in `godot/project.godot` (brief revision 2). Without it, `--export-release` refused a universal/arm64 build (`evidence/a10/export/export-release-v1-etc2-astc-off.log`). Re-importing changed the four Poly Haven metal-plate `.import` files, the toy box's textures (`reimport-etc2-astc.log`).
 - **After that change:** every suite was rerun, including `test_materials` 55/0 and `check_props3d` PASS (`evidence/a10/run6/SUMMARY.txt`).
-- **HUMAN CHECK owed (Tharun):** the toy box's look in the prop room, in the editor and in the exported build, against A5's controlled-values verdict (A5-4). A headless run cannot show a texture.
+- **HUMAN CHECK done (Tharun, 2026-12-20), in the exported build only:** "Both toy boxes (red-banded and dark-banded) and the castle read clearly in the room." Not done: the look in the editor, and a side-by-side comparison with A5's controlled-values verdict (A5-4).
 
 ## A10-5. The game-AI element in the finished game
 
@@ -1201,13 +1201,20 @@ The test contract (`CHANGE-BRIEF.md` §2): these read only `intent`, `state`, `s
    - **A10 brain (revision 1B, R6):** cornered at wind 20, he jabs on tick 35 and hits on tick 40. At wind 10, he rewinds to at least 12, then hits on tick 42. The out-of-reach case is unchanged, by design (`helpless_in_sight_v4_after_fix.log`).
    - **Correction:** Run 1's write-up said Rivet ignored Bolt "in front of him". In fact Bolt was out of reach. This is recorded in brief revision 3 and in the audit's SUMMARY.
 
-**HUMAN CHECK owed (Tharun): play against Rivet and try to break him.** What to try:
+**HUMAN CHECK (Tharun): play against Rivet and try to break him.** What to try:
 - go EMPTY next to him at low wind and see whether he punishes it;
 - go EMPTY just out of his reach (the open question in brief revision 3);
 - back off to rewind and see whether he chases;
 - block at the edge of jab range;
 - restart from the pause menu mid-retreat;
 - win once, and say whether R6 feels fair.
+
+**HUMAN CHECK done (Tharun, 2026-12-20).** *Tharun's notes, given in chat on 2026-12-20 after playing the exported app (`build/macos/TinKnockout.zip`, final, from `2c48f55`), quoted as he wrote them.*
+- "Going EMPTY up close led to Rivet punishing Bolt; backing off to rewind drew pressure, and blocking near jab range held up."
+- "Punishing an EMPTY fighter up close feels fair in R6 because it rewards managing wind rather than letting a player dump stamina for free."
+- Rivet also won one round: the notes describe "the Rivet win screen" with F3 reading `t975`.
+- **Not tried, by decision:** going EMPTY just out of his reach. Tharun decided to keep that behaviour for A10 (brief revision 4).
+- **Not stated:** whether the restart was made mid-retreat (the restart itself is in A10-7).
 
 ## A10-6. Persistence
 
@@ -1223,14 +1230,22 @@ Save rules: `CHANGE-BRIEF.md` §3, written before any save code (`ba996e7`), plu
 | GM, in the game (10) | under `--script` the path is empty; HUD text "No best yet" and "Fastest win: 0.12 s"; a 7-tick win is 7/60 s; equalling the stored best after a relaunch is not a new best, one tick faster is; 90 paused frames add nothing; a Rivet win and a `--scenario` win write nothing |
 
 **Isolation from the real save, on macOS** (`test_save_isolation.gd`):
-- With the real HOME (4/0): the save path is empty under `--script`, and after a Bolt win the real file `~/Library/Application Support/Godot/app_userdata/walker-tinknockout/tin_knockout_save.json` is unchanged. It was absent before and after, so this compared absence with absence. **To rerun after Tharun's first real win,** so that the test compares an existing file.
+- With the real HOME (4/0): the save path is empty under `--script`, and after a Bolt win the real file `~/Library/Application Support/Godot/app_userdata/walker-tinknockout/tin_knockout_save.json` is unchanged. It was absent before and after, so this compared absence with absence. **Rerun on 2026-12-20 after Tharun's first real win** (4/0, `evidence/a10/save/test_save_isolation_real_save_2026-12-20.log`): the real file now exists (55 bytes, his 21.38 s best), the test's Bolt win set a "new best" of 0.12 s in memory, and the real file's size, md5 and mtime were unchanged; its SHA-256 `c541ed21…` was the same before and after the run.
 - With the scratch HOME (5/0): also checks that `user://` is not the real folder.
 - `run-all-checks.sh` lists the scratch user folder after every full run: no save file was written by any suite, in any A10 run or the rehearsal.
 - **How the HOME override was verified** (Run 0, macOS 15.6.1): with `HOME="$PWD/../scratch-home"`, `OS.get_user_data_dir()` printed the scratch path, and Godot's own `logs/godot.log` moved there too.
 
 **A real bug found by a probe** (`evidence/a10/save/json-float-roundtrip.txt`): Godot 4.7.2's JSON number parse is one unit in the last place off for 18,393 of 215,999 tick times. Equalling the best after a relaunch therefore counted as a new best. Fix: write at full precision, and treat times within 1e-6 s as equal (revision 1D). The GM relaunch check pins it.
 
-**HUMAN CHECK owed (Tharun):** win a round, quit, relaunch, and confirm the title shows the same best. Then win slower and confirm it does not change.
+**HUMAN CHECK done (Tharun, 2026-12-20).** *Tharun's notes, given in chat on 2026-12-20 after playing the exported app (`build/macos/TinKnockout.zip`, final, from `2c48f55`), quoted as he wrote them.*
+- "K.O. showed `NEW BEST! 21.38 s` (`BOLT WINS`, `R / Enter - rematch`, `Esc - title`), and the best carried over to the title screen."
+- "The saved best persisted across relaunch, and a slower subsequent win did not overwrite it."
+- On relaunch Tharun sent a screenshot of the title reading "Fastest win: 21.38 s".
+
+**Machine evidence beside it (Claude):**
+- The real save holds `{"best_win_s": 21.383333333333333, "version": 1}` (1,283 ticks), written at 16:03:52 (`evidence/a10/export/real-save-after-play-2026-12-20.txt`).
+- Godot's logs show two launches of the exported app: an 851-second session in which the save was written, and a 34-second relaunch. The save file's mtime and hash were the same after both. So no later win overwrote it; the logs alone cannot say when the slower win happened.
+- A first-launch observation in Tharun's notes matches: "No best yet" before the first win, when no save file existed.
 
 ## A10-7. The front door (menus)
 
@@ -1248,20 +1263,26 @@ Save rules: `CHANGE-BRIEF.md` §3, written before any save code (`ba996e7`), plu
 
 **Screen reader:** not tried.
 
-**HUMAN CHECK owed (Tharun):** in a window, keyboard only: start, play, pause, resume, restart, quit to title, quit.
+**HUMAN CHECK done (Tharun, 2026-12-20).** *Tharun's notes, given in chat on 2026-12-20 after playing the exported app (`build/macos/TinKnockout.zip`, final, from `2c48f55`), quoted as he wrote them.*
+- "Focus started on Start fight, and the menu showed "No best yet" prior to the first win."
+- "`Esc` paused cleanly; `Resume` and `Restart round` both worked, and arrow-key movement for Bolt remained intact after resuming."
+- Esc on the K.O. screen went to the title, which showed the best (A10-6).
+- **Not stated:** choosing Quit to title from the pause menu, and choosing Quit on the title. The relaunch screenshot shows the game full screen (macOS Game Mode on), not in a window.
+- **Seen in that screenshot (Claude):** the "Fastest win: 21.38 s" line overlaps the bottom of the Quit button. Both films recorded this too; it is a known limitation in the README.
 
 ## A10-8. The prop room (3D interaction)
 
 `test_prop_room.gd` 15/0. The key is a `RigidBody3D` (0.3 kg, continuous collision) dropped from 1.6 m. It comes to rest on the toy box's lid. **Clearance** between its lowest box corner and the lid's top: **−0.0014 m** on both drops (within 0.02 m). Its centre is over the lid; it has stopped (speed 0.0001, spin 0.0002); it never sank more than 0.03 m. Esc returns to the title with focus on Prop room.
 - **Mutation** (`evidence/a10/run45/mutation_no_toybox_collider.log`): with the toy box's collider removed, the key falls to the floor (clearance −0.7514 m) and 3 checks fail. A plain "on the lid" check on the centre's x alone would still have passed. That is why clearance is measured.
-- **HUMAN CHECK owed (Tharun):** it reads as resting and does not jitter.
+- **HUMAN CHECK done (Tharun, 2026-12-20), exported build:** "Dropping the key with Space landed it cleanly on the toy box and settled without jittering." The prompts "SPACE drop the key again" and "ESC back to the title" were visible.
 
 ## A10-9. The F3 frame-data overlay
 
 `test_frame_overlay.gd` 6/0. Hidden by default; F3 shows it.
 - The same 360-tick fight (7 hits, Rivet moving) is **identical** with the overlay on and off. **Predicted failure 6 did not happen.**
 - Read through the overlay, a whiffed jab has 5/6/10 ticks of startup/active/recovery, and a cutlass 9/7/18. Both match `fighter.gd`.
-- **HUMAN CHECK owed (Tharun):** the text is readable in play.
+- **HUMAN CHECK done (Tharun, 2026-12-20), exported build:** "`F3` showed the bottom-left frame-data readout (`t429 wind 10`, `RIVET ko t424 wind 90` on the Bolt win screen; `t975 wind 40`, `t975 wind 55` on the Rivet win screen), which stayed legible."
+- **Also noted (Tharun), about F2:** "the `RIVET AI` panel overlaps the background bowl/castle slightly, and on the K.O. frames `choice` shows `ADVANCE` (`0.50`) on Bolt's win and `IDLE` (`0.00`, `atk 0.60`) on Rivet's win." The panel keeps the last scores it computed: the brain does not think once the round has ended (`main.gd`, KO state).
 
 ## A10-10. Export
 
@@ -1283,28 +1304,41 @@ Save rules: `CHANGE-BRIEF.md` §3, written before any save code (`ba996e7`), plu
 
 **Served how:** not served. It is a native macOS app: unzip, then open `walker-tinknockout.app`.
 
-**HUMAN CHECK owed (Tharun), which decides the claimed state:**
+**HUMAN CHECK (Tharun), which decides the claimed state:**
 - unzip `build/macos/TinKnockout.zip`;
 - open the app (right-click → Open, because it is not notarized);
 - play a full round;
 - win, quit, relaunch, and confirm the best time;
 - run it once from Terminal with `--print-fps` and note the FPS (pitch item 4).
 
-Until then the claim is **export-ready on this Mac only, with my play of the export pending**.
+**HUMAN CHECK done (Tharun, 2026-12-20):** the final zip, unzipped with `ditto` into a scratch folder, launched from Terminal with `--print-fps`; a full session, wins and a loss, then a relaunch showing the saved best (A10-5, A10-6). Because this copy was built and unzipped on this Mac, it carries no quarantine flag, so the right-click → Open path for a downloaded copy was not exercised.
+
+**Frame rate (`--print-fps`, one reading a second, V-Sync on, Apple M4):**
+
+| Run | Seconds | Median FPS | Share at 118–122 | Share at 139–146 | Seconds below 60 | Lowest |
+|---|---|---|---|---|---|---|
+| Session 1 (play, wins, loss) | 851 | 120 | 43.6 % | 47.4 % | 14 | 4 |
+| Relaunch (title) | 34 | 145 | 5.9 % | 61.8 % | 1 | 45 |
+
+- Logs: `evidence/a10/export/exported-play-print-fps-2026-12-20.log`, `exported-relaunch-print-fps-2026-12-20.log`.
+- The game ran at one of two V-Sync plateaus, 120 or about 145, with one-second dips. The log does not record which display, window mode or scene each second belongs to, so the dips are not attributed to a cause here.
+
+The claim is now **export-ready on this Mac only, played by me**: the exported build launched, played full rounds and kept its save across a relaunch. It does not show that the build runs on another Mac, an Intel Mac or a downloaded (quarantined) copy.
 
 ## A10-11. Frame budget
 
 Both cost scripts on the final build, against their a6 and a9 numbers: [PERFORMANCE.md](PERFORMANCE.md).
 - Effects: within the noise, as in A6.
 - AI: 0.0057 ms against 0.0054 ms per think, inside the timer's resolution, and about 17 times under the 0.10 ms budget.
+- Frame rate in the exported build: median 120 FPS over an 851-second session (A10-10).
 
 ## A10-12. Pitch ledger
 
-Five A8 "will exist" items: delivered 1 (the macOS export; its frame rate is pending), changed 1 (the overlay delivered, the input buffer dropped), dropped 3 (the Fighter scene and training room, the cutlass/block/hurt animations, the AnimationTree comparison). Details and evidence are in the [README](README.md#pitch-ledger-a8-pitchproject-briefmd-will-exist); FRICTIONAL.md has an entry for each change and drop.
+Five A8 "will exist" items: delivered 1 (the macOS export; frame rate measured on the M4 on 2026-12-20, median 120 FPS, A10-10), changed 1 (the overlay delivered, the input buffer dropped), dropped 3 (the Fighter scene and training room, the cutlass/block/hurt animations, the AnimationTree comparison). Details and evidence are in the [README](README.md#pitch-ledger-a8-pitchproject-briefmd-will-exist); FRICTIONAL.md has an entry for each change and drop.
 
 ## A10-13. The whole game, and my playtest
 
-**HUMAN CHECK owed (Tharun): one full session from launch to end,** in a window, with sound. Record what you see of each layer:
+**HUMAN CHECK (Tharun): one full session from launch to end,** in a window, with sound. Record what you see of each layer:
 - **A2:** the art, the sounds and the waltz;
 - **A3:** the props in the prop room;
 - **A5:** the rewind tint and the toy box's material;
@@ -1314,6 +1348,11 @@ Five A8 "will exist" items: delivered 1 (the macOS export; its frame rate is pen
 - **A10:** the menus, the best time and F3.
 
 Record anything that looked wrong, and anything other players said, in their actual words. A scripted route is not a playtest, and nothing here replaces this one.
+
+**HUMAN CHECK done (Tharun, 2026-12-20), in the exported app.** *Tharun's notes, given in chat on 2026-12-20 after playing the exported app (`build/macos/TinKnockout.zip`, final, from `2c48f55`), quoted as he wrote them.*
+- "Art, audio/waltz slowdown at low wind, A3 props, A5 rewind tint, A6 hit bursts/steam, A7 jab/key motion, A9/A10 menus/overlays/best time, and `F3` all worked smoothly."
+- **Looked wrong, or worth noting:** the F2 panel overlapping the bowl and castle (A10-9), and the best-time line overlapping the Quit button in the relaunch screenshot (A10-7).
+- **Other players:** none. This is one player's session, the developer's own, not a playtest with others.
 
 ## A10-14. Inspect → revise cycles (each driven by an observation)
 

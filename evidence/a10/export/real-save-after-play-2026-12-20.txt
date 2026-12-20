@@ -1,0 +1,15 @@
+# real save after Tharun's play of the exported app and his relaunch, 2026-12-20
+mtime Dec 20 16:03:52 2026  size 55
+c541ed216d112f7d00df765a191ff0c4ea1bc038117fe016f0731a1981a0f396
+{
+  "best_win_s": 21.383333333333333,
+  "version": 1
+}
+
+# logs folder after the relaunch (session 1 = godot2026-12-20T16.09.04.log, relaunch = godot.log)
+total 88
+-rw-r--r--@ 1 tharunmaheswararao  staff   1209 Dec 20 16:09 godot.log
+-rw-r--r--@ 1 tharunmaheswararao  staff    742 Dec 17 21:53 godot2026-12-17T21.53.14.log
+-rw-r--r--@ 1 tharunmaheswararao  staff    742 Dec 17 21:53 godot2026-12-17T21.53.19.log
+-rw-r--r--@ 1 tharunmaheswararao  staff     73 Dec 20 15:54 godot2026-12-20T15.54.25.log
+-rw-r--r--@ 1 tharunmaheswararao  staff  24902 Dec 20 16:09 godot2026-12-20T16.09.04.log

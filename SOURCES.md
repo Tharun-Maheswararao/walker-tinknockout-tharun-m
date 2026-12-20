@@ -337,7 +337,7 @@ Seeds use a CPU `torch.Generator`, so the latent noise is reproducible. On anoth
     - build the small 3D interaction, and link it from the title;
     - after reading the audits: reset the retreat only, keeping the combo carry-over (revision 1A), and punish a defenceless Bolt in reach (revision 1B).
   - **Approved:** the brief, as drafted (`ba996e7`, under my name); the template download.
-  - **Still to do, and to be recorded in my own words:** every A10 human check (TEST-REPORT.md A10-4 to A10-13). Done 2026-12-20: revisions 1–3 confirmed and the step-in question answered (brief revision 4, my text); the FRICTIONAL "In my words" lines and the five capacities written (my text, given in chat and pasted by Claude); both films uploaded. Also still to do: any playtesters' names.
+  - **Done 2026-12-20:** every A10 human check, in my notes given in chat and quoted in TEST-REPORT.md A10-4 to A10-13 (Claude added only the machine evidence beside them); revisions 1–3 confirmed and the step-in question answered (brief revision 4, my text); the FRICTIONAL "In my words" lines and the five capacities written (my text, given in chat and pasted by Claude); both films uploaded. Also still to do: any playtesters' names.
 - **Claude Code (Opus 5.5):**
   - **Drafted:** `CHANGE-BRIEF.md` (approved as is) and its revisions 1–3 (recorded as Claude's, for me to confirm).
   - **Wrote:**
@@ -359,9 +359,9 @@ Seeds use a CPU `torch.Generator`, so the latent noise is reproducible. On anoth
 |---|---|---|---|
 | Game brief | made the decisions; approved the draft unedited | drafted the brief and revisions | done (`ba996e7`, revisions 1–3) |
 | Build | chose what to build and the audit responses | wrote all code and tests | done (`2c48f55`) |
-| Playtest | **owes** the full session and play against Rivet | ran scripted routes only (not playtests) | **not yet done** |
-| Inspect | chose the responses to the audits | ran audits, probes and mutations; found five revisions' causes | done for automated checks; human look checks owed |
+| Playtest | played the full session and against Rivet in the exported app (2026-12-20) | ran scripted routes only (not playtests); checked the save and logs against my notes | **done**, one player (me); no other playtesters |
+| Inspect | chose the responses to the audits | ran audits, probes and mutations; found five revisions' causes | done; my look checks recorded 2026-12-20 |
 | Revise | decided revisions 1A and 1B | implemented them; recorded 1C, 1D, 2, 3 | done; 1C, 1D, 2 and 3 confirmed by Tharun 2026-12-20 (brief revision 4) |
-| Export | approved the template download | built and inspected the export | release built; playing it is owed |
+| Export | approved the template download | built and inspected the export | release built; played by me 2026-12-20 |
 
 **The five Supervisory Capacities** are Tharun's to name in FRICTIONAL.md, with one moment each. Claude listed **candidate moments with their citations** there, for Tharun to choose from or replace. None is claimed as his until he writes it.
