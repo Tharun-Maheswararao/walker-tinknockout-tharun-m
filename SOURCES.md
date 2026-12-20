@@ -349,6 +349,7 @@ Seeds use a CPU `torch.Generator`, so the latent noise is reproducible. On anoth
     - `export_presets.cfg`;
     - the ETC2/ASTC setting.
   - **Ran:** every run, check, mutation and probe; the exports; the clean-clone rehearsal.
+  - **Drafted the SUBMISSION.md summary of my work** from this "Who did what" record; I approved it as is on 2026-12-20 ("use it as it is").
   - **Drafted these documents:** HANDOFF.md (each run), the A10 sections of README, TEST-REPORT, this file and FRICTIONAL (facts only), PERFORMANCE.md, LICENSE, GDD.md v2.0's status labels, and SUBMISSION.md.
   - **Caught and fixed its own mistakes:** the audit instruments (three times), `test_a10_round_rules` v1, the "in front of him" wording, and the baseline run count. Each is listed in TEST-REPORT.md A10-14 and A10-1.
 - **Playtesters and feedback:** none yet. Name anyone who plays it here, with what they said.
